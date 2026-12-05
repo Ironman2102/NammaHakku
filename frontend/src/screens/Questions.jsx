@@ -8,6 +8,9 @@ import SpeakButton from '../components/SpeakButton.jsx'
 import MicButton from '../components/MicButton.jsx'
 import { Button, Card, Steps, Spinner } from '../components/ui.jsx'
 import { M, useSchemes, useT } from './Results.jsx'
+import { QUESTIONS } from '../lib/questions.js'
+// Manager fix: progress counts only real questions, not fields read from documents
+const Q_FIELDS = new Set(QUESTIONS.map(q => q.field).filter(f => !['age', 'gender', 'ration_card'].includes(f)))
 
 const MAX_Q = 7
 const optValue = o => (o && typeof o === 'object' ? o.value : o)
@@ -41,7 +44,7 @@ export default function Questions() {
   if (error) return <Layout title={T('q_title')} back><Card tone="red"><p>{T('load_error')}</p></Card><Link to="/results">{T('skip_results')}</Link></Layout>
   if (!q) return <Layout title={T('q_title')} back><div className="center" style={{ padding: 40 }}><Spinner /></div></Layout>
 
-  const asked = Object.keys(me.answered || {}).length
+  const asked = Object.keys(me.answered || {}).filter(k => me.answered[k] && Q_FIELDS.has(k)).length
   const qText = (q.q && (q.q[lang] || q.q.en)) || q.field
   const save = value => { actions.upsertProfile({ id: me.id, [q.field]: value, answered: { [q.field]: true } }) }
   const dontKnow = () => actions.upsertProfile({ id: me.id, answered: { [q.field]: true } })
