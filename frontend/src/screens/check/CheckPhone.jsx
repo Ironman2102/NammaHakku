@@ -26,7 +26,7 @@ const L = {
     qc_reveal_extra: '+₹{x} more a year if the “Possible” ones are confirmed',
     qc_top: 'Top schemes for you', qc_likely: 'Likely', qc_possible: 'Possible', qc_amount_check: 'amount: check',
     qc_claim_cta: 'Claim ₹{x} – add your documents', qc_claim_plain: 'Claim it – add your documents',
-    qc_see_details: 'See all details', qc_start_again: 'Start again', qc_none: 'No schemes found yet. Try again with more answers.',
+    qc_see_details: 'See all details', qc_start_again: 'Start again', qc_and_more: '+ {n} more schemes', qc_ph_speak: 'Speak', qc_none: 'No schemes found yet. Try again with more answers.',
   },
   kn: {
     qc_meter: 'ನಿಮಗೆ ಸಿಗಬಹುದು', qc_per_year: '/ ವರ್ಷ', qc_possible_more: '+₹{x} ಸಾಧ್ಯತೆ',
@@ -42,7 +42,7 @@ const L = {
     qc_reveal_extra: '“ಸಾಧ್ಯತೆ” ಯೋಜನೆಗಳು ಖಚಿತವಾದರೆ ವರ್ಷಕ್ಕೆ +₹{x} ಹೆಚ್ಚು',
     qc_top: 'ನಿಮಗಾಗಿ ಮುಖ್ಯ ಯೋಜನೆಗಳು', qc_likely: 'ಸಿಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು', qc_possible: 'ಸಾಧ್ಯತೆ', qc_amount_check: 'ಮೊತ್ತ: ಪರಿಶೀಲಿಸಿ',
     qc_claim_cta: '₹{x} ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ', qc_claim_plain: 'ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ',
-    qc_see_details: 'ಎಲ್ಲಾ ವಿವರ ನೋಡಿ', qc_start_again: 'ಮತ್ತೆ ಶುರು ಮಾಡಿ', qc_none: 'ಇನ್ನೂ ಯೋಜನೆಗಳು ಸಿಕ್ಕಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    qc_see_details: 'ಎಲ್ಲಾ ವಿವರ ನೋಡಿ', qc_start_again: 'ಮತ್ತೆ ಶುರು ಮಾಡಿ', qc_and_more: '+ ಇನ್ನೂ {n} ಯೋಜನೆಗಳು', qc_ph_speak: 'ಹೇಳಿ', qc_none: 'ಇನ್ನೂ ಯೋಜನೆಗಳು ಸಿಕ್ಕಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   },
   hi: {
     qc_meter: 'आपको मिल सकता है', qc_per_year: '/ साल', qc_possible_more: '+₹{x} संभव',
@@ -58,7 +58,7 @@ const L = {
     qc_reveal_extra: '“संभव” योजनाएँ पक्की हों तो हर साल +₹{x} और',
     qc_top: 'आपके लिए मुख्य योजनाएँ', qc_likely: 'संभावित', qc_possible: 'संभव', qc_amount_check: 'राशि: जाँचें',
     qc_claim_cta: '₹{x} पाएँ – दस्तावेज़ जोड़ें', qc_claim_plain: 'पाएँ – दस्तावेज़ जोड़ें',
-    qc_see_details: 'सभी विवरण देखें', qc_start_again: 'फिर से शुरू करें', qc_none: 'अभी कोई योजना नहीं मिली।',
+    qc_see_details: 'सभी विवरण देखें', qc_start_again: 'फिर से शुरू करें', qc_and_more: '+ {n} और योजनाएँ', qc_ph_speak: 'बोलें', qc_none: 'अभी कोई योजना नहीं मिली।',
   },
 }
 
@@ -102,6 +102,9 @@ function useCountUp(value, { from, ms = 900 } = {}) {
   return shown
 }
 
+/** Manager: compact option labels on phones – drop a trailing (explanation) */
+const shortLabel = t => String(t).replace(/\s*[（(][^)）]*[)）]\s*$/, '') || String(t)
+
 export default function CheckPhone() {
   const qc = useQuickCheck() || {}
   const lang = qc.lang || 'kn'
@@ -118,6 +121,8 @@ export default function CheckPhone() {
 }
 
 // ------------------------------------------------------------------ question mode
+// Layout (A-PhoneLite): .ph is a 100svh flex column – compact sticky meter, question + Listen in one block,
+// answers flex to fill, bottom action row (Don't know · [Next] · mic). Nothing below the fold.
 function Meter({ qc, T }) {
   const total = useCountUp(qc.totalLikely)
   const n = (qc.likely?.length || 0) + (qc.possible?.length || 0)
@@ -131,11 +136,13 @@ function Meter({ qc, T }) {
   return (
     <div className="ph-meter" aria-live="polite">
       <div className="ph-meter-main">
-        <div className="ph-mono ph-meter-label">{T('qc_meter')}</div>
+        <div className="ph-mono ph-meter-label">
+          {T('qc_meter')}
+          {qc.totalPossible > 0 ? <span className="ph-meter-possible"> · {T('qc_possible_more', { x: inr(qc.totalPossible) })}</span> : null}
+        </div>
         <div key={bump} className={`ph-meter-amt${bump ? ' bump' : ''}`}>
           <span className="ph-rupee">₹</span>{inr(total)}<span className="ph-meter-per">{T('qc_per_year')}</span>
         </div>
-        {qc.totalPossible > 0 ? <div className="ph-meter-possible">{T('qc_possible_more', { x: inr(qc.totalPossible) })}</div> : null}
       </div>
       <div key={fresh ? qc.newlyAdded.join(',') : 'idle'} className={`ph-pill${fresh ? ' pulse' : ''}`}>
         <span className="ph-pill-dot" aria-hidden="true" />{T('qc_found_n', { n })}
@@ -177,11 +184,10 @@ function Ask({ qc, T, lang }) {
             <div className="ph-q-head">
               <span className="ph-q-icon" aria-hidden="true">{FIELD_ICON[q.field] || '❓'}</span>
               <span className="ph-mono ph-q-kicker">{T('qc_progress', { n: qc.step || 1, x: qc.maxSteps || 10 })}</span>
+              <span className="ph-q-speak"><SpeakButton text={qc.questionText} lang={LANG_CODE[lang] || 'kn-IN'} /></span>
             </div>
             <h1 className="ph-q-text">{qc.questionText || q.q?.[lang] || q.q?.en}</h1>
-            <div className="ph-q-speak"><SpeakButton text={qc.questionText} lang={LANG_CODE[lang] || 'kn-IN'} /></div>
-            <Answers qc={qc} q={q} T={T} lang={lang} />
-            <Voice qc={qc} q={q} T={T} lang={lang} />
+            <Answers qc={qc} q={q} T={T} lang={lang} voice={<Voice qc={qc} q={q} T={T} lang={lang} />} />
           </section>
         ) : (
           <section className="ph-q ph-wait">
@@ -197,78 +203,90 @@ function Ask({ qc, T, lang }) {
   )
 }
 
-function Answers({ qc, q, T, lang }) {
-  const dk = <button type="button" className="ph-dk" onClick={() => (qc.dontKnow ? qc.dontKnow() : qc.answer?.(null))}>❔ {T('qc_dont_know')}</button>
+function Actions({ dk, next, voice }) {
+  return <div className="ph-actions">{dk}{next}{voice}</div>
+}
+
+function Answers({ qc, q, T, lang, voice }) {
+  const dk = <button type="button" className="ph-dk" onClick={() => (qc.dontKnow ? qc.dontKnow() : qc.answer?.(null))}><span aria-hidden="true">❔</span> {T('qc_dont_know')}</button>
   if (q.type === 'yesno') {
     return (
-      <div className="ph-ans">
-        <div className="ph-yn">
-          <button type="button" className="ph-yn-btn yes" onClick={() => qc.answer?.(true)}>
-            <span className="ph-yn-ico" aria-hidden="true">✅</span><span>{T('qc_yes')}</span>
-          </button>
-          <button type="button" className="ph-yn-btn no" onClick={() => qc.answer?.(false)}>
-            <span className="ph-yn-ico" aria-hidden="true">❌</span><span>{T('qc_no')}</span>
-          </button>
+      <>
+        <div className="ph-ans">
+          <div className="ph-yn">
+            <button type="button" className="ph-yn-btn yes" onClick={() => qc.answer?.(true)}>
+              <span className="ph-yn-ico" aria-hidden="true">✅</span><span>{T('qc_yes')}</span>
+            </button>
+            <button type="button" className="ph-yn-btn no" onClick={() => qc.answer?.(false)}>
+              <span className="ph-yn-ico" aria-hidden="true">❌</span><span>{T('qc_no')}</span>
+            </button>
+          </div>
         </div>
-        {dk}
-      </div>
+        <Actions dk={dk} voice={voice} />
+      </>
     )
   }
   if (q.type === 'choice') {
+    const n = q.options?.length || 0
     return (
-      <div className="ph-ans">
-        <div className={`ph-opts${(q.options?.length || 0) <= 3 ? ' few' : ''}`}>
-          {(q.options || []).map(o => (
-            <button type="button" key={String(o.value)} className="ph-opt" onClick={() => qc.answer?.(o.value)}>
-              <span className="ph-opt-ico" aria-hidden="true">{ICONS[o.value] || '•'}</span>
-              <span className="ph-opt-txt">{o.label?.[lang] || o.label?.en || String(o.value)}</span>
-            </button>
-          ))}
+      <>
+        <div className="ph-ans">
+          <div className={`ph-opts${n <= 3 ? ' few' : ''}${n > 3 && n % 2 ? ' odd' : ''}`} style={{ '--rows': n <= 3 ? n : Math.ceil(n / 2) }}>
+            {(q.options || []).map(o => (
+              <button type="button" key={String(o.value)} className="ph-opt" onClick={() => qc.answer?.(o.value)}>
+                <span className="ph-opt-ico" aria-hidden="true">{ICONS[o.value] || '•'}</span>
+                <span className="ph-opt-txt">{shortLabel(o.label?.[lang] || o.label?.en || String(o.value))}</span>
+              </button>
+            ))}
+          </div>
         </div>
-        {dk}
-      </div>
+        <Actions dk={dk} voice={voice} />
+      </>
     )
   }
-  return <NumberAnswer qc={qc} q={q} T={T} dk={dk} />
+  return <NumberAnswer qc={qc} q={q} T={T} dk={dk} voice={voice} />
 }
 
-function NumberAnswer({ qc, q, T, dk }) {
+function NumberAnswer({ qc, q, T, dk, voice }) {
   const isAge = q.field === 'age'
   const isIncome = /income/.test(q.field || '')
-  const [v, setV] = useState(isAge ? '' : '')
+  const [v, setV] = useState('')
   const num = v === '' ? null : Number(v)
   const step = d => setV(s => String(Math.max(0, Math.min(120, (Number(s) || (isAge ? 50 : 0)) + d))))
   const chips = isIncome ? [0, 5000, 10000, 20000] : isAge ? [18, 40, 60, 70] : []
   const submit = () => { if (num !== null && !Number.isNaN(num)) qc.answer?.(num) }
   return (
-    <div className="ph-ans">
-      <div className="ph-num">
-        {isAge ? <button type="button" className="ph-step" onClick={() => step(-1)} aria-label="−1">−</button> : null}
-        <label className="ph-num-field">
-          {isIncome ? <span className="ph-num-pre">₹</span> : null}
-          <input inputMode="numeric" pattern="[0-9]*" value={v} placeholder={isAge ? '58' : '0'}
-            onChange={e => setV(e.target.value.replace(/[^0-9]/g, '').slice(0, isAge ? 3 : 7))}
-            onKeyDown={e => e.key === 'Enter' && submit()} aria-label={qc.questionText} />
-          <span className="ph-num-unit">{isAge ? T('qc_age_unit') : isIncome ? T('qc_income_unit') : q.unit || ''}</span>
-        </label>
-        {isAge ? <button type="button" className="ph-step" onClick={() => step(1)} aria-label="+1">+</button> : null}
-      </div>
-      {isIncome ? <div className="ph-hint">{T('qc_income_hint')}</div> : null}
-      {chips.length ? (
-        <div className="ph-chips">
-          {chips.map((c, i) => (
-            <button type="button" key={c} className={`ph-chip${num === c ? ' on' : ''}`} onClick={() => setV(String(c))}>
-              {isIncome ? `₹${inr(c)}${i === chips.length - 1 ? '+' : ''}` : c}
-            </button>
-          ))}
+    <>
+      <div className="ph-ans ph-ans-num">
+        <div className="ph-num">
+          {isAge ? <button type="button" className="ph-step" onClick={() => step(-1)} aria-label="−1">−</button> : null}
+          <label className="ph-num-field">
+            {isIncome ? <span className="ph-num-pre">₹</span> : null}
+            <input inputMode="numeric" pattern="[0-9]*" value={v} placeholder={isAge ? '58' : '0'}
+              onChange={e => setV(e.target.value.replace(/[^0-9]/g, '').slice(0, isAge ? 3 : 7))}
+              onKeyDown={e => e.key === 'Enter' && submit()} aria-label={qc.questionText} />
+            <span className="ph-num-unit">{isAge ? T('qc_age_unit') : isIncome ? T('qc_income_unit') : q.unit || ''}</span>
+          </label>
+          {isAge ? <button type="button" className="ph-step" onClick={() => step(1)} aria-label="+1">+</button> : null}
         </div>
-      ) : null}
-      <button type="button" className="ph-cta ph-next" onClick={submit} disabled={num === null}>{T('qc_next')} →</button>
-      {dk}
-    </div>
+        {isIncome ? <div className="ph-hint">{T('qc_income_hint')}</div> : null}
+        {chips.length ? (
+          <div className="ph-chips">
+            {chips.map((c, i) => (
+              <button type="button" key={c} className={`ph-chip${num === c ? ' on' : ''}`} onClick={() => setV(String(c))}>
+                {isIncome ? `₹${inr(c)}${i === chips.length - 1 ? '+' : ''}` : c}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      <Actions dk={dk} voice={voice}
+        next={<button type="button" className="ph-cta ph-next" onClick={submit} disabled={num === null}>{T('qc_next')} →</button>} />
+    </>
   )
 }
 
+/** Mic for the bottom action row; "I heard …" confirm + notes float above the row (no layout shift). */
 function Voice({ qc, q, T, lang }) {
   const [st, setSt] = useState({ k: 'idle' })  // idle | busy | heard {value,valueLabel} | err
   useEffect(() => { setSt({ k: 'idle' }) }, [q.field])
@@ -284,38 +302,46 @@ function Voice({ qc, q, T, lang }) {
   }
   return (
     <div className="ph-voice">
-      <div className="ph-mono ph-voice-label">— {T('qc_speak')} —</div>
       {st.k === 'heard' ? (
-        <div className="ph-heard" role="status">
+        <div className="ph-float ph-heard" role="status">
           <div className="ph-heard-txt"><strong>{T('qc_heard', { x: '“' + (st.valueLabel || String(st.value)) + '”' })}</strong></div>
           <div className="ph-heard-btns">
             <button type="button" className="ph-cta sm" onClick={() => { const v = st.value; setSt({ k: 'idle' }); qc.answer?.(v) }}>✅ {T('qc_confirm')}</button>
             <button type="button" className="ph-ghost sm" onClick={() => setSt({ k: 'idle' })}>🔁 {T('qc_retry')}</button>
           </div>
         </div>
-      ) : (
-        <>
-          <MicButton lang={LANG_CODE[lang] || 'kn-IN'} onResult={onResult} />
-          {st.k === 'busy' ? <div className="ph-voice-note">{T('qc_voice_busy')}</div> : null}
-          {st.k === 'err' ? <div className="ph-voice-note err" role="alert">{st.text ? <>“{st.text}” · </> : null}{T('qc_voice_error')}</div> : null}
-        </>
-      )}
+      ) : null}
+      {st.k === 'busy' ? <div className="ph-float ph-voice-note" role="status">{T('qc_voice_busy')}</div> : null}
+      {st.k === 'err' ? (
+        <div className="ph-float ph-voice-note err" role="alert" onClick={() => setSt({ k: 'idle' })}>
+          {st.text ? <>“{st.text}” · </> : null}{T('qc_voice_error')}
+        </div>
+      ) : null}
+      <MicButton lang={LANG_CODE[lang] || 'kn-IN'} onResult={onResult} label={T('qc_ph_speak')} />
     </div>
   )
 }
 
 // ------------------------------------------------------------------ reveal mode
+// One screen: big ₹, top 3 compact rows (+ "N more" → /results), pinned Claim CTA.
 function Reveal({ qc, T, lang }) {
   const total = qc.totalLikely || 0
   const shown = useCountUp(total, { from: 0, ms: 1800 })
   const likely = qc.likely || [], possible = qc.possible || []
   const n = likely.length + possible.length
-  const top = [...likely.map(m => ({ ...m, status: 'likely' })), ...possible.map(m => ({ ...m, status: 'possible' }))].slice(0, 5)
+  const all = [...likely.map(m => ({ ...m, status: 'likely' })), ...possible.map(m => ({ ...m, status: 'possible' }))]
+  const top = all.slice(0, 3)
+  const more = Math.max(0, all.length - top.length)
   useEffect(() => { window.scrollTo?.(0, 0) }, [])
   return (
     <div className="ph-reveal">
       <div className="ph-burst" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
+      </div>
+      <div className="ph-reveal-top">
+        <button type="button" className="ph-link ph-reveal-again" onClick={() => qc.reset?.()}>↺ {T('qc_start_again')}</button>
+        <SpeakButton lang={LANG_CODE[lang] || 'kn-IN'}
+          text={total > 0 ? `₹${inr(total)} ${T('qc_meter_label')}. ${T('qc_reveal_schemes', { n })}` : T('qc_reveal_schemes', { n })} />
       </div>
       <div className="ph-reveal-hero">
         <div className="ph-mono ph-reveal-kicker">✦ {T('qc_reveal_kicker')} ✦</div>
@@ -330,22 +356,17 @@ function Reveal({ qc, T, lang }) {
             <div className="ph-reveal-sub">{n ? T('qc_reveal_schemes', { n }) : T('qc_none')}</div>
           </>
         )}
-        {total > 0 && n ? <div className="ph-mono ph-reveal-n">{T('qc_reveal_schemes', { n })}</div> : null}
-        <div className="ph-reveal-speak">
-          <SpeakButton lang={LANG_CODE[lang] || 'kn-IN'}
-            text={total > 0 ? `₹${inr(total)} ${T('qc_meter_label')}. ${T('qc_reveal_schemes', { n })}` : T('qc_reveal_schemes', { n })} />
-        </div>
+        {qc.totalPossible > 0 ? <p className="ph-reveal-extra">{T('qc_reveal_extra', { x: inr(qc.totalPossible) })}</p> : null}
       </div>
 
       {top.length ? (
         <section className="ph-reveal-list">
-          <h2 className="ph-mono">{T('qc_top')}</h2>
+          <h2 className="ph-mono">{total > 0 && n ? T('qc_reveal_schemes', { n }) : T('qc_top')}</h2>
           <ol>
             {top.map((m, i) => {
               const amt = m.scheme?.benefit?.amount_per_year
               return (
                 <li key={m.scheme?.id || i} className={`ph-sch ${m.status}`} style={{ '--d': i }}>
-                  <span className="ph-sch-no ph-mono">{String(i + 1).padStart(2, '0')}</span>
                   <div className="ph-sch-body">
                     <div className="ph-sch-name" lang="en">{m.scheme?.name}</div>
                     <span className={`ph-tag ${m.status}`}>{m.status === 'likely' ? T('qc_likely') : T('qc_possible')}</span>
@@ -357,7 +378,9 @@ function Reveal({ qc, T, lang }) {
               )
             })}
           </ol>
-          {qc.totalPossible > 0 ? <p className="ph-reveal-extra">{T('qc_reveal_extra', { x: inr(qc.totalPossible) })}</p> : null}
+          <button type="button" className="ph-reveal-moreln" onClick={() => qc.goResults?.()}>
+            {more > 0 ? T('qc_and_more', { n: more }) : T('qc_see_details')} <span aria-hidden="true">→</span>
+          </button>
         </section>
       ) : null}
 
@@ -365,12 +388,8 @@ function Reveal({ qc, T, lang }) {
         <button type="button" className="ph-cta big" onClick={() => qc.goClaim?.()}>
           {total > 0 ? T('qc_claim_cta', { x: inr(total) }) : T('qc_claim_plain')} <span aria-hidden="true">→</span>
         </button>
+        <p className="ph-privacy dark">🔒 {T('qc_privacy')}</p>
       </div>
-      <div className="ph-reveal-more">
-        <button type="button" className="ph-ghost" onClick={() => qc.goResults?.()}>{T('qc_see_details')}</button>
-        <button type="button" className="ph-link" onClick={() => qc.reset?.()}>↺ {T('qc_start_again')}</button>
-      </div>
-      <p className="ph-privacy dark">🔒 {T('qc_privacy')}</p>
     </div>
   )
 }
