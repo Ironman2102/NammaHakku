@@ -97,8 +97,8 @@ export default function PCLayout({ title, subtitle, actions, aside, wide, back, 
             <span className="pcl-avatar">{me?.name ? me.name.trim()[0].toUpperCase() : <PCIcon name="user" size={18} />}</span>
             <span className="pcl-me-txt"><small>{l.profile}</small><b>{me?.name || l.noProfile}</b></span>
           </Link>
-          <div className="pcl-credit" lang="en" title="Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 271">
-            <span className="sw" aria-hidden="true"><i /><i /><i /><i /></span><span className="txt">Sanzo Wada <em>No. 271</em></span>
+          <div className="pcl-credit" lang="en" title="Colours: Teal #008080 + Dark Orange #FF8C00">
+            <span className="sw" aria-hidden="true"><i /><i /><i /><i /></span><span className="txt">Teal <em>+ Orange</em></span>
           </div>
         </div>
       </aside>

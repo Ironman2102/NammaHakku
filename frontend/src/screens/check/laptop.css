@@ -1,4 +1,4 @@
-/* Owner: A-Laptop. Judges' demo screen. Colours: var() tokens only (Sanzo Wada No. 271). */
+/* Owner: A-Laptop. Judges' demo screen. Colours: var() tokens only (teal + orange palette). */
 .lp {
   --lp-red: var(--accent, rgb(197 76 121));
   --lp-green: var(--primary, rgb(11 120 124));
@@ -86,7 +86,7 @@
   padding: clamp(20px, 4vh, 48px) var(--lp-pad) clamp(16px, 2.6vh, 32px);
 }
 .lp-step { display: flex; align-items: center; gap: 16px; color: var(--lp-muted); }
-.lp-step > span:first-child { color: var(--lp-red); white-space: nowrap; }
+.lp-step > span:first-child { color: var(--accent-strong); white-space: nowrap; }
 .lp-step-bar { flex: 1; height: 2px; background: var(--lp-line); border-radius: 2px; overflow: hidden; max-width: 260px; }
 .lp-step-bar i { display: block; height: 100%; background: var(--lp-green); transition: width .6s var(--lp-ease); }
 .lp-q-wait { font-family: var(--lp-mono); color: var(--lp-muted); padding: 40px 0; letter-spacing: .1em; }
@@ -145,12 +145,12 @@
 .lp-opt:not(:disabled):hover { border-color: var(--lp-red); }
 .lp-opt-ico {
   flex: none; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 14px;
-  background: var(--lp-paper); font-family: var(--lp-mono); font-size: 1.05em; font-weight: 700; color: var(--lp-red);
+  background: var(--lp-paper); font-family: var(--lp-mono); font-size: 1.05em; font-weight: 700; color: var(--accent-strong);
 }
 
 .lp-num { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 720px; }
 .lp-num-row { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid var(--lp-ink); padding-bottom: 6px; }
-.lp-num-pre { font-family: var(--lp-display); font-size: clamp(2.2rem, 1rem + 3vw, 4rem); font-weight: 800; color: var(--lp-red); }
+.lp-num-pre { font-family: var(--lp-display); font-size: clamp(2.2rem, 1rem + 3vw, 4rem); font-weight: 800; color: var(--accent-strong); }
 .lp-num-in {
   flex: 1; min-width: 0; border: 0; background: transparent; outline: none; color: var(--lp-ink);
   font-family: var(--lp-display); font-size: clamp(2.2rem, 1rem + 3vw, 4rem); font-weight: 800; letter-spacing: -.03em;
@@ -184,7 +184,7 @@
   background: var(--lp-card); border: 1px solid var(--lp-line); font-size: .85rem; animation: lp-rise .4s var(--lp-ease) both;
 }
 .lp-tl-list li.is-last { border-color: var(--lp-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-green) 15%, transparent); }
-.lp-tl-n { font-family: var(--lp-mono); font-size: .68rem; color: var(--lp-red); font-weight: 700; }
+.lp-tl-n { font-family: var(--lp-mono); font-size: .68rem; color: var(--accent-strong); font-weight: 700; }
 .lp-tl-f { font-family: var(--lp-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--lp-muted); }
 .lp-tl-list b { font-weight: 700; }
 .lp-tl-empty { margin: 0; color: var(--lp-muted); font-size: .9rem; }

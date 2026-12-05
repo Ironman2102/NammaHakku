@@ -1,4 +1,4 @@
-/* A-PCRti – PC RTI screens. Colours only via CSS variables (Sanzo Wada No. 271). */
+/* A-PCRti – PC RTI screens. Colours only via CSS variables (teal + orange palette). */
 .pcr-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; }
 .pcr-stack { display: flex; flex-direction: column; gap: 18px; }
 .pcr-row { display: flex; align-items: center; gap: 14px; }

@@ -1,4 +1,4 @@
-/* Owner: A-PCShell. Desktop shell + PC utilities. Colours ONLY via tokens (Sanzo Wada No. 271, index.css). */
+/* Owner: A-PCShell. Desktop shell + PC utilities. Colours ONLY via tokens (teal + orange palette, index.css). */
 .pcl {
   --pcl-side: 248px;
   --pcl-pad: clamp(28px, 3vw, 56px);

@@ -1,4 +1,4 @@
-/* Owner: A-PCShell. ResultsPC – tokens only (Sanzo Wada No. 271). */
+/* Owner: A-PCShell. ResultsPC – tokens only (teal + orange palette). */
 .rpc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
 .rpc-tile {
   position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0;

@@ -146,7 +146,7 @@
   border: 2px solid var(--ph-ink); border-radius: var(--ph-r-lg); background: var(--ph-card);
 }
 .ph-num-field:focus-within { border-color: var(--ph-green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ph-green) 20%, transparent); }
-.ph-num-pre { font-family: var(--ph-serif); font-style: italic; font-size: 30px; color: var(--ph-accent); }
+.ph-num-pre { font-family: var(--ph-serif); font-style: italic; font-size: 30px; color: var(--accent-strong); }
 .ph-num-field input {
   flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--ph-ink);
   font: 800 clamp(32px, 6svh, 42px)/1.1 var(--font, system-ui, sans-serif); font-variant-numeric: tabular-nums; padding: 0;
@@ -191,7 +191,7 @@
   box-shadow: var(--shadow-lg, none);
 }
 .ph-voice-note { padding: 12px 14px; border-radius: var(--ph-r); background: var(--ph-card); border: 2px solid var(--ph-border); font-size: 15px; color: var(--ph-text); text-align: center; }
-.ph-voice-note.err { color: var(--ph-accent); font-weight: 600; border-color: var(--ph-accent); }
+.ph-voice-note.err { color: var(--danger-ink); font-weight: 600; border-color: var(--ph-accent); }
 .ph-heard {
   padding: 14px; border-radius: var(--ph-r-lg); text-align: center;
   background: color-mix(in srgb, var(--ph-green) 12%, var(--ph-card)); border: 2px solid var(--ph-green);
@@ -361,12 +361,12 @@
   animation: fn-pop .4s cubic-bezier(.2,.9,.3,1.2) both;
 }
 .fn-k { color: var(--ph-gray); }
-.fn-big { font-family: var(--ph-serif); font-size: 64px; line-height: 1.05; margin-top: 6px; color: var(--ph-accent); font-variant-numeric: tabular-nums; }
+.fn-big { font-family: var(--ph-serif); font-size: 64px; line-height: 1.05; margin-top: 6px; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
 .fn-big small { display: block; font-family: var(--font, system-ui); font-size: 15px; color: var(--ph-gray); }
 .fn-why { margin: 12px 0 0; font-size: 16px; line-height: 1.45; }
 .fn-left { margin-top: 14px; font-weight: 700; font-size: 18px; color: var(--ph-green); }
 .fn-card .ph-cta { width: 100%; }
-.fn-reality { font-weight: 600; }
+.fn-reality { font-weight: 600; color: var(--c-aqua, #B2DFDB); }
 @keyframes fn-up { from { opacity: 0; transform: translateY(10px); } }
 @keyframes fn-pop { from { opacity: 0; transform: translateX(var(--tx, 0)) scale(.9); } }
 .fn-toast { --tx: -50%; }

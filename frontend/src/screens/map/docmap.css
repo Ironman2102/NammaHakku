@@ -1,4 +1,4 @@
-/* Owner: A-MapUI. /map – document flowchart. Colours only via CSS variables (index.css, Sanzo Wada No. 271). */
+/* Owner: A-MapUI. /map – document flowchart. Colours only via CSS variables (index.css, teal + orange palette). */
 .dm-root {
   --dm-node: color-mix(in srgb, var(--wada-slate) 82%, var(--wada-cobalt));
   --dm-node-2: color-mix(in srgb, var(--wada-slate) 92%, var(--wada-cobalt));

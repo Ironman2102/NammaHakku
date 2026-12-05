@@ -1,4 +1,4 @@
-/* Owner: A-PCDocs. PC Wallet / Confirm / Letter. Colours only via CSS variables (Sanzo Wada No. 271). */
+/* Owner: A-PCDocs. PC Wallet / Confirm / Letter. Colours only via CSS variables (teal + orange palette). */
 .pcd { display: flex; flex-direction: column; gap: 20px; }
 .pcd .kn, .pcd :lang(kn) { font-family: var(--font-kn); }
 .pcd-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 20px; }
