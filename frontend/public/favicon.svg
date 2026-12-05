@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <path d="M32 3 L55 11 V30 C55 45 45 55 32 61 C19 55 9 45 9 30 V11 Z" fill="#C9962E"/>
-  <path d="M32 8 L50 14.5 V30 C50 42 42 50.5 32 55.5 C22 50.5 14 42 14 30 V14.5 Z" fill="#1B2A35"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Noto Sans Kannada, Nirmala UI, sans-serif" font-size="24" font-weight="700" fill="#F3D9A0">ನ</text>
-  <circle cx="45" cy="47" r="9" fill="#2E9E63" stroke="#FBF8F2" stroke-width="2.5"/>
-  <path d="M40.5 47 l3 3 l5.5 -6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- NammaHakku seal · palette: Sanzo Wada No. 340 -->
+  <path d="M32 3 L55 11 V30 C55 45 45 55 32 61 C19 55 9 45 9 30 V11 Z" fill="#111314"/>
+  <path d="M32 7.5 L51 14.2 V30 C51 42.5 42.6 51 32 56.4 C21.4 51 13 42.5 13 30 V14.2 Z" fill="none" stroke="#f15a30" stroke-width="2.2"/>
+  <text x="31" y="40" text-anchor="middle" font-family="Noto Sans Kannada, Nirmala UI, sans-serif" font-size="25" font-weight="700" fill="#f4f2ee">ನ</text>
+  <circle cx="46" cy="47" r="9.5" fill="#00b49b" stroke="#111314" stroke-width="2.5"/>
+  <path d="M41.5 47.2 l3 3 l5.6 -6.2" fill="none" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -75,10 +75,10 @@ function AppCard({ a, who, lang, actions, nav }) {
           </div>
           {!done && (
             <div style={{ marginTop: 8 }}>
-              <div style={{ height: 10, background: '#eee', borderRadius: 5, overflow: 'hidden' }}>
-                <div style={{ width: `${pct}%`, height: '100%', background: overdue ? '#D64534' : '#2E9E63' }} />
+              <div style={{ height: 10, background: 'var(--border)', borderRadius: 5, overflow: 'hidden' }}>
+                <div style={{ width: `${pct}%`, height: '100%', background: overdue ? 'var(--danger)' : 'var(--success)' }} />
               </div>
-              <div style={{ fontSize: '0.9rem', marginTop: 4, fontWeight: overdue ? 700 : 400, color: overdue ? '#D64534' : undefined }}>
+              <div style={{ fontSize: '0.9rem', marginTop: 4, fontWeight: overdue ? 700 : 400, color: overdue ? 'var(--danger)' : undefined }}>
                 {overdue ? tr('tr.overdue', lang, { n: overdueBy }) : tr('tr.daysLeft', lang, { n: Math.max(0, -overdueBy) })}
               </div>
             </div>
@@ -91,7 +91,7 @@ function AppCard({ a, who, lang, actions, nav }) {
       )}
 
       {day30 && (
-        <div style={{ marginTop: 10, padding: 10, background: '#FFF6E0', borderRadius: 8 }}>
+        <div style={{ marginTop: 10, padding: 10, background: 'var(--accent-soft)', borderRadius: 8 }}>
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
             <b>🔔 {t('tr.day30', lang)}</b><SpeakButton text={t('tr.day30', 'kn')} lang="kn-IN" />
           </div>
@@ -123,7 +123,7 @@ function AppCard({ a, who, lang, actions, nav }) {
       {editNo && (
         <div className="row" style={{ gap: 6, marginTop: 8 }}>
           <input value={no} onChange={e => setNo(e.target.value)} placeholder={t('tr.appNo', lang)}
-            style={{ flex: 1, minWidth: 0, padding: '8px 10px', fontSize: '1rem', borderRadius: 8, border: '1px solid #ccc' }} />
+            style={{ flex: 1, minWidth: 0, padding: '8px 10px', fontSize: '1rem', borderRadius: 8, border: '1px solid var(--border-strong)' }} />
           <Button variant="secondary" onClick={() => { set({ appNo: no.trim() }); setEditNo(false) }}>{t('ap.save', lang)}</Button>
         </div>
       )}

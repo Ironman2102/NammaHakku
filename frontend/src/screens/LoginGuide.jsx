@@ -91,7 +91,7 @@ export default function LoginGuide() {
             {STEPS.map((s, i) => (
               <Card key={s.key}>
                 <div className="row" style={{ gap: 12, alignItems: 'flex-start' }}>
-                  <div style={{ fontSize: 34, width: 56, height: 56, borderRadius: 28, background: '#F4EBD6', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>{s.icon}</div>
+                  <div style={{ fontSize: 34, width: 56, height: 56, borderRadius: 28, background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>{s.icon}</div>
                   <div style={{ flex: 1 }}>
                     <div className="muted" style={{ fontSize: '0.85rem' }}>{tr('lg.step', lang, { n: i + 1 })} / 6</div>
                     <div style={{ fontWeight: 600 }}>{t(s.key, lang)}</div>
@@ -116,7 +116,7 @@ export default function LoginGuide() {
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0 }}>🔍 {t('lg.search', lang)}</h3><Say k="lg.search.say" />
           </div>
-          <div style={{ margin: '10px 0', padding: 10, background: '#F7F3EA', borderRadius: 8, fontWeight: 700, fontSize: '1.1rem' }}>{name}</div>
+          <div style={{ margin: '10px 0', padding: 10, background: 'var(--bg)', borderRadius: 8, fontWeight: 700, fontSize: '1.1rem' }}>{name}</div>
           <CopyButton text={name} lang={lang} label={t('lg.copyName', lang)} />
         </Card>
 
@@ -128,7 +128,7 @@ export default function LoginGuide() {
           <label style={{ display: 'block', margin: '10px 0' }}>
             <span className="muted" style={{ fontSize: '0.9rem' }}>{t('lg.appNo', lang)}</span>
             <input value={appNo} onChange={e => setAppNo(e.target.value)} inputMode="text"
-              style={{ display: 'block', width: '100%', boxSizing: 'border-box', padding: '10px', fontSize: '1rem', borderRadius: 8, border: '1px solid #ccc' }} />
+              style={{ display: 'block', width: '100%', boxSizing: 'border-box', padding: '10px', fontSize: '1rem', borderRadius: 8, border: '1px solid var(--border-strong)' }} />
           </label>
           <Button big onClick={submitted}>{t('lg.yesSubmitted', lang)}</Button>
         </Card>

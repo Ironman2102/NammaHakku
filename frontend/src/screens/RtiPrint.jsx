@@ -10,24 +10,24 @@ import { NoRti, pioLines, rtiProfile, isBpl } from './RtiResult.jsx'
 const CSS = `
 .rti-pages { display: flex; flex-direction: column; gap: 18px; }
 .rti-page { background: #fff; color: #111; width: 100%; max-width: 794px; margin: 0 auto; box-sizing: border-box;
-  padding: 36px 40px; box-shadow: 0 2px 12px rgba(0,0,0,.12); border-radius: 4px; position: relative;
+  padding: 36px 40px; box-shadow: 0 2px 12px color-mix(in srgb, var(--wada-black) 12%, transparent); border-radius: 4px; position: relative;
   font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; line-height: 1.55; }
 .rti-page .kn { font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif; }
 .rti-letter { white-space: pre-wrap; margin: 0; font: inherit; }
 .rti-sign { display: flex; align-items: center; gap: 14px; margin: 18px 0 6px; }
-.rti-sign .box { width: 220px; height: 86px; border: 2.5px dashed #C9962E; border-radius: 8px; display: flex; align-items: flex-end;
-  justify-content: center; font-size: 11px; color: #8a6a1f; padding-bottom: 6px; box-sizing: border-box; font-family: system-ui, sans-serif; }
-.rti-sign .arrow { font-size: 34px; color: #C9962E; }
-.rti-banner { border: 2px solid #1B2A35; background: #F6EBD3; padding: 8px 12px; font-weight: 700; font-family: system-ui, sans-serif;
+.rti-sign .box { width: 220px; height: 86px; border: 2.5px dashed var(--accent); border-radius: 8px; display: flex; align-items: flex-end;
+  justify-content: center; font-size: 11px; color: var(--warning-ink); padding-bottom: 6px; box-sizing: border-box; font-family: system-ui, sans-serif; }
+.rti-sign .arrow { font-size: 34px; color: var(--accent); }
+.rti-banner { border: 2px solid var(--ink); background: var(--accent-soft); padding: 8px 12px; font-weight: 700; font-family: system-ui, sans-serif;
   font-size: 13px; margin-bottom: 18px; border-radius: 4px; }
-.rti-stamp { position: absolute; right: 40px; top: 90px; width: 150px; height: 110px; border: 2px dashed #888; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: #777; font-family: system-ui, sans-serif; }
+.rti-stamp { position: absolute; right: 40px; top: 90px; width: 150px; height: 110px; border: 2px dashed var(--muted); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; color: var(--muted); font-family: system-ui, sans-serif; }
 .rti-label { border: 2.5px dashed #111; padding: 22px 26px; font-size: 18px; line-height: 1.5; position: relative; margin-top: 10px; }
 .rti-label .scissor { position: absolute; top: -16px; left: 14px; background: #fff; padding: 0 6px; font-size: 20px; }
 .rti-label .to { font-size: 20px; font-weight: 700; }
-.rti-from { margin-top: 18px; font-size: 14px; border-top: 1px solid #ccc; padding-top: 10px; }
-.rti-help { margin-top: 28px; border: 2px solid #2E9E63; border-radius: 8px; padding: 14px 16px; font-family: system-ui, sans-serif; font-size: 14px; }
-.rti-tip { font-family: system-ui, sans-serif; font-size: 12px; color: #555; margin-top: 6px; }
+.rti-from { margin-top: 18px; font-size: 14px; border-top: 1px solid var(--border-strong); padding-top: 10px; }
+.rti-help { margin-top: 28px; border: 2px solid var(--success); border-radius: 8px; padding: 14px 16px; font-family: system-ui, sans-serif; font-size: 14px; }
+.rti-tip { font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); margin-top: 6px; }
 @media print {
   @page { size: A4; margin: 14mm; }
   .rti-noprint, .app-header { display: none !important; }
@@ -47,7 +47,7 @@ function LetterBody({ text }) {
       <div className="rti-sign">
         <div className="box">✍️ / 👍&nbsp; {t('rti_sign_here', 'en')}</div>
         <div className="arrow">⬅</div>
-        <div className="kn" style={{ fontSize: 13, color: '#8a6a1f' }}>{t('rti_sign_here', 'kn')}</div>
+        <div className="kn" style={{ fontSize: 13, color: 'var(--warning-ink)' }}>{t('rti_sign_here', 'kn')}</div>
       </div>
       {tail && <pre className="rti-letter">{tail}</pre>}
     </>
@@ -91,7 +91,7 @@ export default function RtiPrint() {
           <div className="rti-tip">✂ {t('rti_cut', 'en')} · <span className="kn">{t('rti_cut', 'kn')}</span></div>
           <div className="rti-label">
             <span className="scissor">✂</span>
-            <div style={{ fontSize: 14, color: '#555' }}>To,</div>
+            <div style={{ fontSize: 14, color: 'var(--muted)' }}>To,</div>
             <div className="to">{to.map((l, i) => <div key={i}>{l}{i < to.length - 1 ? ',' : ''}</div>)}</div>
             <div style={{ marginTop: 10, fontWeight: 700, fontSize: 15 }}>RTI APPLICATION – SPEED POST</div>
             <div className="rti-from">

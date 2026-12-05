@@ -32,9 +32,9 @@ export function NoRti() {
 }
 
 const paper = {
-  whiteSpace: 'pre-wrap', background: '#fff', border: '1px solid var(--border)', borderRadius: 10, padding: '16px 16px 18px',
-  fontFamily: 'Georgia, "Times New Roman", var(--font-kn), serif', fontSize: '.92rem', lineHeight: 1.55, color: '#222',
-  maxHeight: 420, overflowY: 'auto', boxShadow: 'inset 0 -12px 12px -12px rgba(0,0,0,.12)',
+  whiteSpace: 'pre-wrap', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 10, padding: '16px 16px 18px',
+  fontFamily: 'Georgia, "Times New Roman", var(--font-kn), serif', fontSize: '.92rem', lineHeight: 1.55, color: 'var(--ink)',
+  maxHeight: 420, overflowY: 'auto', boxShadow: 'inset 0 -12px 12px -12px color-mix(in srgb, var(--ink) 12%, transparent)',
 }
 
 export default function RtiResult() {
@@ -102,7 +102,7 @@ export default function RtiResult() {
                 <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
                   style={{ flex: 1, padding: '10px 8px', borderRadius: 10, font: 'inherit', fontSize: '.9rem', cursor: 'pointer',
                     border: tab === k ? '2px solid var(--navy)' : '1.5px solid var(--border)',
-                    background: tab === k ? 'var(--navy)' : '#fff', color: tab === k ? '#fff' : 'var(--text)', fontWeight: 600 }}>
+                    background: tab === k ? 'var(--navy)' : 'var(--card)', color: tab === k ? 'var(--text-on-dark)' : 'var(--text)', fontWeight: 600 }}>
                   {label}
                 </button>
               ))}

@@ -40,8 +40,8 @@ function Hero({ k }) {
 
 function SignPicture() {
   return (
-    <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 16px', maxWidth: 260, margin: '0 auto', boxShadow: 'var(--shadow)' }} aria-hidden>
-      {[90, 100, 70, 95, 60].map((w, i) => <div key={i} style={{ height: 6, width: w + '%', background: '#E5E1D8', borderRadius: 3, margin: '7px 0' }} />)}
+    <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 16px', maxWidth: 260, margin: '0 auto', boxShadow: 'var(--shadow)' }} aria-hidden>
+      {[90, 100, 70, 95, 60].map((w, i) => <div key={i} style={{ height: 6, width: w + '%', background: 'var(--border)', borderRadius: 3, margin: '7px 0' }} />)}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 12 }}>
         <div style={{ flex: 1, height: 54, border: '3px dashed var(--gold)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26 }}>✍️ 👍</div>
         <div style={{ fontSize: 34, color: 'var(--gold)', animation: 'rtiNudge 1s ease-in-out infinite' }}>⬅</div>
@@ -67,7 +67,7 @@ function Pictogram({ items }) {
 
 function AddressCard({ lines, label }) {
   return (
-    <div style={{ border: label ? '3px dashed var(--navy)' : '1.5px solid var(--border)', borderRadius: 10, padding: '14px 16px', background: '#fff', fontWeight: 600, lineHeight: 1.45 }}>
+    <div style={{ border: label ? '3px dashed var(--navy)' : '1.5px solid var(--border)', borderRadius: 10, padding: '14px 16px', background: 'var(--card)', fontWeight: 600, lineHeight: 1.45 }}>
       {label && <div className="small muted" style={{ marginBottom: 4, fontWeight: 400 }}>✂ To,</div>}
       {lines.map((l, i) => <div key={i}>{l}</div>)}
     </div>

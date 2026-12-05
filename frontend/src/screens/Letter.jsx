@@ -76,7 +76,7 @@ export default function Letter() {
         </> : null}
 
         {busy ? <Card><div className="row" style={{ gap: 10, alignItems: 'center' }}><Spinner /><span>{tr('l_working')}</span></div></Card> : null}
-        {err ? <Card tone="red"><p style={{ margin: 0, color: '#D64534' }}>⚠️ {err}</p></Card> : null}
+        {err ? <Card tone="red"><p style={{ margin: 0, color: 'var(--danger)' }}>⚠️ {err}</p></Card> : null}
 
         {res ? <>
           {PARTS.map(([k, key, icon]) => {
@@ -86,7 +86,7 @@ export default function Letter() {
             return (
               <Card key={k}>
                 <div className="row" style={{ gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ fontWeight: 700, color: '#C9962E' }}>{icon} {tr(key)}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--accent)' }}>{icon} {tr(key)}</div>
                   <SpeakButton text={main} lang={LANG_CODE[lang]} />
                 </div>
                 <p className={lang === 'kn' ? 'kn' : undefined} style={{ fontSize: '1.2rem', margin: '8px 0 4px', lineHeight: 1.5 }}>{main || '—'}</p>
@@ -97,7 +97,7 @@ export default function Letter() {
           {owedSpecial ? (
             <Card tone="green">
               <div className="row" style={{ gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: '#2E9E63' }}>⚠️ {tr('l_sfp_title')}</div>
+                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: 'var(--success)' }}>⚠️ {tr('l_sfp_title')}</div>
                 <SpeakButton text={tr('l_sfp_body')} lang={LANG_CODE[lang]} />
               </div>
               <p className={lang === 'kn' ? 'kn' : undefined} style={{ fontSize: '1.1rem', margin: '8px 0', lineHeight: 1.5 }}>{tr('l_sfp_body')}</p>

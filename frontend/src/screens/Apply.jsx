@@ -197,7 +197,7 @@ export default function Apply() {
           {saved.length === 0 ? <p className="muted">{t('ap.noDocsSaved', lang)}</p> : (
             <Card>
               {saved.map(([type, d]) => (
-                <div key={type} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid #eee', gap: 8 }}>
+                <div key={type} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--border)', gap: 8 }}>
                   <span style={{ wordBreak: 'break-all' }}>📄 {docFileName(profile, type)}</span>
                   <Button variant="ghost" onClick={() => downloadDataUrl(d.dataUrl, docFileName(profile, type))}>{t('ap.download', lang)}</Button>
                 </div>
@@ -259,12 +259,12 @@ function FormRow({ row, lang, editable, onSave }) {
   const [val, setVal] = useState('')
   const empty = row.value == null
   return (
-    <div style={{ padding: '8px 0', borderBottom: '1px solid #eee' }}>
+    <div style={{ padding: '8px 0', borderBottom: '1px solid var(--border)' }}>
       <div className="muted" style={{ fontSize: '0.85rem' }}>{t(row.label, lang)}</div>
       {empty && editable ? (
         <div className="row" style={{ gap: 6, alignItems: 'center' }}>
           <input value={val} onChange={e => setVal(e.target.value)} placeholder={t('ap.typeHere', lang)}
-            style={{ flex: 1, minWidth: 0, padding: '8px 10px', fontSize: '1rem', borderRadius: 8, border: '1px solid #ccc' }} />
+            style={{ flex: 1, minWidth: 0, padding: '8px 10px', fontSize: '1rem', borderRadius: 8, border: '1px solid var(--border-strong)' }} />
           <Button variant="secondary" disabled={!val.trim()} onClick={() => onSave(val.trim())}>{t('ap.save', lang)}</Button>
         </div>
       ) : (

@@ -63,7 +63,7 @@ export default function LifeEvents() {
             <button key={ev.id} className="btn btn-secondary" disabled={!schemes}
               onClick={() => tap(ev)}
               style={{ minHeight: 96, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: 16, borderRadius: 16,
-                outline: result?.ev.id === ev.id || (pickChild && ev.child) ? '3px solid #C9962E' : undefined }}>
+                outline: result?.ev.id === ev.id || (pickChild && ev.child) ? '3px solid var(--accent)' : undefined }}>
               <span style={{ fontSize: 30 }}>{ev.icon}</span>{T('ev_' + ev.id)}
             </button>
           ))}
@@ -89,7 +89,7 @@ export default function LifeEvents() {
           ) : (
             <div className="stack">
               <Card tone={result.matches.length ? 'green' : undefined}>
-                <div style={{ fontSize: 24, fontWeight: 800, color: result.matches.length ? '#2E9E63' : undefined }}>
+                <div style={{ fontSize: 24, fontWeight: 800, color: result.matches.length ? 'var(--success)' : undefined }}>
                   {result.matches.length ? `🎉 ${T('n_unlocked', { n: result.matches.length })}` : T('none_unlocked')}
                 </div>
                 {result.total > 0 ? <div style={{ fontSize: 18 }}>+ {inr(result.total)} {T('per_year')}</div> : null}

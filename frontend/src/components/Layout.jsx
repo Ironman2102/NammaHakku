@@ -1,4 +1,4 @@
-// Owner: A3. <Layout title back={true} right={node}>{children}</Layout>
+// Owner: A3 / A-Theme (v2 restyle). <Layout title back={true} right={node}>{children}</Layout>
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../lib/store.js'
 import { LANGS } from '../i18n/index.js'
@@ -33,7 +33,13 @@ export default function Layout({ title, back = true, right, children }) {
           </button>
         </div>
       </header>
-      <main className="screen" lang={state.lang}>{children}</main>
+      <main className="screen" lang={state.lang}>
+        {children}
+        <footer className="palette-credit no-print" lang="en">
+          <span className="swatches" aria-hidden="true"><i /><i /><i /><i /></span>
+          <span>Colours: Sanzo Wada, <em>A Dictionary of Color Combinations</em>, No. 340</span>
+        </footer>
+      </main>
     </>
   )
 }
