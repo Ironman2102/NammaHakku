@@ -151,7 +151,7 @@ export function SchemeCard({ match, highlight }) {
             <Chip tone={TONE[status] || 'grey'}>{T('status_' + status)}</Chip>
           </div>
           {highlight ? <div style={{ color: 'var(--success)', fontWeight: 700 }}>✨ {T('new_badge')}</div> : null}
-          {scheme.rules_source === 'ai_inferred' ? <div className="ai-est" lang="en">🤖 Eligibility estimated by AI from the scheme name – confirm at the office</div> : null}
+          {scheme.rules_source === 'ai_inferred' ? <div className="ai-est" lang="en">🤖 Eligibility estimated by AI – confirm at the office</div> : null}
           {status !== 'check' && (why || metText) ? (
             <div className="row" style={{ alignItems: 'flex-start', gap: 8 }}>
               <div style={{ flex: 1 }}>

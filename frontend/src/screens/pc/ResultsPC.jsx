@@ -67,7 +67,7 @@ function SchemeTile({ match, x }) {
         {amt ? <><span className="money">{inr(amt)}</span><span className="per">{x.yr}</span></> : <span className="rpc-amt-check">{x.amt_check}</span>}
       </div>
       {scheme.benefit?.text_en ? <p className="rpc-benefit" lang="en">{scheme.benefit.text_en}</p> : null}
-      {scheme.rules_source === 'ai_inferred' ? <div className="ai-est" lang="en">🤖 Eligibility estimated by AI from the scheme name – confirm at the office</div> : null}
+      {scheme.rules_source === 'ai_inferred' ? <div className="ai-est" lang="en">🤖 Eligibility estimated by AI – confirm at the office</div> : null}
       {status !== 'check' && whyText ? (
         <div className="rpc-why">
           <div className="rpc-why-txt">

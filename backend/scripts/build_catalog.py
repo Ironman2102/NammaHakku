@@ -77,7 +77,9 @@ n_ext = {}
 for fname, level in (('karnataka.json', 'state'), ('central.json', 'central')):
     for e in load(fname):
         name = (e.get('name') or '').strip()
-        if not name or norm(name) in seen: continue
+        n = norm(name)
+        # skip duplicates: same name, or one name contained in a curated/earlier name (e.g. "Widow Pension")
+        if not name or n in seen or (len(n) >= 10 and any(n in x or x in n for x in seen if len(x) >= 10)): continue
         eid = re.sub(r'[^a-z0-9-]+', '-', (e.get('id') or name).lower()).strip('-')
         cat = e.get('category') or 'other'
         out.append({
@@ -88,7 +90,8 @@ for fname, level in (('karnataka.json', 'state'), ('central.json', 'central')):
                         'text_en': e.get('benefit_en') or None, 'source_url': e.get('source_url')},
             'delivery_days': None, 'fee_text': None, 'documents': [],
             'definition': clean(e.get('benefit_en'), 220), 'eligibility_text': clean(e.get('eligibility_text'), 260),
-            'rules': good_rules(e.get('rules'), eid), 'rules_source': e.get('rules_source') or 'ai_inferred',
+            # research entries were compiled by AI agents and not checked line-by-line against official pages → always 'ai_inferred'
+            'rules': good_rules(e.get('rules'), eid), 'rules_source': 'ai_inferred', 'research': True,
             'apply_url': e.get('apply_url') or e.get('source_url'), 'verified': False,
         })
         seen.add(norm(name)); n_ext[level] = n_ext.get(level, 0) + 1
