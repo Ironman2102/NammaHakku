@@ -20,6 +20,13 @@ export function fieldValue(profile, field) {
     return null
   }
   const v = p[field]
+  // Manager fix: a son/daughter who is a student (or ≤25) is assumed unmarried unless stated,
+  // so widow/marriage-based schemes don't show as "possible" for children.
+  if (field === 'marital_status' && isUnknown(v)) {
+    const child = p.relation === 'son' || p.relation === 'daughter'
+    const young = !isUnknown(p.age) && Number(p.age) <= 25
+    if (child && (p.is_student === true || young)) return 'single'
+  }
   return isUnknown(v) ? null : v
 }
 
@@ -76,7 +83,7 @@ export function matchSchemes(profile, schemes) {
 export function totalUnclaimed(matches, profile) {
   let pensionMax = 0, other = 0
   for (const m of matches || []) {
-    if (m.status !== 'likely' && m.status !== 'possible') continue
+    if (m.status !== 'likely') continue   // Manager fix: the ₹ headline counts only "Likely" benefits, never guesses
     const amt = amountOf(m)
     if (!amt) continue
     if (m.scheme.category === 'pension') {
