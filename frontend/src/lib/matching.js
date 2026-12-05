@@ -108,7 +108,10 @@ const askedField = f => FIELD_ALIASES[f] || f
  */
 export function nextQuestion(profile, schemes) {
   const answered = profile?.answered || {}
-  if (Object.keys(answered).filter(k => answered[k]).length >= MAX_QUESTIONS) return null
+  // Manager fix: only count fields that are actual questions (OCR-filled fields like name/address don't use up the 7-question budget)
+  const qFields = new Set(QUESTIONS.map(q => q.field))
+  const docFields = new Set(['age', 'gender', 'ration_card'])   // usually read from documents, not asked
+  if (Object.keys(answered).filter(k => answered[k] && qFields.has(k) && !docFields.has(k)).length >= MAX_QUESTIONS) return null
   const counts = {}
   for (const s of schemes || []) {
     const m = evaluateScheme(profile, s)

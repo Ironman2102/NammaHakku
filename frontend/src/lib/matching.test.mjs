@@ -92,6 +92,8 @@ const order = { likely: 0, possible: 1, check: 2 }
 for (let i = 1; i < lm.length; i++) assert.ok(order[lm[i - 1].status] <= order[lm[i].status])
 
 // 7-question cap
-assert.equal(nextQuestion({ answered: { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1 } }, schemes), null)
+// 7 real questions answered → stop (OCR-filled fields like name/address must NOT count)
+assert.equal(nextQuestion({ answered: { marital_status: 1, monthly_income: 1, receiving_pension: 1, ex_serviceman_family: 1, disability: 1, is_student: 1, caste_category: 1 } }, schemes), null)
+assert.notEqual(nextQuestion({ age: 58, gender: 'female', ration_card: 'BPL', answered: { name: 1, dob: 1, age: 1, gender: 1, aadhaarLast4: 1, address: 1, district: 1, ration_card: 1, family_members: 1 } }, schemes), null)
 
 console.log('\nALL TESTS PASSED')
