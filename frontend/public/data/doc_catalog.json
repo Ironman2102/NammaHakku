@@ -1,0 +1,961 @@
+[
+ {
+  "key": "aadhaar",
+  "label": {
+   "en": "Aadhaar card",
+   "kn": "ಆಧಾರ್ ಕಾರ್ಡ್",
+   "hi": "आधार कार्ड"
+  },
+  "icon": "🪪",
+  "how_to_get": {
+   "en": "UIDAI Aadhaar Seva Kendra / Bangalore One / Karnataka One (free enrolment)",
+   "kn": "ಆಧಾರ್ ಸೇವಾ ಕೇಂದ್ರ / ಬೆಂಗಳೂರು ಒನ್ / ಕರ್ನಾಟಕ ಒನ್ (ಉಚಿತ ನೋಂದಣಿ)"
+  },
+  "count": 729,
+  "count_listed": 102,
+  "aliases": [
+   "(?<!udyog )(?<!udyog-)(?<!udyam )\\baa?dh?aa?r\\b",
+   "\\buid\\b",
+   "ಆಧಾರ್"
+  ]
+ },
+ {
+  "key": "ration_card",
+  "label": {
+   "en": "Ration card",
+   "kn": "ಪಡಿತರ ಚೀಟಿ",
+   "hi": "राशन कार्ड"
+  },
+  "icon": "🍚",
+  "how_to_get": {
+   "en": "Food & Civil Supplies dept – ahara.kar.nic.in / Grama One",
+   "kn": "ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು ಇಲಾಖೆ – ahara.kar.nic.in / ಗ್ರಾಮ ಒನ್"
+  },
+  "count": 69,
+  "count_listed": 69,
+  "aliases": [
+   "ration\\s*-?\\s*card",
+   "\\bration\\b",
+   "\\bbpl\\b",
+   "\\bapl\\b",
+   "antyodaya",
+   "\\baay\\b",
+   "ಪಡಿತರ"
+  ]
+ },
+ {
+  "key": "photo",
+  "label": {
+   "en": "Passport-size photo",
+   "kn": "ಪಾಸ್‌ಪೋರ್ಟ್ ಅಳತೆಯ ಭಾವಚಿತ್ರ",
+   "hi": "पासपोर्ट साइज फोटो"
+  },
+  "icon": "📷",
+  "how_to_get": {
+   "en": "Any photo studio (recent colour photo)",
+   "kn": "ಯಾವುದೇ ಫೋಟೋ ಸ್ಟುಡಿಯೋ (ಇತ್ತೀಚಿನ ಬಣ್ಣದ ಫೋಟೋ)"
+  },
+  "count": 169,
+  "count_listed": 169,
+  "aliases": [
+   "photo(graph)?s?\\b",
+   "passport\\s*size",
+   "ಭಾವಚಿತ್ರ",
+   "ಫೋಟೋ"
+  ]
+ },
+ {
+  "key": "signature",
+  "label": {
+   "en": "Signature",
+   "kn": "ಸಹಿ",
+   "hi": "हस्ताक्षर"
+  },
+  "icon": "✍️",
+  "how_to_get": {
+   "en": "Your own signature (scanned)",
+   "kn": "ನಿಮ್ಮ ಸಹಿ (ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ)"
+  },
+  "count": 30,
+  "count_listed": 30,
+  "aliases": [
+   "signature",
+   "ಸಹಿ"
+  ]
+ },
+ {
+  "key": "address_proof",
+  "label": {
+   "en": "Address proof",
+   "kn": "ವಿಳಾಸ ಪುರಾವೆ",
+   "hi": "पते का प्रमाण"
+  },
+  "icon": "🏠",
+  "how_to_get": {
+   "en": "Electricity / water bill, rent agreement or Aadhaar with current address",
+   "kn": "ವಿದ್ಯುತ್ / ನೀರಿನ ಬಿಲ್, ಬಾಡಿಗೆ ಒಪ್ಪಂದ ಅಥವಾ ಪ್ರಸ್ತುತ ವಿಳಾಸದ ಆಧಾರ್"
+  },
+  "count": 171,
+  "count_listed": 171,
+  "aliases": [
+   "address(?!ed)",
+   "electricity\\s*bill",
+   "water\\s*bill",
+   "utility\\s*bill",
+   "telephone\\s*bill",
+   "gas\\s*(connection|bill)",
+   "rent(al)?\\s*agreement",
+   "\\blatest\\s*bill",
+   "ವಿಳಾಸ"
+  ]
+ },
+ {
+  "key": "id_proof",
+  "label": {
+   "en": "Identity proof",
+   "kn": "ಗುರುತಿನ ಪುರಾವೆ",
+   "hi": "पहचान प्रमाण"
+  },
+  "icon": "🆔",
+  "how_to_get": {
+   "en": "Any government photo ID (Aadhaar, voter ID, PAN, passport, DL)",
+   "kn": "ಯಾವುದೇ ಸರ್ಕಾರಿ ಫೋಟೋ ಗುರುತಿನ ಚೀಟಿ (ಆಧಾರ್, ಮತದಾರರ ಚೀಟಿ, ಪ್ಯಾನ್)"
+  },
+  "count": 126,
+  "count_listed": 126,
+  "aliases": [
+   "\\bid\\b",
+   "identi(ty|fy|fication)",
+   "indentity",
+   "\\bpassport\\b(?!\\s*size)",
+   "ಗುರುತಿನ"
+  ]
+ },
+ {
+  "key": "voter_id",
+  "label": {
+   "en": "Voter ID (EPIC)",
+   "kn": "ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ",
+   "hi": "मतदाता पहचान पत्र"
+  },
+  "icon": "🗳️",
+  "how_to_get": {
+   "en": "Election Commission – voters.eci.gov.in / BLO",
+   "kn": "ಚುನಾವಣಾ ಆಯೋಗ – voters.eci.gov.in / ಬಿಎಲ್‌ಒ"
+  },
+  "count": 41,
+  "count_listed": 41,
+  "aliases": [
+   "\\bepic\\b",
+   "voter",
+   "electoral",
+   "election\\s*(id|identity|card|photo)",
+   "ಮತದಾರ"
+  ]
+ },
+ {
+  "key": "pan",
+  "label": {
+   "en": "PAN card",
+   "kn": "ಪ್ಯಾನ್ ಕಾರ್ಡ್",
+   "hi": "पैन कार्ड"
+  },
+  "icon": "💳",
+  "how_to_get": {
+   "en": "Income Tax dept – NSDL / UTIITSL online (₹107)",
+   "kn": "ಆದಾಯ ತೆರಿಗೆ ಇಲಾಖೆ – NSDL / UTIITSL ಆನ್‌ಲೈನ್ (₹107)"
+  },
+  "count": 43,
+  "count_listed": 43,
+  "aliases": [
+   "\\bpan\\b",
+   "permanent\\s*account",
+   "ಪ್ಯಾನ್"
+  ]
+ },
+ {
+  "key": "driving_licence",
+  "label": {
+   "en": "Driving licence",
+   "kn": "ಚಾಲನಾ ಪರವಾನಗಿ",
+   "hi": "ड्राइविंग लाइसेंस"
+  },
+  "icon": "🚗",
+  "how_to_get": {
+   "en": "RTO – parivahan.gov.in",
+   "kn": "ಆರ್‌ಟಿಒ – parivahan.gov.in"
+  },
+  "count": 16,
+  "count_listed": 16,
+  "aliases": [
+   "driving\\s*licen[cs]e",
+   "\\bd\\.?l\\.?\\b",
+   "learner'?s?\\s*licen"
+  ]
+ },
+ {
+  "key": "bank_passbook",
+  "label": {
+   "en": "Bank passbook",
+   "kn": "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್",
+   "hi": "बैंक पासबुक"
+  },
+  "icon": "🏦",
+  "how_to_get": {
+   "en": "Your bank branch (first page of passbook / cancelled cheque)",
+   "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆ (ಪಾಸ್‌ಬುಕ್ ಮೊದಲ ಪುಟ / ರದ್ದುಪಡಿಸಿದ ಚೆಕ್)"
+  },
+  "count": 53,
+  "count_listed": 53,
+  "aliases": [
+   "pass\\s*-?\\s*book",
+   "bank\\s*(account|a/c|details|statement)",
+   "cancell?ed\\s*cheque",
+   "bank\\s*(certificate|letter)",
+   "solvency",
+   "\\bifsc\\b",
+   "ಪಾಸ್‌?ಬುಕ್",
+   "ಬ್ಯಾಂಕ್"
+  ]
+ },
+ {
+  "key": "income_certificate",
+  "label": {
+   "en": "Income certificate",
+   "kn": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "आय प्रमाण पत्र"
+  },
+  "icon": "💰",
+  "how_to_get": {
+   "en": "Seva Sindhu → Income Certificate (Revenue dept), ₹40, ~21 days",
+   "kn": "ಸೇವಾ ಸಿಂಧು → ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (ಕಂದಾಯ ಇಲಾಖೆ), ₹40, ~21 ದಿನ"
+  },
+  "count": 73,
+  "count_listed": 73,
+  "aliases": [
+   "income",
+   "\\bi\\.?t\\.?\\s*returns?",
+   "\\bitr\\b",
+   "returns?\\s*filed",
+   "form\\s*-?\\s*16\\b",
+   "ಆದಾಯ"
+  ]
+ },
+ {
+  "key": "caste_certificate",
+  "label": {
+   "en": "Caste certificate",
+   "kn": "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "जाति प्रमाण पत्र"
+  },
+  "icon": "📜",
+  "how_to_get": {
+   "en": "Seva Sindhu → Caste Certificate (Revenue dept / Nadakacheri), ~21 days",
+   "kn": "ಸೇವಾ ಸಿಂಧು → ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ (ಕಂದಾಯ ಇಲಾಖೆ / ನಾಡಕಚೇರಿ), ~21 ದಿನ"
+  },
+  "count": 66,
+  "count_listed": 66,
+  "aliases": [
+   "caste",
+   "\\bsc\\s*/\\s*st\\b",
+   "community\\s*certificate",
+   "belong\\w*\\s*to\\s*.{0,40}communit",
+   "tribe",
+   "category\\s*certificate",
+   "\\bobc\\b",
+   "ಜಾತಿ"
+  ]
+ },
+ {
+  "key": "birth_certificate",
+  "label": {
+   "en": "Birth certificate",
+   "kn": "ಜನನ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "जन्म प्रमाण पत्र"
+  },
+  "icon": "👶",
+  "how_to_get": {
+   "en": "Municipality / Gram Panchayat birth & death registrar (e-Janma)",
+   "kn": "ನಗರಸಭೆ / ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಜನನ-ಮರಣ ನೋಂದಣಾಧಿಕಾರಿ (ಇ-ಜನ್ಮ)"
+  },
+  "count": 10,
+  "count_listed": 10,
+  "aliases": [
+   "birth\\s*certificate",
+   "\\bbirth\\b",
+   "ಜನನ"
+  ]
+ },
+ {
+  "key": "death_certificate",
+  "label": {
+   "en": "Death certificate",
+   "kn": "ಮರಣ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "मृत्यु प्रमाण पत्र"
+  },
+  "icon": "🕯️",
+  "how_to_get": {
+   "en": "Municipality / Gram Panchayat birth & death registrar (e-Janma)",
+   "kn": "ನಗರಸಭೆ / ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಜನನ-ಮರಣ ನೋಂದಣಾಧಿಕಾರಿ (ಇ-ಜನ್ಮ)"
+  },
+  "count": 27,
+  "count_listed": 27,
+  "aliases": [
+   "death",
+   "deceased",
+   "ಮರಣ"
+  ]
+ },
+ {
+  "key": "age_proof",
+  "label": {
+   "en": "Age proof",
+   "kn": "ವಯಸ್ಸಿನ ಪುರಾವೆ",
+   "hi": "आयु प्रमाण"
+  },
+  "icon": "🎂",
+  "how_to_get": {
+   "en": "Birth certificate, SSLC marks card or Seva Sindhu → Age Certificate",
+   "kn": "ಜನನ ಪ್ರಮಾಣಪತ್ರ, ಎಸ್‌ಎಸ್‌ಎಲ್‌ಸಿ ಅಂಕಪಟ್ಟಿ ಅಥವಾ ಸೇವಾ ಸಿಂಧು → ವಯಸ್ಸಿನ ಪ್ರಮಾಣಪತ್ರ"
+  },
+  "count": 42,
+  "count_listed": 42,
+  "aliases": [
+   "\\bage\\b",
+   "date\\s*of\\s*birth",
+   "\\bdob\\b",
+   "ವಯಸ್ಸ"
+  ]
+ },
+ {
+  "key": "study_certificate",
+  "label": {
+   "en": "Marks card / study certificate",
+   "kn": "ಅಂಕಪಟ್ಟಿ / ವ್ಯಾಸಂಗ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "अंकपत्र / अध्ययन प्रमाण पत्र"
+  },
+  "icon": "🎓",
+  "how_to_get": {
+   "en": "Your school / college / university (SSLC, PUC, degree marks cards, TC)",
+   "kn": "ನಿಮ್ಮ ಶಾಲೆ / ಕಾಲೇಜು / ವಿಶ್ವವಿದ್ಯಾಲಯ (ಎಸ್‌ಎಸ್‌ಎಲ್‌ಸಿ, ಪಿಯುಸಿ, ಪದವಿ ಅಂಕಪಟ್ಟಿ, ಟಿಸಿ)"
+  },
+  "count": 177,
+  "count_listed": 177,
+  "aliases": [
+   "marks?\\s*-?\\s*(card|sheet|list|memo)",
+   "\\bmarks\\b",
+   "\\bsslc\\b",
+   "\\bpuc\\b",
+   "\\bp\\.u\\.c",
+   "\\bs\\.s\\.l\\.c",
+   "\\btc\\b",
+   "transfer\\s*certificate",
+   "study\\s*certificate",
+   "\\bstudy\\b",
+   "\\bdegree\\b",
+   "diploma",
+   "educational\\s*qualification",
+   "education(al)?\\s*certificates?",
+   "headmaster",
+   "qualification\\s*certificate",
+   "convocation",
+   "provisional",
+   "semester",
+   "\\b(10|12)th\\b",
+   "school\\s*leaving",
+   "migration",
+   "hall\\s*ticket",
+   "admission\\s*ticket",
+   "\\bb\\.?\\s*sc\\b",
+   "\\bm\\.?\\s*sc\\b",
+   "\\bmbbs\\b",
+   "\\bb\\.\\s*e\\.?(?=\\s|$|,|/)(?!\\s*(the|a|an|of|in|to|and|made|submitted|uploaded|attested|signed|issued|provided|enclosed|produced|accompanied)\\b)",
+   "\\bb\\.?\\s*tech\\b",
+   "college\\s*(id|certificate)",
+   "(letter|certificate)\\s*from\\s*(the\\s*)?(college\\s*)?principal",
+   "school\\s*(certificate|admission)",
+   "\\bid\\s*card\\s*of\\s*the\\s*institut",
+   "bonafide",
+   "rural\\s*certificate",
+   "kannada\\s*medium",
+   "bachelor",
+   "master\\s*of",
+   "midwi",
+   "course\\s*completion",
+   "passing\\s*certificate",
+   "merit\\s*(and\\s*participation\\s*)?certificate",
+   "academic",
+   "ph\\.?\\s*d\\b",
+   "m\\.?\\s*phil",
+   "thesis",
+   "ಅಂಕಪಟ್ಟಿ",
+   "ವ್ಯಾಸಂಗ"
+  ]
+ },
+ {
+  "key": "land_records",
+  "label": {
+   "en": "Land records (RTC / Pahani)",
+   "kn": "ಪಹಣಿ / ಆರ್‌ಟಿಸಿ (ಭೂ ದಾಖಲೆ)",
+   "hi": "भूमि अभिलेख (आरटीसी / पहाणी)"
+  },
+  "icon": "🌾",
+  "how_to_get": {
+   "en": "Bhoomi (landrecords.karnataka.gov.in) / Nadakacheri / Grama One",
+   "kn": "ಭೂಮಿ (landrecords.karnataka.gov.in) / ನಾಡಕಚೇರಿ / ಗ್ರಾಮ ಒನ್"
+  },
+  "count": 61,
+  "count_listed": 61,
+  "aliases": [
+   "\\brtcs?\\b",
+   "r\\.t\\.c",
+   "pahani",
+   "pahan",
+   "record\\s*of\\s*rights",
+   "land\\s*records?",
+   "\\bland\\b",
+   "mutation",
+   "\\bm\\.?r\\.?\\s*copy",
+   "survey\\s*(no|number|sketch|map)",
+   "\\bphodi\\b",
+   "tippan",
+   "akarband",
+   "\\bhissa\\b",
+   "\\b11\\s*-?\\s*e\\b",
+   "atlas",
+   "\\bfarmer",
+   "agricultur",
+   "ಪಹಣಿ",
+   "ಭೂಮಿ"
+  ]
+ },
+ {
+  "key": "property_documents",
+  "label": {
+   "en": "Property documents (deed / khata / tax)",
+   "kn": "ಆಸ್ತಿ ದಾಖಲೆಗಳು (ಪತ್ರ / ಖಾತಾ / ತೆರಿಗೆ)",
+   "hi": "संपत्ति दस्तावेज़"
+  },
+  "icon": "🏘️",
+  "how_to_get": {
+   "en": "Sub-Registrar office (Kaveri) / ULB or Gram Panchayat (khata, tax receipt)",
+   "kn": "ಉಪ ನೋಂದಣಾಧಿಕಾರಿ ಕಚೇರಿ (ಕಾವೇರಿ) / ನಗರಸ್ಥಳೀಯ ಸಂಸ್ಥೆ ಅಥವಾ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ (ಖಾತಾ, ತೆರಿಗೆ ರಸೀದಿ)"
+  },
+  "count": 193,
+  "count_listed": 193,
+  "aliases": [
+   "\\bdeed\\b",
+   "property",
+   "kh?ath?a",
+   "commencement\\s*certificate",
+   "allotted\\s*(site|flat)",
+   "encumbrance",
+   "\\bec\\b(?!\\s*meeting)",
+   "\\bdeeds?\\b",
+   "agreement",
+   "tenan",
+   "allotment",
+   "house\\s*tax",
+   "tax\\s*paid",
+   "building\\s*plan",
+   "approved\\s*(plan|layout)",
+   "\\blayout\\b",
+   "site\\s*plan",
+   "possession",
+   "\\bsketch\\b",
+   "blue\\s*print",
+   "\\bplan\\s*copy",
+   "ownership",
+   "\\bsite\\b",
+   "lease",
+   "\\bwill\\b",
+   "\\bbuilding\\b",
+   "\\bplot\\b",
+   "form\\s*-?\\s*(3|9|11\\s*-?\\s*b)\\b",
+   "ಖಾತ",
+   "ಆಸ್ತಿ"
+  ]
+ },
+ {
+  "key": "disability_certificate",
+  "label": {
+   "en": "Disability certificate / UDID",
+   "kn": "ಅಂಗವಿಕಲತೆ ಪ್ರಮಾಣಪತ್ರ / ಯುಡಿಐಡಿ",
+   "hi": "दिव्यांगता प्रमाण पत्र / UDID"
+  },
+  "icon": "♿",
+  "how_to_get": {
+   "en": "District hospital medical board → UDID card (swavlambancard.gov.in)",
+   "kn": "ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ ವೈದ್ಯಕೀಯ ಮಂಡಳಿ → ಯುಡಿಐಡಿ ಕಾರ್ಡ್ (swavlambancard.gov.in)"
+  },
+  "count": 44,
+  "count_listed": 44,
+  "aliases": [
+   "disab",
+   "\\budid\\b",
+   "handicap",
+   "specially\\s*-?\\s*abled",
+   "differently\\s*-?\\s*abled",
+   "physically\\s*challenged",
+   "\\bpwd\\b",
+   "blind",
+   "deaf",
+   "ಅಂಗವಿಕಲ"
+  ]
+ },
+ {
+  "key": "residence_certificate",
+  "label": {
+   "en": "Residence certificate",
+   "kn": "ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "निवास प्रमाण पत्र"
+  },
+  "icon": "📍",
+  "how_to_get": {
+   "en": "Seva Sindhu → Residence Certificate (Revenue dept / Nadakacheri)",
+   "kn": "ಸೇವಾ ಸಿಂಧು → ವಾಸಸ್ಥಳ ಪ್ರಮಾಣಪತ್ರ (ಕಂದಾಯ ಇಲಾಖೆ / ನಾಡಕಚೇರಿ)"
+  },
+  "count": 35,
+  "count_listed": 35,
+  "aliases": [
+   "residen(ce|t|tial)\\s*(certificate|proof)",
+   "proof\\s*of\\s*residence",
+   "domic(i)?le",
+   "nativity",
+   "\\b371\\s*\\(?j",
+   "hyderabad\\s*-?\\s*karnataka",
+   "kalyana\\s*karnataka",
+   "ವಾಸಸ್ಥಳ"
+  ]
+ },
+ {
+  "key": "family_tree",
+  "label": {
+   "en": "Family tree (genealogy) certificate",
+   "kn": "ವಂಶವೃಕ್ಷ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "वंशावली प्रमाण पत्र"
+  },
+  "icon": "🌳",
+  "how_to_get": {
+   "en": "Nadakacheri / Village Accountant (Vamshavruksha)",
+   "kn": "ನಾಡಕಚೇರಿ / ಗ್ರಾಮ ಲೆಕ್ಕಾಧಿಕಾರಿ (ವಂಶವೃಕ್ಷ)"
+  },
+  "count": 23,
+  "count_listed": 23,
+  "aliases": [
+   "genealog",
+   "family\\s*tree",
+   "vamsha",
+   "family\\s*member",
+   "legal\\s*heir",
+   "surviv",
+   "ವಂಶವೃಕ್ಷ"
+  ]
+ },
+ {
+  "key": "self_declaration",
+  "label": {
+   "en": "Self-declaration",
+   "kn": "ಸ್ವಯಂ ಘೋಷಣೆ",
+   "hi": "स्व-घोषणा"
+  },
+  "icon": "📝",
+  "how_to_get": {
+   "en": "Write & sign it yourself (format on Seva Sindhu)",
+   "kn": "ನೀವೇ ಬರೆದು ಸಹಿ ಮಾಡಿ (ನಮೂನೆ ಸೇವಾ ಸಿಂಧುನಲ್ಲಿ)"
+  },
+  "count": 90,
+  "count_listed": 90,
+  "aliases": [
+   "declaration",
+   "undertaking",
+   "self\\s*-?\\s*attest",
+   "ಘೋಷಣೆ"
+  ]
+ },
+ {
+  "key": "application_form",
+  "label": {
+   "en": "Application form / covering letter",
+   "kn": "ಅರ್ಜಿ ನಮೂನೆ / ಮನವಿ ಪತ್ರ",
+   "hi": "आवेदन पत्र"
+  },
+  "icon": "📄",
+  "how_to_get": {
+   "en": "Filled on Seva Sindhu (download the form if asked)",
+   "kn": "ಸೇವಾ ಸಿಂಧುನಲ್ಲಿ ಭರ್ತಿ ಮಾಡಿ (ಅಗತ್ಯವಿದ್ದರೆ ನಮೂನೆ ಡೌನ್‌ಲೋಡ್)"
+  },
+  "count": 170,
+  "count_listed": 170,
+  "aliases": [
+   "application",
+   "\\bform\\b",
+   "covering\\s*letter",
+   "request\\s*letter",
+   "letter\\s*(of|from)\\s*(the\\s*)?applicant",
+   "\\bletter\\b",
+   "ಅರ್ಜಿ"
+  ]
+ },
+ {
+  "key": "affidavit",
+  "label": {
+   "en": "Affidavit (notarised)",
+   "kn": "ಪ್ರಮಾಣ ಪತ್ರ (ಅಫಿಡವಿಟ್)",
+   "hi": "शपथ पत्र"
+  },
+  "icon": "⚖️",
+  "how_to_get": {
+   "en": "Notary / stamp paper (₹20–100)",
+   "kn": "ನೋಟರಿ / ಸ್ಟಾಂಪ್ ಪೇಪರ್ (₹20–100)"
+  },
+  "count": 118,
+  "count_listed": 118,
+  "aliases": [
+   "aff[ia]davit",
+   "notar",
+   "indemnity",
+   "stamp\\s*paper",
+   "ಅಫಿಡವಿಟ್"
+  ]
+ },
+ {
+  "key": "ppo",
+  "label": {
+   "en": "Pension papers (PPO)",
+   "kn": "ಪಿಂಚಣಿ ದಾಖಲೆ (ಪಿಪಿಒ)",
+   "hi": "पेंशन पेपर (PPO)"
+  },
+  "icon": "👴",
+  "how_to_get": {
+   "en": "Your pension-sanctioning office / treasury (Khajane-2)",
+   "kn": "ಪಿಂಚಣಿ ಮಂಜೂರು ಕಚೇರಿ / ಖಜಾನೆ (ಖಜಾನೆ-2)"
+  },
+  "count": 11,
+  "count_listed": 11,
+  "aliases": [
+   "\\bppo\\b",
+   "\\b(life|living)\\s*certificate",
+   "pension",
+   "ಪಿಂಚಣಿ"
+  ]
+ },
+ {
+  "key": "salary_certificate",
+  "label": {
+   "en": "Salary / employment certificate",
+   "kn": "ವೇತನ / ಉದ್ಯೋಗ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "वेतन / रोजगार प्रमाण पत्र"
+  },
+  "icon": "💼",
+  "how_to_get": {
+   "en": "Your employer / HR office (salary slip, appointment order, service certificate)",
+   "kn": "ನಿಮ್ಮ ಉದ್ಯೋಗದಾತ / ಕಚೇರಿ (ವೇತನ ಚೀಟಿ, ನೇಮಕಾತಿ ಆದೇಶ, ಸೇವಾ ಪ್ರಮಾಣಪತ್ರ)"
+  },
+  "count": 89,
+  "count_listed": 89,
+  "aliases": [
+   "salary",
+   "pay\\s*-?\\s*slip",
+   "employ",
+   "service\\s*(certificate|records?|register|book|particulars)",
+   "appointment",
+   "experience",
+   "working\\s*certificate",
+   "\\bworker",
+   "labou?r\\s*card",
+   "e\\s*-?\\s*shram",
+   "ವೇತನ"
+  ]
+ },
+ {
+  "key": "business_registration",
+  "label": {
+   "en": "Business registration / trade licence",
+   "kn": "ವ್ಯಾಪಾರ ನೋಂದಣಿ / ಉದ್ದಿಮೆ ಪರವಾನಗಿ",
+   "hi": "व्यवसाय पंजीकरण / ट्रेड लाइसेंस"
+  },
+  "icon": "🏪",
+  "how_to_get": {
+   "en": "ULB trade licence / Udyam (udyamregistration.gov.in) / GST portal",
+   "kn": "ನಗರಸ್ಥಳೀಯ ಸಂಸ್ಥೆ ಉದ್ದಿಮೆ ಪರವಾನಗಿ / ಉದ್ಯಮ್ ನೋಂದಣಿ / ಜಿಎಸ್‌ಟಿ ಪೋರ್ಟಲ್"
+  },
+  "count": 149,
+  "count_listed": 149,
+  "aliases": [
+   "trade\\s*licen",
+   "\\bgst",
+   "g\\.s\\.t",
+   "incorporation",
+   "partnership",
+   "memorandum",
+   "articles\\s*of\\s*association",
+   "udyog",
+   "udyam",
+   "\\bmsme\\b",
+   "\\bssi\\b",
+   "\\bfirm\\b",
+   "shops?\\s*(and|&)\\s*(commercial\\s*)?establishment",
+   "company",
+   "\\bfssai\\b",
+   "\\bproprietor",
+   "\\bsociety",
+   "constitution",
+   "\\bvat\\b",
+   "\\btin\\b",
+   "\\bgmp\\b",
+   "\\btrust\\b",
+   "\\bbye?\\s*-?\\s*laws?\\b",
+   "\\bcin\\b",
+   "\\bfactory\\b",
+   "\\bindustr",
+   "\\bunit\\b",
+   "\\bshop\\b",
+   "\\bdealer",
+   "\\bboard\\s*resolution",
+   "\\bdirectors?\\b",
+   "\\bfirms?\\b",
+   "ಉದ್ದಿಮೆ"
+  ]
+ },
+ {
+  "key": "medical_certificate",
+  "label": {
+   "en": "Medical / fitness certificate",
+   "kn": "ವೈದ್ಯಕೀಯ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "चिकित्सा प्रमाण पत्र"
+  },
+  "icon": "🩺",
+  "how_to_get": {
+   "en": "Government hospital / registered medical practitioner",
+   "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ / ನೋಂದಾಯಿತ ವೈದ್ಯರು"
+  },
+  "count": 59,
+  "count_listed": 59,
+  "aliases": [
+   "medical",
+   "doctor",
+   "hospital",
+   "fitness",
+   "health",
+   "physician",
+   "blood",
+   "\\bvaccin",
+   "surgeon",
+   "x\\s*-?\\s*ray",
+   "discharge\\s*summary",
+   "pregnan",
+   "\\bdelivery\\s*(certificate|record)",
+   "ವೈದ್ಯಕೀಯ"
+  ]
+ },
+ {
+  "key": "marriage_certificate",
+  "label": {
+   "en": "Marriage certificate",
+   "kn": "ವಿವಾಹ ಪ್ರಮಾಣಪತ್ರ",
+   "hi": "विवाह प्रमाण पत्र"
+  },
+  "icon": "💍",
+  "how_to_get": {
+   "en": "Sub-Registrar office (Kaveri) – marriage registration",
+   "kn": "ಉಪ ನೋಂದಣಾಧಿಕಾರಿ ಕಚೇರಿ (ಕಾವೇರಿ) – ವಿವಾಹ ನೋಂದಣಿ"
+  },
+  "count": 28,
+  "count_listed": 28,
+  "aliases": [
+   "marriage",
+   "wedding",
+   "\\bspouse",
+   "\\bhusband\\b",
+   "\\bwife\\b",
+   "widow",
+   "divorc",
+   "ವಿವಾಹ"
+  ]
+ },
+ {
+  "key": "police_noc",
+  "label": {
+   "en": "Police / NOC clearance",
+   "kn": "ಪೊಲೀಸ್ / ನಿರಾಕ್ಷೇಪಣಾ ಪತ್ರ (ಎನ್‌ಒಸಿ)",
+   "hi": "पुलिस / अनापत्ति प्रमाण पत्र (NOC)"
+  },
+  "icon": "🛡️",
+  "how_to_get": {
+   "en": "Issuing department / police station (Seva Sindhu → Police verification)",
+   "kn": "ಸಂಬಂಧಿತ ಇಲಾಖೆ / ಪೊಲೀಸ್ ಠಾಣೆ (ಸೇವಾ ಸಿಂಧು → ಪೊಲೀಸ್ ಪರಿಶೀಲನೆ)"
+  },
+  "count": 107,
+  "count_listed": 107,
+  "aliases": [
+   "\\bnoc\\b",
+   "no\\s*-?\\s*dues?\\b",
+   "\\bcbfc\\b",
+   "no\\s*-?\\s*objection",
+   "police",
+   "\\bf\\.?\\s*i\\.?\\s*r\\b",
+   "character",
+   "clearance",
+   "consent\\s*(for|to)\\s*(operat|establish)",
+   "\\bcfo\\b",
+   "\\bcfe\\b",
+   "court",
+   "ನಿರಾಕ್ಷೇಪಣ"
+  ]
+ },
+ {
+  "key": "previous_certificate",
+  "label": {
+   "en": "Previous certificate / licence copy",
+   "kn": "ಹಿಂದಿನ ಪ್ರಮಾಣಪತ್ರ / ಪರವಾನಗಿ ಪ್ರತಿ",
+   "hi": "पिछला प्रमाण पत्र / लाइसेंस प्रति"
+  },
+  "icon": "🗂️",
+  "how_to_get": {
+   "en": "Copy of the certificate / licence you already hold",
+   "kn": "ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ ಇರುವ ಪ್ರಮಾಣಪತ್ರ / ಪರವಾನಗಿಯ ಪ್ರತಿ"
+  },
+  "count": 244,
+  "count_listed": 244,
+  "aliases": [
+   "previous",
+   "\\bold\\b",
+   "original",
+   "existing",
+   "earlier",
+   "renewal",
+   "\\blost\\b",
+   "duplicate",
+   "\\blicen[cs]e",
+   "\\bregist(ration|ry|ered)\\b",
+   "permission",
+   "authori[sz]ation",
+   "nomination",
+   "\\border\\s*copy",
+   "government\\s*order",
+   "\\bsanction",
+   "occupational\\s*certificate",
+   "discharge\\s*book",
+   "certificate\\s*issued",
+   "\\bvalid\\b",
+   "\\bpermit\\b",
+   "\\brc\\b",
+   "\\bcopy\\s*of\\s*(the\\s*)?certificate",
+   "\\bcard\\b"
+  ]
+ },
+ {
+  "key": "fee_receipt",
+  "label": {
+   "en": "Fee receipt / challan",
+   "kn": "ಶುಲ್ಕ ರಸೀದಿ / ಚಲನ್",
+   "hi": "शुल्क रसीद / चालान"
+  },
+  "icon": "🧾",
+  "how_to_get": {
+   "en": "Pay online on Seva Sindhu / Khajane-2 challan / bank DD",
+   "kn": "ಸೇವಾ ಸಿಂಧುನಲ್ಲಿ ಆನ್‌ಲೈನ್ ಪಾವತಿ / ಖಜಾನೆ-2 ಚಲನ್ / ಬ್ಯಾಂಕ್ ಡಿಡಿ"
+  },
+  "count": 133,
+  "count_listed": 133,
+  "aliases": [
+   "challan",
+   "chalan",
+   "receipt",
+   "demand\\s*draft",
+   "\\bd\\.?d\\.?\\b",
+   "\\bfees?\\b",
+   "treasury",
+   "payment",
+   "\\bpaid\\b",
+   "khaja?ne",
+   "bank\\s*guarantee",
+   "ರಸೀದಿ"
+  ]
+ },
+ {
+  "key": "project_report",
+  "label": {
+   "en": "Project report / quotation / plans",
+   "kn": "ಯೋಜನಾ ವರದಿ / ದರಪಟ್ಟಿ",
+   "hi": "परियोजना रिपोर्ट / कोटेशन"
+  },
+  "icon": "📊",
+  "how_to_get": {
+   "en": "Prepare yourself / chartered accountant / engineer",
+   "kn": "ನೀವೇ / ಲೆಕ್ಕಪರಿಶೋಧಕರು / ಎಂಜಿನಿಯರ್ ತಯಾರಿಸಿ"
+  },
+  "count": 186,
+  "count_listed": 186,
+  "aliases": [
+   "project\\s*report",
+   "\\bdpr\\b",
+   "business\\s*plan",
+   "quotation",
+   "estimate",
+   "invoice",
+   "\\bbills?\\s*(of|regarding|for)\\s*(the\\s*)?(purchase|equipment|machinery)",
+   "structural",
+   "manufactur",
+   "\\bprocess\\b",
+   "waste",
+   "pollution",
+   "water\\s*balance",
+   "\\blist\\s*of",
+   "\\blabel",
+   "\\bsamples?\\b",
+   "write\\s*-?\\s*up",
+   "proforma",
+   "template",
+   "instrument",
+   "first\\s*aid",
+   "navigation",
+   "\\bcost\\b",
+   "survey\\s*certificate",
+   "\\binsurance\\b",
+   "synopsis",
+   "builders?\\s*certificate",
+   "elevation",
+   "schematic",
+   "floor\\s*plan",
+   "script",
+   "\\bdetails\\b",
+   "balance\\s*sheet",
+   "audit",
+   "\\bca\\b",
+   "chartered\\s*accountant",
+   "route\\s*map",
+   "\\bmap\\b",
+   "drawing",
+   "\\blayout\\s*of",
+   "list\\s*of\\s*(equipment|machinery|staff|members)",
+   "equipment",
+   "machinery",
+   "technical",
+   "specification",
+   "report",
+   "\\bplan\\b",
+   "\\bdetails\\s*of\\b",
+   "capacity",
+   "\\bstatement\\b",
+   "ವರದಿ"
+  ]
+ },
+ {
+  "key": "other",
+  "label": {
+   "en": "Other documents",
+   "kn": "ಇತರ ದಾಖಲೆಗಳು",
+   "hi": "अन्य दस्तावेज़"
+  },
+  "icon": "📎",
+  "how_to_get": {
+   "en": "See the service's document list",
+   "kn": "ಸೇವೆಯ ದಾಖಲೆ ಪಟ್ಟಿ ನೋಡಿ"
+  },
+  "count": 190,
+  "count_listed": 0,
+  "aliases": []
+ }
+]
