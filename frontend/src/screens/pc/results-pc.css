@@ -1,0 +1,41 @@
+/* Owner: A-PCShell. ResultsPC – tokens only (Sanzo Wada No. 271). */
+.rpc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.rpc-tile {
+  position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  padding: 20px 22px 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+  transition: transform .2s var(--ease-out), box-shadow .2s, border-color .2s; animation: slide-up .45s var(--ease-out) both;
+}
+.rpc-tile::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--border); }
+.rpc-tile.is-likely::before { background: var(--success); }
+.rpc-tile.is-possible::before { background: var(--warning); }
+.rpc-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+.rpc-tile.is-check { background: color-mix(in srgb, var(--wada-cobalt) 5%, var(--card)); box-shadow: none; }
+.rpc-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rpc-cat { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.rpc-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; color: var(--ink); }
+.rpc-amt { display: flex; align-items: baseline; gap: 6px; }
+.rpc-amt .money { font-size: 2rem; line-height: 1; color: var(--accent-strong); }
+.rpc-amt .per { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); letter-spacing: .08em; }
+.rpc-amt-check { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rpc-benefit { font-size: .88rem; color: var(--muted); line-height: 1.45; }
+.rpc-why { display: flex; align-items: flex-start; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 12px; background: var(--primary-soft); }
+.rpc-why-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.rpc-why-txt .mono-label { font-size: .6rem; color: var(--primary-strong); }
+.rpc-why-txt p { font-size: .9rem; line-height: 1.45; color: var(--ink); }
+.rpc-why .speak-btn { min-height: 36px; padding: 4px 10px; font-size: .85rem; flex: 0 0 auto; }
+.rpc-note { font-size: .86rem; color: var(--muted); }
+.rpc-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .78rem; color: var(--muted); margin-top: auto; }
+.rpc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.rpc-src { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.rpc-src:hover { color: var(--accent-strong); }
+.rpc-sec-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.rpc-sec-head h2 { font-size: 1.45rem; }
+.rpc-sec-total { font-size: .95rem; color: var(--muted); }
+.rpc-sec-total .money { font-size: 1.3rem; color: var(--accent-strong); }
+.rpc-empty { color: var(--muted); }
+.rpc-kpi-btn { text-align: left; cursor: pointer; font: inherit; color: inherit; transition: transform .2s var(--ease-out), box-shadow .2s, border-color .2s; }
+.rpc-kpi-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+.rpc-claim h3 { font-size: 1.55rem; line-height: 1.15; }
+.rpc-claim .btn { margin-top: 4px; }
+.rpc-links { display: flex; flex-direction: column; gap: 10px; }
+.rpc-again .ico { background: var(--accent-soft); color: var(--accent-strong); font-size: 1.2rem; }
