@@ -1,9 +1,9 @@
 // Owner: A3. t(key, lang) merges all dictionaries; missing → en → key.
 import common from './common.js'; import onboarding from './onboarding.js'; import wallet from './wallet.js'
-import results from './results.js'; import apply from './apply.js'; import rti from './rti.js'; import check from './check.js'
+import results from './results.js'; import apply from './apply.js'; import rti from './rti.js'; import check from './check.js'; import home from './home.js'
 import { useStore } from '../lib/store.js'
 
-const dicts = [common, onboarding, wallet, results, apply, rti, check]
+const dicts = [common, onboarding, wallet, results, apply, rti, check, home]
 
 export function t(key, lang = 'kn') {
   for (const d of dicts) if (d?.[lang]?.[key] != null) return d[lang][key]
