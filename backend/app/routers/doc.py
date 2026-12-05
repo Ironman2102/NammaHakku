@@ -204,3 +204,33 @@ def extract(body: DocIn):
             elif not has(raw.get(k)):
                 raw[k] = v
     return {"fields": to_profile(dt, raw), "engine": VISION_MODEL, "photos_read": len(results)}
+
+
+class FaceIn(BaseModel):
+    image: str
+
+
+@router.post("/doc/face")
+def face(body: FaceIn):
+    """Locate the printed photo of the person on an ID card. Returns box as fractions (0..1) of width/height."""
+    b64 = body.image.split(",", 1)[1] if body.image.startswith("data:") else body.image
+    prompt = ('Find the photo of the person printed on this ID card. Return ONLY JSON {"found": bool, "box": [x1, y1, x2, y2]} '
+              "with integer coordinates from 0 to 1000 relative to the image width and height, covering the whole printed photo. "
+              'If there is no printed photo, return {"found": false, "box": null}.')
+    payload = {"model": VISION_MODEL, "stream": False, "think": False, "format": "json",
+               "options": {"temperature": 0, "num_ctx": 8192},
+               "messages": [{"role": "user", "content": prompt, "images": [b64]}]}
+    try:
+        r = httpx.post(f"{config.OLLAMA_URL}/api/chat", json=payload, timeout=120)
+        r.raise_for_status()
+        msg = r.json().get("message", {})
+        out = json.loads(extract_json_block(msg.get("content") or msg.get("thinking") or ""))
+    except Exception as e:
+        raise HTTPException(503, f"Could not find a photo: {type(e).__name__}")
+    box = out.get("box") if isinstance(out, dict) else None
+    if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, (int, float)) for v in box)):
+        return {"found": False, "box": None}
+    x1, y1, x2, y2 = [max(0.0, min(1.0, v / 1000)) for v in box]
+    w, h = x2 - x1, y2 - y1
+    plausible = 0.05 < w < 0.6 and 0.1 < h < 0.9 and 0.4 < (h / max(w, 1e-6)) < 3.5   # a portrait-ish photo, not the whole card
+    return {"found": bool(plausible), "box": [x1, y1, x2, y2] if plausible else None}
