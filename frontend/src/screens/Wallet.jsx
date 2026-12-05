@@ -82,16 +82,20 @@ export default function Wallet() {
     setBusy({ type, progress: 0 })
     try {
       const prev = replace ? [] : (getState().docs[id]?.[type]?.pages || (getState().docs[id]?.[type]?.dataUrl ? [getState().docs[id][type].dataUrl] : []))
-      const added = []
-      for (const src of list) added.push(await compressImage(src))
+      const added = [], addedSharp = []
+      for (const src of list) {
+        added.push(await compressImage(src))                    // small copy kept on the phone (storage limit)
+        addedSharp.push(await compressImage(src, 2048, 0.9))    // sharp copy only sent to our laptop's AI (small address text)
+      }
       const pages = [...prev, ...added].slice(-4)            // keep up to 4 photos per document
+      const sharpPages = [...prev, ...addedSharp].slice(-4)
       let ocrText = ''
       let fields = {}, answered = {}
       if (type !== 'photo') {
         // 1st choice: local vision AI on our laptop reads ALL photos of this document together
         try {
           setBusy({ type, progress: 15 })
-          const r = await api.docExtract(pages, type)
+          const r = await api.docExtract(sharpPages, type)
           fields = r.fields || {}
           for (const k of Object.keys(fields)) answered[k] = true
           ocrText = '[read by local vision AI from ' + pages.length + ' photo(s)] ' + JSON.stringify({ ...fields, aadhaarLast4: fields.aadhaarLast4 ? 'XXXX ' + fields.aadhaarLast4 : undefined })
