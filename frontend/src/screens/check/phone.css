@@ -366,9 +366,14 @@
 .fn-why { margin: 12px 0 0; font-size: 16px; line-height: 1.45; }
 .fn-left { margin-top: 14px; font-weight: 700; font-size: 18px; color: var(--ph-green); }
 .fn-card .ph-cta { width: 100%; }
-.fn-reality { font-weight: 600; color: var(--c-aqua, #B2DFDB); }
+.fn-reality { font-weight: 600; color: var(--c-aqua, #ADBDCC); }
 @keyframes fn-up { from { opacity: 0; transform: translateY(10px); } }
 @keyframes fn-pop { from { opacity: 0; transform: translateX(var(--tx, 0)) scale(.9); } }
 .fn-toast { --tx: -50%; }
 @keyframes fn-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fn-card, .fn-card-in, .fn-toast, .fn-start, .fn-bar i { animation: none; transition: none; } }
+
+/* dark surfaces use the on-dark accent (cyan) for numbers */
+.ph-top, .ph-reveal { --ph-accent: var(--accent-on-dark); }
+.ph-top { --ph-gray: var(--muted-on-dark); }
+.ph-reveal { --ph-on-accent: var(--c-deep, #061B31); --ph-green: var(--c-mint, #34D399); --ph-gray: var(--muted-on-dark); }

@@ -28,6 +28,7 @@ export const routes = [
   { path: '/letter', Component: device('Letter', () => import('./screens/Letter.jsx')) },
   { path: '/questions', Component: L(() => import('./screens/Questions.jsx')) },
   { path: '/results', Component: device('Results', () => import('./screens/Results.jsx')) },
+  { path: '/more-docs', Component: device('MoreDocs', () => import('./screens/MoreDocs.jsx')) },
   { path: '/family', Component: device('Family', () => import('./screens/Family.jsx')) },
   { path: '/life', Component: device('LifeEvents', () => import('./screens/LifeEvents.jsx')) },
   { path: '/apply/:schemeId', Component: device('Apply', () => import('./screens/Apply.jsx')) },

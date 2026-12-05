@@ -1,0 +1,28 @@
+/* "More documents?" page + unlock card – theme tokens only */
+.md { display: flex; flex-direction: column; gap: 14px; }
+.md-sub { margin: 0; color: var(--muted); line-height: 1.5; }
+.md-sub b { color: var(--text); }
+.md-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.md-wide .md-list { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.md-row { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.md-row.on { border-color: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+.md-tick { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; background: none; border: 0; text-align: left; color: var(--text); font: inherit; cursor: pointer; min-height: 64px; }
+.md-ico { font-size: 26px; flex: none; }
+.md-name { flex: 1; font-weight: 700; font-size: 16px; line-height: 1.3; display: flex; flex-direction: column; gap: 2px; }
+.md-name small { font-weight: 600; font-size: 13px; color: var(--accent-strong); }
+.md-check { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border-strong); display: grid; place-items: center; font-weight: 900; color: #fff; }
+.md-row.on .md-check { background: var(--success); border-color: var(--success); }
+.md-how { padding: 0 14px 12px 52px; font-size: 13.5px; color: var(--muted); }
+.md-how summary { cursor: pointer; color: var(--accent-strong); font-weight: 600; }
+.md-how p { margin: 6px 0 0; line-height: 1.45; }
+.md-none { color: var(--muted); }
+.md-foot { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 0 calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); }
+.md-wide .md-foot { flex-direction: row; align-items: center; background: none; position: static; }
+.md-gain { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, #fff 22%, transparent); font-size: .85em; }
+.md-wait { display: grid; place-items: center; padding: 48px; }
+.md-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius); background: var(--accent-soft); border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent); color: var(--text); flex-wrap: wrap; }
+.md-card-ico { font-size: 30px; }
+.md-card-txt { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.md-card-txt span { color: var(--muted); font-size: 14px; }
+.md-card .btn { flex: none; }
+.rpc-unlock { margin: 18px 0 8px; }

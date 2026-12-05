@@ -1,6 +1,8 @@
 // Owner: A5. Results: ₹ unclaimed counter + matched scheme cards (+ family sections).
 // Also exports small shared helpers used by A5's other screens (Questions, Family, LifeEvents).
 import { useEffect, useRef, useState } from 'react'
+import { heldDocs, splitResults } from '../lib/rank.js'
+import { UnlockCard } from '../components/MoreDocs.jsx'
 import { useNavigate } from 'react-router-dom'
 import { useStore, actions } from '../lib/store'
 import { api, LANG_CODE } from '../lib/api'
@@ -204,9 +206,12 @@ export default function Results() {
   const me = actions.activeProfile() || state.profiles[0] || null
   const others = state.profiles.filter(p => me && p.id !== me.id)
 
-  const myMatches = schemes && me ? sortMatches(M.matchSchemes(me, schemes)) : []
-  const otherMatches = schemes ? others.map(p => ({ p, ms: sortMatches(M.matchSchemes(p, schemes)) })) : []
-  const total = schemes && me ? M.totalUnclaimed(myMatches, me) : 0
+  const allMine = schemes && me ? sortMatches(M.matchSchemes(me, schemes)) : []
+  // top 10 always; more only after the "more documents" page
+  const split = me ? splitResults(allMine, heldDocs(state.docs?.[me.id], me), !!me.extra_docs_done) : { top: [], unlocked: [], lockedCount: 0 }
+  const myMatches = [...split.top, ...split.unlocked]
+  const otherMatches = schemes ? others.map(p => ({ p, ms: splitResults(M.matchSchemes(p, schemes), heldDocs(state.docs?.[p.id], p), false).top })) : []
+  const total = schemes && me ? M.totalUnclaimed(allMine, me) : 0
   const nBenefits = myMatches.filter(m => m.status !== 'check').length
   const qc = useQuickCheck()
   const noDocs = !!me && !Object.keys(state.docs?.[me.id] || {}).length
@@ -260,7 +265,10 @@ export default function Results() {
           ? <BigNumber value={inr(total)} label={T('total_label')} />
           : <BigNumber value={String(nBenefits)} label={T('count_label')} />}
         {me.name ? <p className="center muted">{T('for_name', { name: me.name })}</p> : null}
-        {myMatches.length ? <MatchList matches={myMatches} /> : <Card><p>{T('none_found')}</p><Button onClick={() => nav('/questions')}>{T('answer_more')}</Button></Card>}
+        {myMatches.length ? <MatchList matches={split.top} /> : null}
+        {me ? <UnlockCard lang={state.lang || 'kn'} profile={me} lockedCount={split.lockedCount} unlockedCount={split.unlocked.length} /> : null}
+        {split.unlocked.length ? <MatchList matches={split.unlocked} /> : null}
+        {myMatches.length ? null : <Card><p>{T('none_found')}</p><Button onClick={() => nav('/questions')}>{T('answer_more')}</Button></Card>}
 
         {otherMatches.map(({ p, ms }) => {
           const tot = M.totalUnclaimed(ms, p)

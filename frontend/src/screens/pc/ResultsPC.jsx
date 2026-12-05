@@ -8,6 +8,9 @@ import { useStore, actions } from '../../lib/store.js'
 import { api, LANG_CODE } from '../../lib/api.js'
 import { useQuickCheck, fmt } from '../../lib/quickcheck.js'
 import { M, useSchemes, useT, inr, benefitIds, forLabel } from '../Results.jsx'
+import { heldDocs, splitResults } from '../../lib/rank.js'
+import { UnlockCard } from '../../components/MoreDocs.jsx'
+const MD_T = { en: 'Opened with your documents', kn: 'ನಿಮ್ಮ ದಾಖಲೆಗಳಿಂದ ತೆರೆದವು', hi: 'आपके दस्तावेज़ों से खुलीं' }
 import { SFP_COMPLAINT } from '../Rti.jsx'
 import './results-pc.css'
 
@@ -121,9 +124,12 @@ export default function ResultsPC() {
   const me = actions.activeProfile() || state.profiles[0] || null
   const others = state.profiles.filter(p => me && p.id !== me.id)
 
-  const myMatches = useMemo(() => (schemes && me ? sortMatches(M.matchSchemes(me, schemes)) : []), [schemes, me])
-  const otherMatches = useMemo(() => (schemes ? others.map(p => ({ p, ms: sortMatches(M.matchSchemes(p, schemes)) })) : []), [schemes, others]) // eslint-disable-line react-hooks/exhaustive-deps
-  const total = schemes && me ? M.totalUnclaimed(myMatches, me) : 0
+  const allMine = useMemo(() => (schemes && me ? sortMatches(M.matchSchemes(me, schemes)) : []), [schemes, me])
+  // top 10 always; more only after the "more documents" page
+  const split = useMemo(() => (me ? splitResults(allMine, heldDocs(state.docs?.[me.id], me), !!me.extra_docs_done) : { top: [], unlocked: [], lockedCount: 0 }), [allMine, me, state.docs])
+  const myMatches = useMemo(() => [...split.top, ...split.unlocked], [split])
+  const otherMatches = useMemo(() => (schemes ? others.map(p => ({ p, ms: splitResults(M.matchSchemes(p, schemes), heldDocs(state.docs?.[p.id], p), false).top })) : []), [schemes, others]) // eslint-disable-line react-hooks/exhaustive-deps
+  const total = schemes && me ? M.totalUnclaimed(allMine, me) : 0
   const nLikely = myMatches.filter(m => m.status === 'likely').length
   const nPossible = myMatches.filter(m => m.status === 'possible').length
   const nCheck = myMatches.filter(m => m.status === 'check').length
@@ -217,7 +223,9 @@ export default function ResultsPC() {
         <span className="mono-label">{fmt(x.sorted, {})}</span>
       </div>
 
-      <Section title={me.name ? forLabel(T, me) : x.for_you} total={total} matches={myMatches} filter={filter} x={x} T={T} />
+      <Section title={me.name ? forLabel(T, me) : x.for_you} total={total} matches={split.top} filter={filter} x={x} T={T} />
+      <UnlockCard lang={lang} profile={me} lockedCount={split.lockedCount} unlockedCount={split.unlocked.length} className="rpc-unlock" />
+      {split.unlocked.length ? <Section title={MD_T[lang] || MD_T.en} total={0} matches={split.unlocked} filter={filter} x={x} T={T} /> : null}
       {otherMatches.map(({ p, ms }) => <Section key={p.id} title={forLabel(T, p)} total={M.totalUnclaimed(ms, p)} matches={ms} filter={filter} x={x} T={T} />)}
     </PCLayout>
   )

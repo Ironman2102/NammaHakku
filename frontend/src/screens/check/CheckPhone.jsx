@@ -7,6 +7,7 @@ import MicButton from '../../components/MicButton.jsx'
 import SpeakButton from '../../components/SpeakButton.jsx'
 import { LANG_CODE } from '../../lib/api.js'
 import { REASON, biggestCut } from '../../lib/funnel.js'
+import { rankBenefits, TOP_N } from '../../lib/rank.js'
 import './phone.css'
 
 const { useQuickCheck } = QC
@@ -28,7 +29,7 @@ const L = {
     qc_top: 'Top schemes for you', qc_likely: 'Likely', qc_possible: 'Possible', qc_amount_check: 'amount: check',
     qc_claim_cta: 'Claim ₹{x} – add your documents', qc_claim_plain: 'Claim it – add your documents',
     qc_see_details: 'See all details', qc_start_again: 'Start again', qc_and_more: '+ {n} more schemes', qc_ph_speak: 'Speak', qc_none: 'No schemes found yet. Try again with more answers.',
-    fn_label: 'Still open to you', fn_of: 'of {x} schemes & services', fn_start: '{x} Central and Karnataka schemes and services. Let’s see which are really for you.',
+    fn_label: 'Still open to you', fn_of: 'of {x} schemes', fn_start: '{x} Central and Karnataka schemes. Let’s find your best 10.',
     fn_cut: 'ruled out', fn_reason: 'That removes {r}.', fn_same: 'No change – your answer keeps these open.', fn_left: '{n} still open to you', fn_continue: 'Continue',
     fn_reality: 'Reality check: {x} → {n} are really for you',
     fn_services: '+ {n} services you can use (certificates, cards, records)',
@@ -48,7 +49,7 @@ const L = {
     qc_top: 'ನಿಮಗಾಗಿ ಮುಖ್ಯ ಯೋಜನೆಗಳು', qc_likely: 'ಸಿಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು', qc_possible: 'ಸಾಧ್ಯತೆ', qc_amount_check: 'ಮೊತ್ತ: ಪರಿಶೀಲಿಸಿ',
     qc_claim_cta: '₹{x} ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ', qc_claim_plain: 'ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ',
     qc_see_details: 'ಎಲ್ಲಾ ವಿವರ ನೋಡಿ', qc_start_again: 'ಮತ್ತೆ ಶುರು ಮಾಡಿ', qc_and_more: '+ ಇನ್ನೂ {n} ಯೋಜನೆಗಳು', qc_ph_speak: 'ಹೇಳಿ', qc_none: 'ಇನ್ನೂ ಯೋಜನೆಗಳು ಸಿಕ್ಕಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-    fn_label: 'ನಿಮಗೆ ಇನ್ನೂ ತೆರೆದಿರುವ ಸೇವೆಗಳು', fn_of: '{x} ಯೋಜನೆ ಮತ್ತು ಸೇವೆಗಳಲ್ಲಿ', fn_start: 'ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕದ {x} ಯೋಜನೆ ಮತ್ತು ಸೇವೆಗಳು. ನಿಜವಾಗಿ ನಿಮಗೆ ಯಾವುವು ಎಂದು ನೋಡೋಣ.',
+    fn_label: 'ನಿಮಗೆ ಇನ್ನೂ ತೆರೆದಿರುವ ಸೇವೆಗಳು', fn_of: '{x} ಯೋಜನೆಗಳಲ್ಲಿ', fn_start: 'ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕದ {x} ಯೋಜನೆಗಳು. ನಿಮಗೆ ಉತ್ತಮವಾದ 10 ಹುಡುಕೋಣ.',
     fn_cut: 'ಹೊರಗಿಡಲಾಗಿದೆ', fn_reason: 'ಇದರಿಂದ {r} ಹೊರಗೆ.', fn_same: 'ಬದಲಾವಣೆ ಇಲ್ಲ – ಈ ಸೇವೆಗಳು ಇನ್ನೂ ತೆರೆದಿವೆ.', fn_left: 'ಇನ್ನೂ {n} ನಿಮಗೆ ತೆರೆದಿವೆ', fn_continue: 'ಮುಂದೆ',
     fn_reality: 'ನಿಜಸ್ಥಿತಿ: {x} → ನಿಮಗೆ ನಿಜವಾಗಿ {n}',
     fn_services: '+ ನೀವು ಬಳಸಬಹುದಾದ {n} ಸೇವೆಗಳು (ಪ್ರಮಾಣಪತ್ರ, ಕಾರ್ಡ್, ದಾಖಲೆ)',
@@ -68,7 +69,7 @@ const L = {
     qc_top: 'आपके लिए मुख्य योजनाएँ', qc_likely: 'संभावित', qc_possible: 'संभव', qc_amount_check: 'राशि: जाँचें',
     qc_claim_cta: '₹{x} पाएँ – दस्तावेज़ जोड़ें', qc_claim_plain: 'पाएँ – दस्तावेज़ जोड़ें',
     qc_see_details: 'सभी विवरण देखें', qc_start_again: 'फिर से शुरू करें', qc_and_more: '+ {n} और योजनाएँ', qc_ph_speak: 'बोलें', qc_none: 'अभी कोई योजना नहीं मिली।',
-    fn_label: 'आपके लिए अब भी खुली', fn_of: '{x} योजनाओं और सेवाओं में से', fn_start: 'केंद्र और कर्नाटक की {x} योजनाएँ और सेवाएँ। देखें कौन-सी सच में आपके लिए हैं।',
+    fn_label: 'आपके लिए अब भी खुली', fn_of: '{x} योजनाओं में से', fn_start: 'केंद्र और कर्नाटक की {x} योजनाएँ। आपके लिए सबसे अच्छी 10 ढूँढते हैं।',
     fn_cut: 'हटाई गईं', fn_reason: 'इससे {r} हट गईं।', fn_same: 'कोई बदलाव नहीं – ये सेवाएँ अब भी खुली हैं।', fn_left: '{n} अब भी आपके लिए खुली', fn_continue: 'आगे',
     fn_reality: 'सच्चाई: {x} → {n} सच में आपके लिए',
     fn_services: '+ {n} सेवाएँ जो आप इस्तेमाल कर सकते हैं (प्रमाणपत्र, कार्ड, रिकॉर्ड)',
@@ -404,8 +405,9 @@ function Reveal({ qc, T, lang }) {
   const total = qc.totalLikely || 0
   const shown = useCountUp(total, { from: 0, ms: 1800 })
   const likely = qc.likely || [], possible = qc.possible || []
-  const n = likely.length + possible.length
-  const all = [...likely.map(m => ({ ...m, status: 'likely' })), ...possible.map(m => ({ ...m, status: 'possible' }))]
+  // at most the 10 most valuable benefits – more only after the "more documents" page
+  const all = rankBenefits([...likely, ...possible]).slice(0, TOP_N)
+  const n = all.length
   const top = all.slice(0, 3)
   const more = Math.max(0, all.length - top.length)
   useEffect(() => { window.scrollTo?.(0, 0) }, [])
@@ -433,8 +435,7 @@ function Reveal({ qc, T, lang }) {
           </>
         )}
         {qc.totalPossible > 0 ? <p className="ph-reveal-extra">{T('qc_reveal_extra', { x: inr(qc.totalPossible) })}</p> : null}
-        {qc.funnel ? <p className="ph-reveal-extra fn-reality">🔎 {T('fn_reality', { x: qc.funnel.total.toLocaleString('en-IN'), n: qc.funnel.open.toLocaleString('en-IN') })}</p> : null}
-        {qc.servicesOpen > 0 ? <p className="ph-reveal-extra fn-reality">📄 {T('fn_services', { n: qc.servicesOpen.toLocaleString('en-IN') })}</p> : null}
+
       </div>
 
       {top.length ? (

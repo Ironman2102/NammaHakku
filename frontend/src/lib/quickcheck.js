@@ -147,7 +147,9 @@ export function useQuickCheck(opts = {}) {
     }
     return nextQuestion(p, schemes, QC_OPTS)
   }, [p, schemes, profile, useFunnel])
-  const funnel = useMemo(() => (useFunnel && schemes ? funnelOf(schemes, p) : null), [useFunnel, schemes, p])
+  // the reality-check meter counts benefit schemes only (certificates/licences are not money)
+  const benefitCat = useMemo(() => (schemes || []).filter(s => (s.kind ? s.kind === 'benefit' : s.category !== 'certificate')), [schemes])
+  const funnel = useMemo(() => (useFunnel && schemes ? funnelOf(benefitCat, p) : null), [useFunnel, schemes, benefitCat, p])
   const done = !!p.qc_done || (schemesLoaded && !!profile && !nq)
   const question = done ? null : nq
   const questionText = question ? (question.q?.[lang] || question.q?.en || '') : ''
