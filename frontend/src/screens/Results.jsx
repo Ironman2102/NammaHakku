@@ -9,6 +9,7 @@ import Layout from '../components/Layout.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
 import { Button, Card, Chip, BigNumber, Spinner } from '../components/ui.jsx'
 import { SFP_COMPLAINT } from './Rti.jsx'
+import { useQuickCheck, fmt } from '../lib/quickcheck.js'
 
 // ---- matching: use A2's module when present; tiny guarded fallback otherwise (glob = no build error if missing)
 const realMatching = Object.values(import.meta.glob('../lib/matching.js', { eager: true }))[0] || null
@@ -144,12 +145,12 @@ export function SchemeCard({ match, highlight }) {
   return (
     <div ref={ref} onClick={() => setVisible(true)}>
       <Card tone={highlight ? 'green' : undefined}>
-        <div className="stack" style={{ gap: 8, ...(highlight ? { borderLeft: '6px solid #2E9E63', paddingLeft: 10 } : null) }}>
+        <div className="stack" style={{ gap: 8, ...(highlight ? { borderLeft: '6px solid var(--success)', paddingLeft: 10 } : null) }}>
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
             <strong style={{ fontSize: 17, lineHeight: 1.3 }} lang="en">{scheme.name}</strong>
             <Chip tone={TONE[status] || 'grey'}>{T('status_' + status)}</Chip>
           </div>
-          {highlight ? <div style={{ color: '#2E9E63', fontWeight: 700 }}>✨ {T('new_badge')}</div> : null}
+          {highlight ? <div style={{ color: 'var(--success)', fontWeight: 700 }}>✨ {T('new_badge')}</div> : null}
           {status !== 'check' && (why || metText) ? (
             <div className="row" style={{ alignItems: 'flex-start', gap: 8 }}>
               <div style={{ flex: 1 }}>
@@ -203,6 +204,9 @@ export default function Results() {
   const otherMatches = schemes ? others.map(p => ({ p, ms: sortMatches(M.matchSchemes(p, schemes)) })) : []
   const total = schemes && me ? M.totalUnclaimed(myMatches, me) : 0
   const nBenefits = myMatches.filter(m => m.status !== 'check').length
+  const qc = useQuickCheck()
+  const noDocs = !!me && !Object.keys(state.docs?.[me.id] || {}).length
+  const claimAmt = total || qc.totalPossible
 
   // remember what was matched (for life-event "newly unlocked")
   const sig = schemes ? [me, ...others].filter(Boolean).map(p => p.id + ':' + benefitIds(M.matchSchemes(p, schemes)).join(',')).join(';') : ''
@@ -219,6 +223,7 @@ export default function Results() {
       <Button variant="secondary" big onClick={() => nav('/life')}>🔄 {T('btn_life')}</Button>
       <Button variant="secondary" big onClick={() => nav('/family')}>👨‍👩‍👧 {T('btn_family')}</Button>
       <Button variant="secondary" big onClick={() => nav('/rti')}>📝 {T('btn_rti')}</Button>
+      <Button variant="ghost" onClick={() => { qc.reset(); nav('/check') }}>↺ {T('qc_start_again')}</Button>
     </div>
   )
 
@@ -238,6 +243,15 @@ export default function Results() {
   return (
     <Layout title={T('results_title')} back>
       <div className="stack">
+        {noDocs ? (
+          <div className="card" style={{ background: 'var(--grad-hero, var(--accent))', color: 'var(--on-accent)', border: 'none', boxShadow: 'var(--shadow-lg)' }}>
+            <div className="stack" style={{ gap: 10 }}>
+              <strong style={{ fontSize: 22, lineHeight: 1.25 }}>{claimAmt > 0 ? fmt(T('qc_claim_cta'), { x: Math.round(claimAmt).toLocaleString('en-IN') }) : T('qc_claim_cta').replace(/₹\{x\}\s*/, '')}</strong>
+              <div style={{ opacity: 0.92 }}>📄 {T('qc_claim_docs')}</div>
+              <button className="btn btn-big" style={{ background: 'var(--card)', color: 'var(--text)', border: 'none' }} onClick={() => nav('/wallet')}>📷 {T('qc_claim_cta').split('–').pop().trim()} →</button>
+            </div>
+          </div>
+        ) : null}
         {total > 0
           ? <BigNumber value={inr(total)} label={T('total_label')} />
           : <BigNumber value={String(nBenefits)} label={T('count_label')} />}
@@ -248,7 +262,7 @@ export default function Results() {
           const tot = M.totalUnclaimed(ms, p)
           return (
             <div key={p.id} className="stack" style={{ marginTop: 20 }}>
-              <h3 style={{ margin: 0 }}>{forLabel(T, p)}{tot > 0 ? <span style={{ color: '#2E9E63' }}> · {inr(tot)} {T('per_year')}</span> : null}</h3>
+              <h3 style={{ margin: 0 }}>{forLabel(T, p)}{tot > 0 ? <span style={{ color: 'var(--success)' }}> · {inr(tot)} {T('per_year')}</span> : null}</h3>
               {ms.length ? <MatchList matches={ms} /> : <Card><p className="muted">{T('none_found_member')}</p></Card>}
             </div>
           )

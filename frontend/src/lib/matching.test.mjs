@@ -105,4 +105,29 @@ assert.equal(statusOf(matchSchemes({ ...sfpFull, family_pension_type: 'special' 
 assert.equal(statusOf(matchSchemes({ ...sfpFull, death_due_to_service: false }, schemes), 'special-family-pension'), undefined)
 assert.equal(statusOf(matchSchemes({ ...sfpFull, ex_serviceman_family: false }, schemes), 'special-family-pension'), undefined)
 
+// --- Money-first (doc-free) Lakshmi: nothing known, everything asked (≤10 questions)
+{
+  const truth = { age: 58, gender: 'female', marital_status: 'widow', ration_card: 'BPL', monthly_income: 8000,
+    ex_serviceman_family: true, receiving_pension: false, is_student: false, disability: false }
+  let p = { id: 'lf', relation: 'self', answered: {} }
+  const asked = []
+  for (let q; (q = nextQuestion(p, schemes, { docFree: true }));) {
+    asked.push(q.field)
+    p = { ...p, [q.field]: truth[q.field] ?? null, answered: { ...p.answered, [q.field]: true } }
+    assert.ok(asked.length <= 10, 'doc-free max 10 questions')
+  }
+  console.log(`\nDoc-free Lakshmi sequence (${asked.length}): ${asked.join(' → ')}`)
+  assert.equal(asked[0], 'gender')   // money-first order: gender → marital → age unlocks ₹24,000 by answer 3
+  for (const f of ['age', 'gender', 'marital_status', 'ration_card', 'monthly_income', 'ex_serviceman_family', 'receiving_pension'])
+    assert.ok(asked.includes(f), `doc-free asks ${f}`)
+  const fm = show('Doc-free Lakshmi result', p)
+  assert.ok(totalUnclaimed(fm, p) >= 33600, 'doc-free Lakshmi ≥ ₹33,600')
+  // SFP follow-ups never asked for a non-army / non-widow person
+  const q2 = nextQuestion({ age: 30, gender: 'male', marital_status: 'married', ex_serviceman_family: false,
+    answered: { age: 1, gender: 1, marital_status: 1, ex_serviceman_family: 1 } }, schemes, { docFree: true })
+  assert.ok(!q2 || !['spouse_died_in_service', 'death_due_to_service', 'family_pension_type'].includes(q2.field))
+  // maxQuestions override
+  assert.equal(nextQuestion({ answered: { age: 1, gender: 1 } }, schemes, { docFree: true, maxQuestions: 2 }), null)
+}
+
 console.log('\nALL TESTS PASSED')

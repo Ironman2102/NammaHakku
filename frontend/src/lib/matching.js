@@ -102,16 +102,37 @@ export function missingDocs(scheme, profileDocs) {
 
 const askedField = f => FIELD_ALIASES[f] || f
 
+// Money-first ("doc-free") mode: everything is asked, ties broken by this order.
+// Manager: money-first demo order – gender → marital → age unlocks Gruha Lakshmi (₹24,000) by answer 3,
+// ration/income/pension unlock the widow pension (~answer 6); army question then opens the special-family-pension path.
+export const DOC_FREE_PRIORITY = ['gender', 'marital_status', 'age', 'ration_card', 'monthly_income', 'receiving_pension',
+  'ex_serviceman_family', 'is_student', 'disability', 'caste_category']
+// Special family pension (armed forces) follow-ups: only relevant for an army-family widow, asked as a chain.
+const SFP_CHAIN = ['spouse_died_in_service', 'death_due_to_service', 'family_pension_type']
+function relevant(field, profile) {
+  const i = SFP_CHAIN.indexOf(field)
+  if (i < 0) return true
+  if (fieldValue(profile, 'marital_status') !== 'widow' || fieldValue(profile, 'ex_serviceman_family') !== true) return false
+  if (i >= 1 && profile?.spouse_died_in_service !== true) return false
+  if (i >= 2 && profile?.death_due_to_service !== true) return false
+  return true
+}
+
 /**
  * Next question to ask: the unknown field used by the most still-possible schemes,
- * skipping fields already answered (profile.answered). null when nothing left or ≥7 answered.
+ * skipping fields already answered (profile.answered). null when nothing left or the budget is used.
+ * opts.docFree – money-first check without documents: age/gender/ration_card are asked too and count
+ *   toward the budget (default max 10); ties broken by DOC_FREE_PRIORITY.
+ * opts.maxQuestions – override the budget (default 7, or 10 when docFree).
  */
-export function nextQuestion(profile, schemes) {
+export function nextQuestion(profile, schemes, opts = {}) {
   const answered = profile?.answered || {}
-  // Manager fix: only count fields that are actual questions (OCR-filled fields like name/address don't use up the 7-question budget)
+  const docFree = !!opts.docFree
+  const max = opts.maxQuestions || (docFree ? 10 : MAX_QUESTIONS)
+  // Manager fix: only count fields that are actual questions (OCR-filled fields like name/address don't use up the budget)
   const qFields = new Set(QUESTIONS.map(q => q.field))
-  const docFields = new Set(['age', 'gender', 'ration_card'])   // usually read from documents, not asked
-  if (Object.keys(answered).filter(k => answered[k] && qFields.has(k) && !docFields.has(k)).length >= MAX_QUESTIONS) return null
+  const docFields = docFree ? new Set() : new Set(['age', 'gender', 'ration_card'])   // usually read from documents, not asked
+  if (Object.keys(answered).filter(k => answered[k] && qFields.has(k) && !docFields.has(k)).length >= max) return null
   const counts = {}
   for (const s of schemes || []) {
     const m = evaluateScheme(profile, s)
@@ -119,11 +140,20 @@ export function nextQuestion(profile, schemes) {
     for (const f of m.unknown) {
       const q = askedField(f)
       if (answered[q] || answered[f]) continue
+      if (!relevant(q, profile)) continue
       counts[q] = (counts[q] || 0) + 1
     }
   }
+  const order = docFree
+    ? [...DOC_FREE_PRIORITY.map(f => QUESTIONS.find(q => q.field === f)).filter(Boolean),
+       ...QUESTIONS.filter(q => !DOC_FREE_PRIORITY.includes(q.field))]
+    : QUESTIONS
+  if (docFree) {   // money-first: follow the priority order, skipping questions that no longer matter
+    for (const q of order) if (counts[q.field] > 0) return q
+    return null
+  }
   let best = null, bestN = 0
-  for (const q of QUESTIONS) { // QUESTIONS order breaks ties
+  for (const q of order) { // order breaks ties
     const n = counts[q.field] || 0
     if (n > bestN) { best = q; bestN = n }
   }
