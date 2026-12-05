@@ -171,7 +171,7 @@ export default function CheckLaptop() {
       cur.answer?.(pickOption(cq, want))
     }, DEMO_GAP)
     return () => clearTimeout(id)
-  }, [demo, done, field, step, q]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [demo, done, field, step, !!q]) // eslint-disable-line react-hooks/exhaustive-deps -- Manager fix: depend on WHICH question, not the object identity (re-renders from the count-up were resetting the timer forever)
   const startDemo = () => {
     setHeard(null); setNum('')
     if (history.length || done) qc.reset?.()
