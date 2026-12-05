@@ -7,6 +7,7 @@ import { matchSchemes, totalUnclaimed, nextQuestion } from './matching.js'
 import { QUESTIONS, questionFor, YES, NO, DONT_KNOW } from './questions.js'
 import { api, LANG_CODE } from './api.js'
 import { t as tr } from '../i18n/index.js'
+import { FUNNEL_QUESTIONS, FUNNEL_FIELDS, loadServices, servicesCached, funnel as funnelOf } from './funnel.js'
 
 export const MAX_STEPS = 10
 export const QC_OPTS = { docFree: true, maxQuestions: MAX_STEPS }
@@ -33,7 +34,10 @@ export function loadSchemes() {
   return schemesPromise
 }
 
-const Q_FIELDS = QUESTIONS.map(q => q.field)
+const Q_FIELDS = [...QUESTIONS.map(q => q.field), ...FUNNEL_FIELDS]
+// funnel question defs (is_student reuses the shared question)
+const FUNNEL_QS = FUNNEL_QUESTIONS.map(q => (q.q ? q : questionFor(q.field)))
+const qDef = field => FUNNEL_QS.find(q => q.field === field) || questionFor(field)
 const benefits = ms => (ms || []).filter(m => m.status === 'likely' || m.status === 'possible')
 
 /** Label for an answer value in a language (null → "Don't know"). */
@@ -90,7 +94,9 @@ function localNumber(text) {
   return m ? Math.round(Number(m[0])) : undefined
 }
 
-export function useQuickCheck() {
+/** opts.funnel – phone "reality check": 3 funnel questions first + live count of Seva Sindhu services still open. */
+export function useQuickCheck(opts = {}) {
+  const useFunnel = !!opts.funnel
   const [state] = useStore()
   const nav = useNavigate()
   const lang = state.lang || 'kn'
@@ -103,6 +109,12 @@ export function useQuickCheck() {
     if (!schemes) loadSchemes().then(s => on && setSchemes(s)).catch(e => console.warn('quickcheck: schemes', e))
     return () => { on = false }
   }, [schemes])
+  const [services, setServices] = useState(servicesCached)
+  useEffect(() => {
+    let on = true
+    if (useFunnel && !services) loadServices().then(s => on && setServices(s)).catch(e => console.warn('quickcheck: services', e))
+    return () => { on = false }
+  }, [useFunnel, services])
 
   // ensure an active profile exists
   const profile = state.profiles.find(p => p.id === state.activeProfileId) || null
@@ -127,17 +139,27 @@ export function useQuickCheck() {
   const totalLikely = useMemo(() => totalUnclaimed(matches, p), [matches, p])
   const totalPossible = useMemo(() => totalPossibleOf(matches, p), [matches, p])
 
-  const nq = useMemo(() => (schemes && profile ? nextQuestion(p, schemes, QC_OPTS) : null), [p, schemes, profile])
+  const nq = useMemo(() => {
+    if (!schemes || !profile) return null
+    if (useFunnel) {
+      const f = FUNNEL_QS.find(q => q && !p.answered?.[q.field])
+      if (f) return f
+      return nextQuestion(p, schemes, { ...QC_OPTS, maxQuestions: MAX_STEPS + 1 })
+    }
+    return nextQuestion(p, schemes, QC_OPTS)
+  }, [p, schemes, profile, useFunnel])
+  const funnel = useMemo(() => (useFunnel && services ? funnelOf(services, p) : null), [useFunnel, services, p])
   const done = !!p.qc_done || (schemesLoaded && !!profile && !nq)
   const question = done ? null : nq
   const questionText = question ? (question.q?.[lang] || question.q?.en || '') : ''
 
   const order = Array.isArray(p.qc_order) ? p.qc_order : []
   const history = order.map(field => {
-    const q = questionFor(field) || { field }
+    const q = qDef(field) || { field }
     return { field, questionText: q.q?.[lang] || q.q?.en || field, value: p[field] ?? null, valueLabel: valueLabel(q, p[field] ?? null, lang) }
   })
-  const step = Math.min(order.length + 1, MAX_STEPS)
+  const maxSteps = useFunnel ? MAX_STEPS + 3 : MAX_STEPS   // 2 funnel-only + is_student counted in the +1 budget
+  const step = Math.min(order.length + 1, maxSteps)
 
   const answer = useCallback(value => {
     const cur = actions.activeProfile()
@@ -198,7 +220,7 @@ export function useQuickCheck() {
   }, [question, lang])
 
   return {
-    lang, t, profile, schemesLoaded, question, questionText, step, maxSteps: MAX_STEPS, history,
+    lang, t, profile, schemesLoaded, question, questionText, step, maxSteps, history, funnel,
     answer, dontKnow, back, voice,
     matches, likely, possible, totalLikely, totalPossible, newlyAdded, done,
     finish, reset, goClaim: () => nav('/wallet'), goResults: () => nav('/results'),
