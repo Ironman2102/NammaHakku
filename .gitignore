@@ -4,3 +4,4 @@ dist/
 .builds/
 __pycache__/
 *.pyc
+backend/.test/
