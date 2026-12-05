@@ -22,7 +22,7 @@ const L = {
     qc_loading: 'Loading schemes…', qc_reveal_eyebrow: 'Result · all schemes combined',
     qc_reveal_pre_she: 'She could be getting', qc_reveal_pre_you: 'You could be getting', qc_reveal_post: 'a year',
     qc_claim: 'Claim {x} – add documents', qc_details: 'See all details', qc_finish: 'Show my total',
-    qc_credit: 'Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 340', qc_privacy_device: 'Nothing leaves this device unless you choose to.',
+    qc_credit: 'Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 271', qc_privacy_device: 'Nothing leaves this device unless you choose to.',
     qc_type_number: 'Type a number', qc_demo_running: 'Demo running…', qc_progress: 'answered',
   },
   kn: {
@@ -38,7 +38,7 @@ const L = {
     qc_loading: 'ಯೋಜನೆಗಳು ಬರುತ್ತಿವೆ…', qc_reveal_eyebrow: 'ಫಲಿತಾಂಶ · ಎಲ್ಲಾ ಯೋಜನೆಗಳು ಸೇರಿ',
     qc_reveal_pre_she: 'ಅವರಿಗೆ ಸಿಗಬಹುದು', qc_reveal_pre_you: 'ನಿಮಗೆ ಸಿಗಬಹುದು', qc_reveal_post: 'ವರ್ಷಕ್ಕೆ',
     qc_claim: '{x} ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ', qc_details: 'ಎಲ್ಲಾ ವಿವರ ನೋಡಿ', qc_finish: 'ಒಟ್ಟು ಮೊತ್ತ ತೋರಿಸಿ',
-    qc_credit: 'Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 340', qc_privacy_device: 'ನೀವು ಒಪ್ಪದೆ ಏನೂ ಈ ಸಾಧನದಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.',
+    qc_credit: 'Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 271', qc_privacy_device: 'ನೀವು ಒಪ್ಪದೆ ಏನೂ ಈ ಸಾಧನದಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.',
     qc_type_number: 'ಸಂಖ್ಯೆ ಬರೆಯಿರಿ', qc_demo_running: 'ಡೆಮೊ ನಡೆಯುತ್ತಿದೆ…', qc_progress: 'ಉತ್ತರಿಸಲಾಗಿದೆ',
   },
   hi: {
@@ -54,7 +54,7 @@ const L = {
     qc_loading: 'योजनाएँ लोड हो रही हैं…', qc_reveal_eyebrow: 'परिणाम · सभी योजनाएँ मिलाकर',
     qc_reveal_pre_she: 'उन्हें मिल सकता है', qc_reveal_pre_you: 'आपको मिल सकता है', qc_reveal_post: 'हर साल',
     qc_claim: '{x} पाएँ – दस्तावेज़ जोड़ें', qc_details: 'सारी जानकारी देखें', qc_finish: 'कुल राशि दिखाएँ',
-    qc_credit: 'Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 340', qc_privacy_device: 'आपकी मर्ज़ी के बिना कुछ भी इस डिवाइस से बाहर नहीं जाता।',
+    qc_credit: 'Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 271', qc_privacy_device: 'आपकी मर्ज़ी के बिना कुछ भी इस डिवाइस से बाहर नहीं जाता।',
     qc_type_number: 'संख्या लिखें', qc_demo_running: 'डेमो चल रहा है…', qc_progress: 'उत्तर दिए',
   },
 }

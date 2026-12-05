@@ -1,16 +1,16 @@
-/* Owner: A-Laptop. Judges' demo screen. Colours: var() tokens only (Sanzo Wada No. 340). */
+/* Owner: A-Laptop. Judges' demo screen. Colours: var() tokens only (Sanzo Wada No. 271). */
 .lp {
-  --lp-red: var(--accent, rgb(241 90 48));
-  --lp-green: var(--primary, rgb(0 180 155));
-  --lp-gray: var(--gray, rgb(182 191 193));
-  --lp-black: var(--bg-stage, var(--ink, rgb(17 19 20)));
-  --lp-paper: var(--bg, rgb(244 242 238));
-  --lp-ink: var(--ink, rgb(17 19 20));
-  --lp-muted: var(--muted, rgb(92 98 100));
-  --lp-on-dark: var(--text-on-dark, rgb(244 242 238));
-  --lp-muted-dark: var(--muted-on-dark, rgb(200 206 207));
-  --lp-line: var(--border, rgb(220 222 220));
-  --lp-line-dark: var(--line-dark, rgb(46 50 52));
+  --lp-red: var(--accent, rgb(197 76 121));
+  --lp-green: var(--primary, rgb(11 120 124));
+  --lp-gray: var(--gray, rgb(150 209 170));
+  --lp-black: var(--bg-stage, var(--ink, rgb(12 33 31)));
+  --lp-paper: var(--bg, rgb(238 243 236));
+  --lp-ink: var(--ink, rgb(12 33 31));
+  --lp-muted: var(--muted, rgb(70 113 96));
+  --lp-on-dark: var(--text-on-dark, rgb(238 243 236));
+  --lp-muted-dark: var(--muted-on-dark, rgb(192 227 204));
+  --lp-line: var(--border, rgb(206 228 210));
+  --lp-line-dark: var(--line-dark, rgb(33 58 52));
   --lp-card: var(--card, rgb(255 255 255));
   --lp-display: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
   --lp-serif: var(--font-serif, "Instrument Serif", Georgia, serif);
@@ -191,6 +191,10 @@
 
 /* ── RIGHT: stage ──────────────────────────────────── */
 .lp-stage {
+  /* on the dark stage use the lighter on-dark accent (Pomegranite tint, 5.3:1) and full Green Blue (4.4:1) */
+  --lp-red: var(--accent-on-dark, rgb(212 121 154));
+  --lp-green: var(--success, rgb(9 145 151));
+  --on-accent: var(--bg-stage, rgb(12 33 31));
   position: relative; min-width: 0; min-height: 0; overflow: hidden;
   background:
     radial-gradient(70% 55% at 85% 0%, color-mix(in srgb, var(--lp-red) 20%, transparent), transparent 70%),

@@ -37,7 +37,7 @@ export default function Layout({ title, back = true, right, children }) {
         {children}
         <footer className="palette-credit no-print" lang="en">
           <span className="swatches" aria-hidden="true"><i /><i /><i /><i /></span>
-          <span>Colours: Sanzo Wada, <em>A Dictionary of Color Combinations</em>, No. 340</span>
+          <span>Colours: Sanzo Wada, <em>A Dictionary of Color Combinations</em>, No. 271</span>
         </footer>
       </main>
     </>

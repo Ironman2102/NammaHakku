@@ -11,12 +11,14 @@ Live hackathon, time-critical (~45–60 min per agent). Manager = main session (
    variables (no hard-coded hex in components) so the theme can be swapped in one file.
 
 ## NEW (user, latest): MRE-style scroll landing + Sanzo Wada palette
-- **Palette: Sanzo Wada, "A Dictionary of Color Combinations" (配色総鑑), Combination No. 340:**
-  Peach Red `#f15a30` · Sea Green `#00b49b` · Neutral Gray `#b6bfc1` · Black `#111314`.
-  Mapping: `--ink` / `--bg-stage` = Black (dark cinematic sections, like MRE); `--accent` = Peach Red (money, CTAs, ₹ numbers);
-  `--primary` / `--success` = Sea Green (eligible, progress, "Likely"); `--muted` / borders = Neutral Gray. Light content screens use a warm
-  off-white derived from these (e.g. #f4f2ee) with Black text. Only tints/shades of these four (color-mix allowed). Credit in a footer:
-  "Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 340".
+- **Palette (REPLACED No. 340 – its orange-on-black looked like MRE): Sanzo Wada, "A Dictionary of Color Combinations" (配色総鑑), Combination No. 271:**
+  Pomegranite Purple `#b71f57` · Cobalt Green `#96d1aa` · Green Blue `#099197` · Deep Slate Green `#112f2c`.
+  Mapping: `--ink` / `--text` = Deep Slate Green; `--bg-stage` = deep shade of it (≈#0c211f); `--accent` = Pomegranite tint ≈#c54c79
+  (money, CTAs, ₹ numbers; inside `.dark` it becomes `--accent-on-dark` ≈#d4799a with stage-coloured `--on-accent`); `--accent-strong` /
+  `--danger` = Pomegranite `#b71f57`; `--primary` ≈#0b787c / `--success` = Green Blue (eligible, progress, "Likely"); `--gray` / borders /
+  light tints = Cobalt Green. Light screens: pale mint paper (≈#eef3ec) with Deep Slate Green text. Only tints/shades of these four
+  (color-mix allowed). Raw colours: `--wada-pomegranate --wada-cobalt --wada-greenblue --wada-slate --wada-deep` (old `--wada-peach/sea/gray/black`
+  are aliases). Credit in a footer: "Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 271".
 - **Scroll reference:** the user's Merchant Reality Engine landing. Read these before building:
   `C:/Users/sriya/Documents/MRE/Merchant-RealityEngine/frontend/src/components/home/Landing.tsx` (`SceneHero`),
   `.../frontend/src/hooks/useHomeMotion.ts`, and CSS `.mre-scene-*`, `.mre-chapter`, `.mre-progress`, `.mre-hero-title` in `.../frontend/src/styles/index.css`.
