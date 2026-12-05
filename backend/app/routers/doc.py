@@ -23,7 +23,10 @@ PROMPTS = {
     "aadhaar": (
         "These are photos of ONE Indian Aadhaar card (front and/or back side, or an e-Aadhaar letter). "
         "The front has name, date of birth, gender and number; the back has the address (after 'Address:') and S/O, D/O, W/O or C/O. "
-        "Combine information from ALL photos and return ONLY JSON with keys: "
+        "Real cards print text in BOTH Kannada/Hindi and English: always read the ENGLISH (Latin letters) version. "
+        "Copy the name EXACTLY letter by letter as printed in English - do not correct or guess spellings. "
+        "For the address, copy the full ENGLISH address block on the back (house, street, area, city, district, state, PIN). "
+        "Return ONLY JSON with keys: "
         '{"name": str|null (English name), "dob": "YYYY-MM-DD"|null (if only year of birth, use YYYY-01-01 and set yob_only true), '
         '"yob_only": bool, "gender": "female"|"male"|"other"|null, "aadhaar_number": "12 digits"|null, '
         '"address": str|null (English address if visible, single line), "pincode": str|null}. '
@@ -154,23 +157,46 @@ def extract(body: DocIn):
     if sum(len(b) for b in b64s) > 16_000_000:
         raise HTTPException(413, "Images too large")
     prompt = PROMPTS[dt]
-    if len(b64s) > 1:
-        prompt = f"You are given {len(b64s)} photos of the SAME document (e.g. front, back, other pages). " + prompt
-    payload = {
-        "model": VISION_MODEL, "stream": False, "think": False, "format": "json",
-        "options": {"temperature": 0},
-        "messages": [{"role": "user", "content": prompt, "images": b64s}],
-    }
-    try:
+
+    def ask_one(b64):
+        payload = {
+            "model": VISION_MODEL, "stream": False, "think": False, "format": "json",
+            "options": {"temperature": 0, "num_ctx": 8192},   # big enough for one high-res photo + answer
+            "messages": [{"role": "user", "content": prompt, "images": [b64]}],
+        }
         r = httpx.post(f"{config.OLLAMA_URL}/api/chat", json=payload, timeout=180)
         r.raise_for_status()
         msg = r.json().get("message", {})
         # qwen3-vl + format=json: Ollama may put the JSON answer in "thinking" instead of "content"
         text = msg.get("content") or msg.get("thinking") or ""
-    except Exception as e:
-        raise HTTPException(503, f"Vision model unavailable: {type(e).__name__}")
-    try:
-        raw = json.loads(extract_json_block(text))
-    except Exception:
+        out = json.loads(extract_json_block(text))
+        return out if isinstance(out, dict) else {}
+
+    # Read EACH photo on its own (full attention per photo), then merge front/back results.
+    results, failures = [], 0
+    for b in b64s:
+        try:
+            results.append(ask_one(b))
+        except httpx.HTTPError as e:
+            raise HTTPException(503, f"Vision model unavailable: {type(e).__name__}")
+        except Exception:
+            failures += 1
+    if not results:
         raise HTTPException(502, "Could not read the document clearly – please retake the photo")
-    return {"fields": to_profile(dt, raw if isinstance(raw, dict) else {}), "engine": VISION_MODEL}
+
+    def has(v):
+        return v not in (None, "", [], {}) and str(v).strip().lower() not in ("null", "none", "n/a")
+
+    raw = {}
+    # the photo that has a date of birth is the front: trust its name/dob/gender first
+    results.sort(key=lambda r: 0 if has(r.get("dob")) else 1)
+    for r in results:
+        for k, v in r.items():
+            if not has(v):
+                continue
+            if k == "address":   # keep the most complete address
+                if len(str(v)) > len(str(raw.get("address") or "")):
+                    raw["address"] = v
+            elif not has(raw.get(k)):
+                raw[k] = v
+    return {"fields": to_profile(dt, raw), "engine": VISION_MODEL, "photos_read": len(results)}
