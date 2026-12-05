@@ -275,6 +275,44 @@ def fee_text(svc):
     return " · ".join(parts) if parts else "Check at office"
 
 
+# Central-government benefits that are NOT Seva Sindhu services (written in full here, not looked up).
+# "apply_via": "rti" -> the Results card sends the citizen to the RTI flow instead of the Seva Sindhu pack.
+SRC_SFP_CASE = "https://www.tribuneindia.com/news/india/soldiers-widow-gets-higher-pension-37-yrs-after-his-death"
+NON_CATALOGUE = [
+    {
+        "id": "special-family-pension",
+        "name": "Special Family Pension (Armed Forces)",
+        "dept": "Ministry of Defence – Department of Ex-Servicemen Welfare (Central Govt)",
+        "category": "pension",
+        "for_relation": None,
+        "benefit": {
+            "amount_per_year": None,  # depends on the soldier's last pay
+            "text_en": "Higher than ordinary family pension (60% of the soldier's last pay under the 7th Pay Commission), "
+                       "with arrears from the date of death. Exact amount: ask the Record Office / SPARSH.",
+            "source_url": SRC_SFP_CASE,
+        },
+        "delivery_days": None,
+        "fee_text": "No fee · Ask through the unit Record Office, Zila Sainik Board or an RTI",
+        "documents": ["death_certificate", "ppo", "aadhaar", "bank_passbook"],
+        "documents_text": "Husband's death certificate · Medical Board proceedings (death attributable to / aggravated by service) · "
+                          "Pension Payment Order (PPO) · Aadhaar · Bank passbook",
+        "definition": "Paid to the family of a soldier whose death was attributable to or aggravated by military service, "
+                      "instead of the lower ordinary family pension.",
+        "eligibility_text": "Widow of a serving soldier whose death was caused or aggravated by military service.",
+        "rules": [
+            R("marital_status", "eq", "widow", "You are a widow"),
+            R("ex_serviceman_family", "true", None, "Your husband served in the armed forces"),
+            R("spouse_died_in_service", "true", None, "Your husband died while in service"),
+            R("death_due_to_service", "true", None, "His illness was caused or made worse by military service"),
+            R("family_pension_type", "neq", "special", "You are not yet getting the special family pension"),
+        ],
+        "verified": False,
+        "source": "Govt of India",
+        "apply_via": "rti",
+    },
+]
+
+
 def main():
     cat = json.loads(CATALOGUE.read_text(encoding="utf-8"))
     out = []
@@ -301,6 +339,7 @@ def main():
             "verified": c["verified"],
             "source": "Seva Sindhu",
         })
+    out.extend(NON_CATALOGUE)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {len(out)} schemes -> {OUT}")

@@ -1,6 +1,7 @@
 // Owner: A4. Letter explainer: photo (on-phone OCR) or typed text → redact → /api/letter → 3 spoken cards.
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { SFP_COMPLAINT } from './Rti.jsx'
 import Layout from '../components/Layout.jsx'
 import { Button, Card, Spinner } from '../components/ui.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
@@ -8,12 +9,13 @@ import { useStore } from '../lib/store.js'
 import { api, LANG_CODE } from '../lib/api.js'
 import { redact, fill } from '../lib/privacy.js'
 import { t } from '../i18n/index.js'
-import { readImage } from '../lib/ocr.js'
+import { readImage, parsePensionLetter, mentionsOrdinaryFamilyPension } from '../lib/ocr.js'
 
 const PARTS = [['says', 'l_says', '📄'], ['todo', 'l_todo', '✅'], ['deadline', 'l_deadline', '📅']]
 
 export default function Letter() {
   const [state, actions] = useStore()
+  const nav = useNavigate()
   const tr = k => t(k, state.lang)
   const profile = actions.activeProfile() || {}
   const lang = state.lang
@@ -33,8 +35,14 @@ export default function Letter() {
   async function explain() {
     if (!text.trim()) return
     setBusy(true); setErr(''); setRes(null)
+    // a family pension letter also fills the profile (on the phone, no AI) so matching can flag the special family pension
+    const pf = parsePensionLetter(text)
+    if (profile.id && Object.keys(pf).length) actions.upsertProfile({ id: profile.id, ...pf, answered: { ...(profile.answered || {}), ...Object.fromEntries(Object.keys(pf).map(k => [k, true])) } })
     try { setRes(await api.letter(redact(text, profile), LANG_CODE[lang])) } catch (e) { console.warn(e); setErr(tr('l_err')) } finally { setBusy(false) }
   }
+
+  // Naik Dharambir pattern: only ordinary family pension, but the death certificate says illness aggravated by service
+  const owedSpecial = mentionsOrdinaryFamilyPension(text) && profile.death_due_to_service === true
 
   const needsIncome = /income\s*certificate|ಆದಾಯ\s*ಪ್ರಮಾಣ|आय\s*प्रमाण/i.test(text + ' ' + JSON.stringify(res?.en || {}))
   const reading = ocr != null
@@ -64,6 +72,7 @@ export default function Letter() {
           <p className="muted" style={{ fontSize: '.88rem', margin: 0 }}>{tr('l_private')}</p>
           <Button big disabled={!text.trim() || busy || reading} onClick={explain}>💬 {tr('l_explain')}</Button>
           {!text ? <Button variant="ghost" disabled={reading} onClick={() => readPhoto('/samples/letter_sample.png')}>🧪 {tr('l_sample')}</Button> : null}
+          {!text ? <Button variant="ghost" disabled={reading} onClick={() => readPhoto('/samples/family_pension_letter_sample.jpg')}>🧪 {tr('l_sample')}: {tr('w_ppo')}</Button> : null}
         </> : null}
 
         {busy ? <Card><div className="row" style={{ gap: 10, alignItems: 'center' }}><Spinner /><span>{tr('l_working')}</span></div></Card> : null}
@@ -85,6 +94,16 @@ export default function Letter() {
               </Card>
             )
           })}
+          {owedSpecial ? (
+            <Card tone="green">
+              <div className="row" style={{ gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: '#2E9E63' }}>⚠️ {tr('l_sfp_title')}</div>
+                <SpeakButton text={tr('l_sfp_body')} lang={LANG_CODE[lang]} />
+              </div>
+              <p className={lang === 'kn' ? 'kn' : undefined} style={{ fontSize: '1.1rem', margin: '8px 0', lineHeight: 1.5 }}>{tr('l_sfp_body')}</p>
+              <Button big onClick={() => nav('/rti', { state: { complaint: SFP_COMPLAINT } })}>📝 {tr('l_sfp_btn')}</Button>
+            </Card>
+          ) : null}
           {needsIncome ? <Link to="/results" className="btn btn-primary btn-big" style={{ textAlign: 'center', textDecoration: 'none' }}>{tr('l_income')}</Link> : null}
           <Button variant="secondary" onClick={() => { setRes(null); setText('') }}>↺ {tr('l_again')}</Button>
         </> : null}

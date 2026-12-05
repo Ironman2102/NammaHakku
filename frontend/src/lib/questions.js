@@ -35,6 +35,37 @@ export const QUESTIONS = [
     },
     options: yesno,
   },
+  // Special family pension (armed forces) – only asked for ex-servicemen widows; usually filled from the death certificate / PPO.
+  {
+    field: 'spouse_died_in_service',
+    type: 'yesno',
+    q: {
+      en: 'Did your husband pass away while he was still serving in the forces?',
+      kn: 'ನಿಮ್ಮ ಗಂಡ ಸೇನೆಯಲ್ಲಿ ಸೇವೆಯಲ್ಲಿದ್ದಾಗಲೇ ತೀರಿಹೋದರಾ?',
+      hi: 'क्या आपके पति की मृत्यु सेना में नौकरी के दौरान हुई?',
+    },
+    options: yesno,
+  },
+  {
+    field: 'death_due_to_service',
+    type: 'yesno',
+    q: {
+      en: 'Did a doctor or medical board say his illness or injury was caused or made worse by his service?',
+      kn: 'ಅವರ ಕಾಯಿಲೆ ಅಥವಾ ಗಾಯ ಸೇನಾ ಸೇವೆಯಿಂದ ಬಂತು ಅಥವಾ ಹೆಚ್ಚಾಯಿತು ಎಂದು ವೈದ್ಯರು ಹೇಳಿದ್ದಾರಾ?',
+      hi: 'क्या डॉक्टर या मेडिकल बोर्ड ने कहा कि उनकी बीमारी या चोट सेना की सेवा से हुई या बढ़ी?',
+    },
+    options: yesno,
+  },
+  {
+    field: 'family_pension_type',
+    type: 'choice',
+    q: { en: 'Which family pension do you get now?', kn: 'ನಿಮಗೆ ಈಗ ಯಾವ ಕುಟುಂಬ ಪಿಂಚಣಿ ಬರುತ್ತಿದೆ?', hi: 'आपको अभी कौन सी पारिवारिक पेंशन मिलती है?' },
+    options: [
+      { value: 'ordinary', label: { en: 'Ordinary family pension', kn: 'ಸಾಮಾನ್ಯ ಕುಟುಂಬ ಪಿಂಚಣಿ', hi: 'साधारण पारिवारिक पेंशन' } },
+      { value: 'special', label: { en: 'Special family pension', kn: 'ವಿಶೇಷ ಕುಟುಂಬ ಪಿಂಚಣಿ', hi: 'विशेष पारिवारिक पेंशन' } },
+      { value: 'none', label: { en: 'No family pension', kn: 'ಕುಟುಂಬ ಪಿಂಚಣಿ ಬರುತ್ತಿಲ್ಲ', hi: 'कोई पारिवारिक पेंशन नहीं' } },
+    ],
+  },
   {
     field: 'monthly_income',
     type: 'number',

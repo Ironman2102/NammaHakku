@@ -96,4 +96,13 @@ for (let i = 1; i < lm.length; i++) assert.ok(order[lm[i - 1].status] <= order[l
 assert.equal(nextQuestion({ answered: { marital_status: 1, monthly_income: 1, receiving_pension: 1, ex_serviceman_family: 1, disability: 1, is_student: 1, caste_category: 1 } }, schemes), null)
 assert.notEqual(nextQuestion({ age: 58, gender: 'female', ration_card: 'BPL', answered: { name: 1, dob: 1, age: 1, gender: 1, aadhaarLast4: 1, address: 1, district: 1, ration_card: 1, family_members: 1 } }, schemes), null)
 
+// special family pension (Naik Dharambir pattern): army widow, death in service, aggravated by service, only ordinary FP
+const sfpBase = { age: 58, gender: 'female', marital_status: 'widow', ex_serviceman_family: true, receiving_pension: true }
+assert.equal(statusOf(matchSchemes(sfpBase, schemes), 'special-family-pension'), 'possible')
+const sfpFull = { ...sfpBase, spouse_died_in_service: true, death_due_to_service: true, family_pension_type: 'ordinary' }
+assert.equal(statusOf(matchSchemes(sfpFull, schemes), 'special-family-pension'), 'likely')
+assert.equal(statusOf(matchSchemes({ ...sfpFull, family_pension_type: 'special' }, schemes), 'special-family-pension'), undefined)
+assert.equal(statusOf(matchSchemes({ ...sfpFull, death_due_to_service: false }, schemes), 'special-family-pension'), undefined)
+assert.equal(statusOf(matchSchemes({ ...sfpFull, ex_serviceman_family: false }, schemes), 'special-family-pension'), undefined)
+
 console.log('\nALL TESTS PASSED')

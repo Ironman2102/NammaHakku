@@ -7,7 +7,7 @@ import SpeakButton from '../components/SpeakButton.jsx'
 import { useStore, getState } from '../lib/store.js'
 import { LANG_CODE } from '../lib/api.js'
 import { t } from '../i18n/index.js'
-import { compressImage, readImage, parseAadhaar, parseRationCard } from '../lib/ocr.js'
+import { compressImage, readImage, parseAadhaar, parseRationCard, parseDeathCertificate, parsePensionLetter } from '../lib/ocr.js'
 import { api } from '../lib/api.js'
 
 // --- simple illustrative drawings (not real documents) ---
@@ -29,6 +29,10 @@ const SAMPLES = {
   bank_passbook: <Frame bg="#EAF5EE"><rect x="0" y="0" width="12" height="52" fill="#2E9E63" /><rect x="18" y="7" width="40" height="5" rx="1.5" fill="#1B2A35" />
     <Lines x={18} y={17} n={4} w={52} gap={7} /></Frame>,
   photo: <Frame bg="#EEF1F4"><circle cx="40" cy="20" r="10" fill="#9aa5ae" /><rect x="24" y="32" width="32" height="20" rx="10" fill="#9aa5ae" /></Frame>,
+  death_certificate: <Frame><rect x="3" y="3" width="74" height="46" rx="3" fill="none" stroke="#555" strokeWidth="1.5" />
+    <rect x="22" y="8" width="36" height="5" rx="1.5" fill="#1B2A35" /><Lines x={10} y={18} n={4} w={60} gap={7} /></Frame>,
+  ppo: <Frame><rect x="10" y="6" width="60" height="5" rx="1.5" fill="#1B2A35" /><rect x="10" y="15" width="60" height="1" fill="#1B2A35" />
+    <Lines x={10} y={21} n={3} w={56} gap={7} /><rect x="10" y="42" width="30" height="4" rx="1.5" fill="#C9962E" /></Frame>,
 }
 
 SAMPLES.aadhaar_back = SAMPLES.aadhaar
@@ -40,13 +44,21 @@ const DOCS = [
   { type: 'voter_id', key: 'w_voter' },
   { type: 'bank_passbook', key: 'w_bank' },
   { type: 'photo', key: 'w_photo', hint: 'w_photo_hint' },
+  { type: 'death_certificate', key: 'w_death', hint: 'w_death_hint' },
+  { type: 'ppo', key: 'w_ppo' },
 ]
+
+// Read on the phone (keyword parsers), never by the vision route: /api/doc/extract treats unknown types as Aadhaar,
+// which would put the husband's name/gender into her profile.
+const PHONE_OCR_ONLY = new Set(['death_certificate', 'ppo'])
 
 /** Parse OCR text for a slot and return { fields, answered } with only found values. */
 function parseFor(type, text) {
   let parsed = {}
   if (type === 'aadhaar') parsed = parseAadhaar(text)
   else if (type === 'ration_card') parsed = parseRationCard(text)
+  else if (type === 'death_certificate') parsed = parseDeathCertificate(text)
+  else if (type === 'ppo') parsed = parsePensionLetter(text)
   const fields = {}; const answered = {}
   for (const [k, v] of Object.entries(parsed)) if (v != null && v !== '') { fields[k] = v; answered[k] = true }
   return { fields, answered }
@@ -94,6 +106,7 @@ export default function Wallet() {
       if (type !== 'photo') {
         // 1st choice: local vision AI on our laptop reads ALL photos of this document together
         try {
+          if (PHONE_OCR_ONLY.has(type)) throw new Error('phone OCR for ' + type)
           setBusy({ type, progress: 15 })
           const r = await api.docExtract(sharpPages, type)
           fields = r.fields || {}
@@ -114,7 +127,10 @@ export default function Wallet() {
       if (Object.keys(fields).length) actions.upsertProfile({ id, ...fields, answered })
       const shown = [fields.name, fields.dob?.split('-').reverse().join('/'), fields.gender && tr('c_' + fields.gender),
         fields.aadhaarLast4 && 'XXXX XXXX ' + fields.aadhaarLast4, fields.ration_card,
-        fields.family_members && `${tr('c_members')}: ${fields.family_members}`, fields.address && '📍 ' + fields.address].filter(Boolean)
+        fields.family_members && `${tr('c_members')}: ${fields.family_members}`, fields.address && '📍 ' + fields.address,
+        fields.ex_serviceman_family && tr('w_f_army'), fields.spouse_died_in_service && tr('w_f_in_service'),
+        fields.death_due_to_service && tr('w_f_due_service'),
+        fields.family_pension_type && tr(fields.family_pension_type === 'special' ? 'w_f_special' : 'w_f_ordinary')].filter(Boolean)
       setMsg(m => ({ ...m, [type]: type === 'photo' ? null : shown.length ? { ok: true, text: shown.join(' · ') } : (type === 'aadhaar' || type === 'ration_card') ? { ok: false, text: tr('w_read_none') } : null }))
     } catch (e) {
       console.warn(e)
@@ -125,6 +141,9 @@ export default function Wallet() {
   async function loadSamples() {
     await addDoc('aadhaar', ['/samples/aadhaar_sample.png', '/samples/aadhaar_back_sample.png'], { replace: true })
     await addDoc('ration_card', ['/samples/ration_sample.png'], { replace: true })
+    // Army-widow case (mirrors Naik Dharambir): death certificate + ordinary family pension letter
+    await addDoc('death_certificate', ['/samples/death_certificate_sample.jpg'], { replace: true })
+    await addDoc('ppo', ['/samples/family_pension_letter_sample.jpg'], { replace: true })
   }
 
   const onPick = type => e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) addDoc(type, fs) }

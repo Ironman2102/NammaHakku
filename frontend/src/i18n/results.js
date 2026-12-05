@@ -20,7 +20,7 @@ export default {
     status_likely: 'Likely', status_possible: 'Possible', status_check: 'Check at office',
     why_title: 'Why you qualify', check_note: 'Rules for this service are not listed. Please check at the Seva Sindhu / Grama One centre.',
     per_year: 'a year', amount_check: 'Amount: check official page', delivery: '{d} days', fee: 'Fee', source: 'Source', official_page: 'Official page',
-    apply: 'Apply', show_check: 'Show {n} more to check at office', new_badge: 'Newly unlocked',
+    apply: 'Apply', apply_rti: 'Ask for it with an RTI', show_check: 'Show {n} more to check at office', new_badge: 'Newly unlocked',
     btn_life: 'Something changed?', btn_family: 'Add family member', btn_rti: 'My pension stopped?',
     rel_self: 'Me', rel_spouse: 'my spouse', rel_son: 'your son', rel_daughter: 'your daughter', rel_father: 'your father', rel_mother: 'your mother', rel_other: 'family member',
 
@@ -55,7 +55,7 @@ export default {
     status_likely: 'ಸಿಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು', status_possible: 'ಸಿಗಬಹುದು', status_check: 'ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ',
     why_title: 'ನಿಮಗೆ ಏಕೆ ಸಿಗುತ್ತದೆ', check_note: 'ಈ ಸೇವೆಯ ನಿಯಮಗಳು ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ. ಸೇವಾ ಸಿಂಧು / ಗ್ರಾಮ ಒನ್ ಕೇಂದ್ರದಲ್ಲಿ ವಿಚಾರಿಸಿ.',
     per_year: 'ವರ್ಷಕ್ಕೆ', amount_check: 'ಮೊತ್ತ: ಅಧಿಕೃತ ಪುಟ ನೋಡಿ', delivery: '{d} ದಿನಗಳು', fee: 'ಶುಲ್ಕ', source: 'ಮೂಲ', official_page: 'ಅಧಿಕೃತ ಪುಟ',
-    apply: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', show_check: 'ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಬೇಕಾದ ಇನ್ನೂ {n} ನೋಡಿ', new_badge: 'ಹೊಸದಾಗಿ ಸಿಕ್ಕಿದೆ',
+    apply: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', apply_rti: 'RTI ಮೂಲಕ ಕೇಳಿ', show_check: 'ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಬೇಕಾದ ಇನ್ನೂ {n} ನೋಡಿ', new_badge: 'ಹೊಸದಾಗಿ ಸಿಕ್ಕಿದೆ',
     btn_life: 'ಏನಾದರೂ ಬದಲಾಗಿದೆಯೇ?', btn_family: 'ಕುಟುಂಬದ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ', btn_rti: 'ನನ್ನ ಪಿಂಚಣಿ ನಿಂತಿದೆಯೇ?',
     rel_self: 'ನಾನು', rel_spouse: 'ನಿಮ್ಮ ಸಂಗಾತಿ', rel_son: 'ನಿಮ್ಮ ಮಗ', rel_daughter: 'ನಿಮ್ಮ ಮಗಳು', rel_father: 'ನಿಮ್ಮ ತಂದೆ', rel_mother: 'ನಿಮ್ಮ ತಾಯಿ', rel_other: 'ಕುಟುಂಬದ ಸದಸ್ಯರು',
 
@@ -90,7 +90,7 @@ export default {
     status_likely: 'मिलने की संभावना ज़्यादा', status_possible: 'मिल सकता है', status_check: 'दफ़्तर में पूछें',
     why_title: 'आपको क्यों मिलेगा', check_note: 'इस सेवा के नियम सूची में नहीं हैं। सेवा सिंधु / ग्राम वन केंद्र पर पूछें।',
     per_year: 'प्रति वर्ष', amount_check: 'रकम: आधिकारिक पेज देखें', delivery: '{d} दिन', fee: 'शुल्क', source: 'स्रोत', official_page: 'आधिकारिक पेज',
-    apply: 'आवेदन करें', show_check: 'दफ़्तर में पूछने वाली {n} और देखें', new_badge: 'नया मिला',
+    apply: 'आवेदन करें', apply_rti: 'RTI से माँगें', show_check: 'दफ़्तर में पूछने वाली {n} और देखें', new_badge: 'नया मिला',
     btn_life: 'कुछ बदला है?', btn_family: 'परिवार का सदस्य जोड़ें', btn_rti: 'मेरी पेंशन रुक गई?',
     rel_self: 'मैं', rel_spouse: 'आपके जीवनसाथी', rel_son: 'आपके बेटे', rel_daughter: 'आपकी बेटी', rel_father: 'आपके पिता', rel_mother: 'आपकी माँ', rel_other: 'परिवार का सदस्य',
 

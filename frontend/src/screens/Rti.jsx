@@ -1,6 +1,6 @@
 // Owner: A7. /rti – speak your problem → confirm → redact → api.rtiDraft → /rti/result
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import Layout from '../components/Layout.jsx'
 import MicButton from '../components/MicButton.jsx'
 import { Button, Card, Spinner } from '../components/ui.jsx'
@@ -29,14 +29,21 @@ export function readComplaint(text) {
 
 const EMOJI = { pension: '👵', ration: '🍚', cert: '📜', scholar: '🎓', other: '🏛️' }
 
+/** Pre-filled complaint for the special family pension (Results card / letter explainer → /rti).
+ *  English on purpose: exact pension terms reach the model without a translation step. */
+export const SFP_COMPLAINT = 'My husband was a soldier in the Indian Army and died while in service. His death certificate and the Medical Board ' +
+  'say his illness was aggravated by military service. But I was sanctioned only the Ordinary Family Pension, not the Special Family Pension. ' +
+  'I want to know why the Special Family Pension was not granted, and what I must do to get it with arrears from the date of his death.'
+
 export default function Rti() {
   const nav = useNavigate()
+  const preset = useLocation().state?.complaint || ''   // e.g. SFP_COMPLAINT from Results / Letter
   const [state, actions] = useStore()
   const tr = useT()
   const lang = state.lang || 'kn'
-  const [text, setText] = useState('')
+  const [text, setText] = useState(preset)
   const [heardLang, setHeardLang] = useState(null)
-  const [step, setStep] = useState('input') // input | confirm | loading | error
+  const [step, setStep] = useState(preset ? 'confirm' : 'input') // input | confirm | loading | error
   const [err, setErr] = useState('')
   const [prog, setProg] = useState(0)
 
