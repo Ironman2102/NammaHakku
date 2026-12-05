@@ -1,12 +1,13 @@
 // Owner: A-Story. Landing page "/": MRE-style scroll story + numbered sections.
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useStore } from '../lib/store.js'
 import { useT, LANGS } from '../i18n/index.js'
 import StoryScene from './home/StoryScene.jsx'
 import Sections from './home/Sections.jsx'
 import { useHomeMotion } from './home/useHomeMotion.js'
 import './home/home.css'
+import PhoneHome from './home/PhoneHome.jsx'
 
 /** Used by Settings.jsx too – keep the export. */
 export function LangToggle() {
@@ -55,7 +56,24 @@ function TopNav({ lang, setLang, tr }) {
   )
 }
 
+// Phone (< 768px) gets a one-screen landing; ?view=phone|laptop forces one. Laptop story below is unchanged.
+const PHONE_MAX = 768
+const narrow = () => (typeof window !== 'undefined' ? window.innerWidth < PHONE_MAX : false)
+
 export default function Home() {
+  const [params] = useSearchParams()
+  const [isNarrow, setNarrow] = useState(narrow)
+  useEffect(() => {
+    const on = () => setNarrow(narrow())
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
+  const forced = params.get('view')
+  const phone = forced === 'phone' ? true : forced === 'laptop' ? false : isNarrow
+  return phone ? <PhoneHome /> : <HomeStory />
+}
+
+function HomeStory() {
   const [state, actions] = useStore()
   const tr = useT()
   const reduced = useReducedMotion()

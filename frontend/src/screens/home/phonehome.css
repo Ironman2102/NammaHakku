@@ -1,0 +1,153 @@
+/* Owner: A-PhoneLite. One-screen phone landing. Colours ONLY via theme tokens. */
+html.ph-home-lock, html.ph-home-lock body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+#root:has(.ph-home) { max-width: none; box-shadow: none; min-height: 0; background: var(--bg-stage); }
+
+.ph-home {
+  --phh-stage: var(--bg-stage, var(--ink));
+  --phh-paper: var(--text-on-dark, var(--bg));
+  --phh-accent: var(--accent);
+  --phh-on-accent: var(--on-accent, var(--bg-stage));
+  --phh-green: var(--primary);
+  --phh-gray: var(--muted);
+  --phh-dim: color-mix(in srgb, var(--phh-paper) 62%, var(--phh-stage));
+  --phh-line: color-mix(in srgb, var(--phh-paper) 18%, var(--phh-stage));
+  --phh-panel: color-mix(in srgb, var(--phh-paper) 7%, var(--phh-stage));
+  --phh-serif: var(--font-serif, Georgia, serif);
+  --phh-display: var(--font-display, var(--font, system-ui, sans-serif));
+  position: relative;
+  height: 100svh; max-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(120% 55% at 100% 0%, color-mix(in srgb, var(--phh-accent) 20%, transparent), transparent 62%),
+    radial-gradient(90% 45% at 0% 100%, color-mix(in srgb, var(--phh-green) 14%, transparent), transparent 60%),
+    var(--phh-stage);
+  color: var(--phh-paper);
+  font-family: var(--font, system-ui, sans-serif);
+  -webkit-tap-highlight-color: transparent;
+}
+.ph-home:lang(kn) { font-family: var(--font-kn); }
+.ph-home a { color: inherit; text-decoration: none; }
+.ph-home button { font: inherit; color: inherit; cursor: pointer; }
+.ph-home em { font-family: var(--phh-serif); font-style: italic; font-weight: 400; color: var(--phh-accent); letter-spacing: -.01em; }
+.ph-home:lang(kn) em, .ph-home:lang(hi) em { font-family: inherit; font-style: normal; font-weight: 800; }
+.ph-home :focus-visible { outline: 3px solid var(--phh-accent); outline-offset: 2px; border-radius: 10px; }
+
+/* top */
+.ph-home-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ph-home-brand { display: flex; align-items: center; gap: 8px; font-family: var(--phh-display); font-weight: 800; font-size: 16px; letter-spacing: -.02em; min-width: 0; }
+.ph-home-brand img { width: 30px; height: 30px; flex: none; }
+.ph-home-lang { display: flex; padding: 3px; border-radius: 999px; border: 1px solid var(--phh-line); background: var(--phh-panel); flex: none; }
+.ph-home-lang button {
+  min-height: 40px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent;
+  font-size: 14px; font-weight: 700; color: var(--phh-dim); line-height: 1;
+}
+.ph-home-lang button[lang="kn"], .ph-home-lang button[lang="hi"] { font-family: var(--font-kn); font-size: 15px; }
+.ph-home-lang button[aria-pressed="true"] { background: var(--phh-paper); color: var(--phh-stage); }
+
+/* middle */
+.ph-home-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.8svh, 18px); padding: 6px 0; }
+.ph-home-hook {
+  margin: 0; color: inherit; font-family: var(--phh-display); font-weight: 800;
+  font-size: clamp(30px, min(10.4vw, 6.2svh), 48px); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance;
+}
+.ph-home-hook em { font-size: 1.08em; }
+.ph-home:lang(kn) .ph-home-hook, .ph-home:lang(hi) .ph-home-hook { font-family: var(--font-kn); font-size: clamp(26px, min(8.4vw, 5svh), 40px); line-height: 1.32; letter-spacing: 0; }
+.ph-home-sub { margin: 0; color: var(--phh-dim); font-size: clamp(14px, 2.2svh, 17px); line-height: 1.4; }
+
+.ph-home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ph-home-steps li {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; text-align: center;
+  padding: clamp(8px, 1.4svh, 12px) 6px; border-radius: 16px; background: var(--phh-panel); border: 1px solid var(--phh-line);
+}
+.ph-home-steps li span { font-size: clamp(22px, 3.6svh, 28px); line-height: 1.1; }
+.ph-home-steps li:nth-child(2) span { font-family: var(--phh-serif); font-style: italic; color: var(--phh-accent); font-weight: 600; }
+.ph-home-steps li b { font-size: 13px; line-height: 1.25; font-weight: 700; }
+.ph-home:lang(kn) .ph-home-steps li b { font-size: 13.5px; line-height: 1.35; }
+.ph-home-steps li + li::before {
+  content: "›"; position: absolute; left: -8px; top: 50%; transform: translate(-50%, -50%); color: var(--phh-dim); font-size: 16px;
+}
+
+/* actions */
+.ph-home-actions { flex: none; display: flex; flex-direction: column; gap: clamp(8px, 1.4svh, 12px); }
+.ph-home-cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  min-height: clamp(64px, 10svh, 78px); padding: 10px 20px; border-radius: 22px;
+  background: var(--phh-accent); color: var(--phh-on-accent) !important;
+  font-family: var(--phh-display); font-size: clamp(20px, 6vw, 24px); font-weight: 800; line-height: 1.2;
+  box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--phh-accent) 70%, transparent);
+  transition: transform .12s ease;
+}
+.ph-home:lang(kn) .ph-home-cta, .ph-home:lang(hi) .ph-home-cta { font-family: var(--font-kn); font-size: clamp(19px, 5.4vw, 22px); }
+.ph-home-cta:active { transform: scale(.97); }
+.ph-home-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ph-home-more a {
+  min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  padding: 6px 4px; border-radius: 16px; border: 1px solid var(--phh-line); background: var(--phh-panel);
+}
+.ph-home-more a span { font-size: 20px; line-height: 1.1; }
+.ph-home-more a b { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.ph-home:lang(kn) .ph-home-more a b { font-size: 12.5px; line-height: 1.3; }
+.ph-home-more a:active { transform: scale(.97); }
+.ph-home-story {
+  align-self: center; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--phh-dim) !important; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--phh-accent) 70%, transparent);
+}
+.ph-home-story span { color: var(--phh-accent); text-decoration: none; display: inline-block; margin-right: 4px; }
+
+@media (max-width: 380px) {
+  .ph-home-brand span { display: none; }
+  .ph-home-lang button { padding: 0 9px; }
+}
+
+/* short screens (≤ 680px tall): tighten */
+@media (max-height: 680px) {
+  .ph-home-sub { display: none; }
+  .ph-home-more a { min-height: 56px; }
+  .ph-home-story { min-height: 40px; padding: 4px 12px; }
+}
+
+/* ── story carousel (full screen, tap-through) ── */
+.phs {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(100% 50% at 50% 0%, color-mix(in srgb, var(--phh-accent) 16%, transparent), transparent 60%),
+    var(--phh-stage);
+  color: var(--phh-paper); animation: phs-in .25s ease both; touch-action: pan-y;
+}
+.phs-bar { flex: none; display: flex; align-items: center; gap: 10px; }
+.phs-dots { flex: 1; display: flex; gap: 6px; }
+.phs-dots button { flex: 1; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; }
+.phs-dots i { display: block; width: 100%; height: 4px; border-radius: 2px; background: var(--phh-line); position: relative; overflow: hidden; }
+.phs-dots .done i { background: var(--phh-paper); }
+.phs-dots .cur i::after {
+  content: ""; position: absolute; inset: 0; background: var(--phh-accent); transform-origin: left;
+  animation: phs-fill var(--ms, 9s) linear both;
+}
+.phs-dots .cur.paused i::after { animation: none; transform: none; }
+.phs-x { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--phh-line); background: var(--phh-panel); font-size: 20px; }
+.phs-card {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 1.4svh, 12px);
+  cursor: pointer; user-select: none; animation: phs-card .35s ease both; overflow: hidden;
+}
+.phs-n { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: .2em; color: var(--phh-accent); }
+.phs-big { font-family: var(--phh-serif); font-style: italic; font-size: clamp(64px, min(26vw, 14svh), 120px); line-height: .9; color: var(--phh-accent); }
+.phs-cap { font-size: 14px; color: var(--phh-dim); font-weight: 600; }
+.phs-t { margin: 4px 0 0; color: inherit; font-family: var(--phh-display); font-weight: 800; font-size: clamp(26px, min(8vw, 4.6svh), 36px); line-height: 1.12; letter-spacing: -.02em; }
+.phs:lang(kn) .phs-t, .ph-home:lang(kn) .phs-t, .ph-home:lang(hi) .phs-t { font-family: var(--font-kn); line-height: 1.35; letter-spacing: 0; font-size: clamp(22px, min(7vw, 4svh), 30px); }
+.phs-b { margin: 0; font-size: clamp(16px, 2.6svh, 19px); line-height: 1.5; color: color-mix(in srgb, var(--phh-paper) 88%, var(--phh-stage)); }
+.ph-home:lang(kn) .phs-b { font-size: clamp(15px, 2.4svh, 18px); line-height: 1.6; }
+.phs-src { margin: 0; font-size: 12px; color: var(--phh-dim); }
+.phs-cta { margin-top: 8px; }
+.phs-nav { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.phs-nav button { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--phh-line); background: var(--phh-panel); font-size: 22px; font-weight: 700; }
+.phs-nav button:disabled { opacity: .3; cursor: default; }
+.phs-hint { font-size: 13px; color: var(--phh-dim); text-align: center; }
+@keyframes phs-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes phs-card { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes phs-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .ph-home *, .ph-home *::before, .ph-home *::after { animation: none !important; transition: none !important; }
+}
