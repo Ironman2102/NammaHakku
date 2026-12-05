@@ -1,8 +1,10 @@
 // Owner: A-Story. 2D canvas visual for the landing scroll story. Driven by scroll progress p ∈ [0,1].
 // 01 an unreadable letter · 02 years racing 1987→2024 · 03 a field of 1,624 services (842 flicker grey)
-// 04 the dots converge into a shield/profile, ₹ counter climbs, green checks pop.
+// 04 the dots converge into a shield/profile, ₹ counter climbs to Lakshmi's real ₹33,600/yr, green checks pop.
 
 const N = 1624, NO_ELIG = 842, YEARS = 37
+// Lakshmi, 58 (demo profile): Gruha Lakshmi ₹24,000 + Destitute Widow Pension ₹9,600 = ₹33,600/yr (real engine result)
+const OWED = 33600
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const smoother = x => { const t = clamp(x); return t * t * t * (t * (t * 6 - 15) + 10) }
 const band = (p, a, b, f = 0.04) => Math.min(smoother((p - a + f) / f), 1 - smoother((p - b) / f))
@@ -10,13 +12,38 @@ const backOut = x => { const t = clamp(x), c = 1.9; return 1 + (c + 1) * Math.po
 
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 } }
 
-function parseColor(str, fb) {
+// Resolve ANY CSS colour string (hex, rgb(), color-mix(), oklch(), var(...)) to [r,g,b] via the browser itself:
+// a hidden probe element computes it, a 1×1 canvas rasterises it. No colour literals live in this file.
+let probeEl = null, probeCtx = null
+function resolveColor(str) {
   const s = (str || '').trim()
-  let m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)
-  if (m) { let h = m[1]; if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)] }
-  m = s.match(/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/i)
-  if (m) return [+m[1], +m[2], +m[3]]
-  return fb
+  if (!s || typeof document === 'undefined') return null
+  try {
+    if (!probeEl) {
+      probeEl = document.createElement('span'); probeEl.setAttribute('aria-hidden', 'true')
+      probeEl.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;visibility:hidden'
+      const c = document.createElement('canvas'); c.width = c.height = 1
+      probeCtx = c.getContext('2d', { willReadFrequently: true })
+    }
+    if (!probeEl.isConnected) document.body.appendChild(probeEl)
+    probeEl.style.color = ''; probeEl.style.color = s
+    if (!probeEl.style.color) return null // invalid colour
+    const computed = getComputedStyle(probeEl).color
+    probeCtx.clearRect(0, 0, 1, 1); probeCtx.fillStyle = computed; probeCtx.fillRect(0, 0, 1, 1)
+    const d = probeCtx.getImageData(0, 0, 1, 1).data
+    return d[3] ? [d[0], d[1], d[2]] : null
+  } catch { return null }
+}
+/** First token (on :root, then on the host) that resolves to a colour. */
+function tokenColor(rootCS, hostCS, names, prev) {
+  for (const n of names) {
+    for (const cs of [rootCS, hostCS]) {
+      const v = cs?.getPropertyValue(n)
+      const c = v && resolveColor(v)
+      if (c) return c
+    }
+  }
+  return prev || [128, 128, 128] // only if no token resolves at all (neutral mid-grey, not a palette colour)
 }
 const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${clamp(a).toFixed(3)})`
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
@@ -49,21 +76,27 @@ export function createStory(canvas, host) {
   let labels = {}
   let C = {}, fonts = {}
 
+  // Colours come ONLY from CSS custom properties; re-read on init, resize, `themechange`, and every ~1.5s
+  // (cheap) so a palette swap / CSS hot-reload repaints the canvas without a page reload.
   const readTheme = () => {
-    const cs = getComputedStyle(host)
+    const root = getComputedStyle(document.documentElement), hs = getComputedStyle(host)
     C = {
-      accent: parseColor(cs.getPropertyValue('--h-accent-rgb') || cs.getPropertyValue('--h-accent'), [241, 90, 48]),
-      green: parseColor(cs.getPropertyValue('--h-green'), [0, 180, 155]),
-      gray: parseColor(cs.getPropertyValue('--h-gray'), [182, 191, 193]),
-      paper: parseColor(cs.getPropertyValue('--h-paper'), [244, 242, 238]),
-      stage: parseColor(cs.getPropertyValue('--h-stage'), [17, 19, 20]),
+      accent: tokenColor(root, hs, ['--accent-on-dark', '--accent', '--h-accent'], C.accent), // canvas sits on the dark stage, same as home.css --h-accent
+      green: tokenColor(root, hs, ['--success', '--primary', '--h-green'], C.green), // --success is the brighter one on the dark stage
+      gray: tokenColor(root, hs, ['--gray', '--muted-on-dark', '--muted', '--h-gray'], C.gray),
+      paper: tokenColor(root, hs, ['--text-on-dark', '--h-paper', '--bg'], C.paper),
+      stage: tokenColor(root, hs, ['--bg-stage', '--ink', '--h-stage'], C.stage),
     }
+    const font = (names, fb) => { for (const n of names) { const v = (hs.getPropertyValue(n) || root.getPropertyValue(n)).trim(); if (v) return v } return fb }
     fonts = {
-      display: cs.getPropertyValue('--h-display').trim() || 'system-ui, sans-serif',
-      mono: cs.getPropertyValue('--h-mono').trim() || 'ui-monospace, monospace',
-      serif: cs.getPropertyValue('--h-serif').trim() || 'Georgia, serif',
+      display: font(['--h-display', '--font-display'], 'system-ui, sans-serif'),
+      mono: font(['--h-mono', '--font-mono'], 'ui-monospace, monospace'),
+      serif: font(['--h-serif', '--font-serif'], 'Georgia, serif'),
     }
+    themeAt = performance.now()
   }
+  let themeAt = 0
+  const onTheme = () => { readTheme(); kick() }
 
   // ── static data ──
   const dots = Array.from({ length: N }, (_, i) => ({ i, r: R(), ph: R() * 6.28, sp: 1.5 + R() * 3, no: false, gx: 0, gy: 0, tx: 0, ty: 0, person: false, delay: R(), order: 0 }))
@@ -121,6 +154,7 @@ export function createStory(canvas, host) {
     W = Math.max(1, r.width); H = Math.max(1, r.height)
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
     ctx.setTransform(1, 0, 0, 1, 0, 0)
+    readTheme()
     layout()
   }
 
@@ -283,7 +317,7 @@ export function createStory(canvas, host) {
     const ca = band(sp, 0.44, 0.63, 0.04) * vis
     if (ca > 0.01) {
       const fs = Math.round(Math.min(W, H) * (mobile ? 0.085 : 0.075))
-      const n = Math.round(clamp(appear * 1.05) * N)
+      const n = appear > 0.995 ? N : Math.round(clamp(appear * 1.05) * N)
       const lx = cx - gw / 2, ly = cy - gh / 2 - (mobile ? 18 : 28)
       ctx.globalAlpha = ca
       text(n.toLocaleString('en-IN'), lx + ox, ly + oy, `800 ${fs}px ${fonts.display}`, rgba(C.accent, 1))
@@ -292,7 +326,7 @@ export function createStory(canvas, host) {
       if (grey > 0.01) {
         ctx.globalAlpha = ca * grey
         const rx = cx + gw / 2
-        text(Math.round(grey * NO_ELIG).toLocaleString('en-IN'), rx + ox, ly + oy, `800 ${fs}px ${fonts.display}`, rgba(C.gray, 0.9), 'right')
+        text((grey > 0.995 ? NO_ELIG : Math.round(grey * NO_ELIG)).toLocaleString('en-IN'), rx + ox, ly + oy, `800 ${fs}px ${fonts.display}`, rgba(C.gray, 0.9), 'right')
         text((labels.noelig || '').toUpperCase(), rx + ox, ly + oy - fs * 0.95, `600 ${ls}px ${fonts.mono}`, rgba(C.gray, 0.7), 'right')
       }
       ctx.globalAlpha = 1
@@ -300,7 +334,8 @@ export function createStory(canvas, host) {
     // chapter 4: ₹ counter + checks
     const ra = smoother((sp - 0.69) / 0.05) * vis
     if (ra > 0.01) {
-      const amt = Math.round(124500 * smoother((sp - 0.7) / 0.13) / 100) * 100
+      const ea = smoother((sp - 0.7) / 0.13)
+      const amt = ea > 0.995 ? OWED : Math.round(OWED * ea / 100) * 100
       const fs = Math.round(Math.min(W, H) * (mobile ? 0.1 : 0.085))
       const y = scy + sh * 1.1 + fs * (mobile ? 1.05 : 1.15)
       ctx.globalAlpha = ra
@@ -322,11 +357,50 @@ export function createStory(canvas, host) {
         ctx.beginPath(); ctx.moveTo(-r * 0.42, 0); ctx.lineTo(-r * 0.1, r * 0.32); ctx.lineTo(r * 0.45, -r * 0.3); ctx.stroke()
         if (!mobile) {
           const lab = labels['c' + (ci + 1)] || ''
-          text(lab, c.side * (r + 10), 1, `600 ${Math.round(Math.min(W, H) * 0.019)}px ${fonts.display}`, rgba(C.paper, 0.92), c.side > 0 ? 'left' : 'right', 'middle')
+          if (lab) drawCheckLabel(lab, c.side, bx, by, r, Math.max(1, pop), on)
         }
         ctx.restore()
       })
     }
+  }
+
+  // Check-mark label that never runs off-canvas, into the progress rail (right) or over the chapter text (left):
+  // one line → two balanced lines → smaller font → finally centred above the tick. Called inside translate(bx,by).
+  function drawCheckLabel(lab, side, bx, by, r, pop, on) {
+    const f0 = Math.round(Math.min(W, H) * 0.019), gap = r + 10
+    const font = f => `600 ${f}px ${fonts.display}`
+    let room
+    if (side > 0) room = W - (bx + gap) - (clamp(W * 0.03, 16, 40) + 22)
+    else {
+      room = bx - gap - 16
+      const ch = host.querySelectorAll('.hs-chapter')[3]
+      if (ch && on > 0) {
+        const cr = ch.getBoundingClientRect(), kr = canvas.getBoundingClientRect()
+        const top = cr.top - kr.top - 10, bottom = cr.bottom - kr.top, right = cr.right - kr.left + 18
+        if (by + f0 * 1.3 > top && by - f0 * 1.3 < bottom) room = Math.min(room, bx - gap - right)
+      }
+    }
+    room /= pop
+    const width = (str, f) => { ctx.font = font(f); return ctx.measureText(str).width }
+    let lines = [lab], f = f0
+    if (width(lab, f) > room && lab.includes(' ')) {
+      const words = lab.split(' '); let best = null
+      for (let i = 1; i < words.length; i++) {
+        const l = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
+        const m = Math.max(width(l[0], f), width(l[1], f))
+        if (!best || m < best.m) best = { l, m }
+      }
+      lines = best.l
+    }
+    let mw = Math.max(...lines.map(l => width(l, f)))
+    if (mw > room) { f = Math.max(11, Math.floor(f * room / mw)); mw = Math.max(...lines.map(l => width(l, f))) }
+    const col = rgba(C.paper, 0.92)
+    if (mw > room + 1) { // no room beside the tick: centre the label above it
+      lines.forEach((l, i) => text(l, 0, -r - 8 - (lines.length - 1 - i) * f0 * 1.15, font(f0), col, 'center', 'bottom'))
+      return
+    }
+    const lh = f * 1.15, y0 = -((lines.length - 1) * lh) / 2 + 1
+    lines.forEach((l, i) => text(l, side * gap, y0 + i * lh, font(f), col, side > 0 ? 'left' : 'right', 'middle'))
   }
 
   function drawDust(t) {
@@ -343,6 +417,7 @@ export function createStory(canvas, host) {
     raf = 0
     if (!alive) return
     const t = now / 1000
+    if (now - themeAt > 1500) readTheme()
     sp += (target - sp) * 0.14; if (Math.abs(target - sp) < 0.0005) sp = target
     px += (tpx - px) * 0.06; py += (tpy - py) * 0.06
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -363,15 +438,19 @@ export function createStory(canvas, host) {
 
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick() })
   io.observe(canvas)
-  readTheme(); resize(); kick()
+  window.addEventListener('themechange', onTheme); document.addEventListener('themechange', onTheme)
+  resize(); kick()
 
   return {
     setProgress(p) { target = p; kick() },
     jump(p) { target = p; sp = p; kick() },
     setPointer(x, y) { tpx = x; tpy = y },
     setLabels(l) { labels = l },
-    refreshTheme() { readTheme() },
+    refreshTheme() { readTheme(); kick() },
     resize() { resize(); kick() },
-    dispose() { alive = false; cancelAnimationFrame(raf); io.disconnect() },
+    dispose() {
+      alive = false; cancelAnimationFrame(raf); io.disconnect()
+      window.removeEventListener('themechange', onTheme); document.removeEventListener('themechange', onTheme)
+    },
   }
 }
