@@ -140,6 +140,10 @@ def to_profile(doc_type, raw):
     if addr and doc_type in ("aadhaar", "aadhaar_back", "voter_id"):   # ration-card addresses are vague; keep Aadhaar's
         addr = re.sub(r"^(address|ವಿಳಾಸ)\s*[:\-]\s*", "", addr, flags=re.I)
         addr = re.sub(r"\b\d{4}\s?\d{4}\s?\d{4}\b", "", addr).strip(" ,")
+        m = re.match(r"^\s*(S|D|W|C)\s*/\s*O\s*[:.\-]?\s*([^,]+),\s*(.*)$", addr, flags=re.I)
+        if m:   # "W/O: Ramesh Kumar, 27, 4th Main..." -> relative name + clean address
+            f.setdefault("father_or_husband_name", m.group(2).strip())
+            addr = m.group(3).strip(" ,")
         f["address"] = addr
     dist = _district(addr or raw.get("district"))
     if dist:
