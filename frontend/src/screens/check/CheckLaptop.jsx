@@ -192,7 +192,7 @@ export default function CheckLaptop() {
     setBusy(true)
     try {
       const r = await qc.voice?.(text, lang)
-      if (r && r.value !== undefined && r.value !== null) setHeard({ value: r.value, valueLabel: r.valueLabel || String(r.value), text })
+      if (r && ((r.value !== undefined && r.value !== null) || r.dontKnow)) setHeard({ value: r.value, valueLabel: r.valueLabel || String(r.value), text })
       else setHeard({ text, error: tx('qc_not_understood') })
     } catch (e) {
       console.warn('voice', e); setHeard({ text, error: tx('qc_voice_error') })

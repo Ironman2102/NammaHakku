@@ -367,7 +367,7 @@ function Voice({ qc, q, T, lang }) {
     setSt({ k: 'busy', text })
     try {
       const r = await qc.voice?.(text, lang)
-      if (!r || r.value === null || r.value === undefined) { setSt({ k: 'err', text }); return }
+      if (!r || ((r.value === null || r.value === undefined) && !r.dontKnow)) { setSt({ k: 'err', text }); return }
       setSt({ k: 'heard', ...r, text })
     } catch (e) {
       console.warn('qc.voice', e); setSt({ k: 'err', text })

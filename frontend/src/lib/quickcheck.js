@@ -7,6 +7,7 @@ import { matchSchemes, totalUnclaimed, nextQuestion } from './matching.js'
 import { QUESTIONS, questionFor, YES, NO, DONT_KNOW } from './questions.js'
 import { api, LANG_CODE } from './api.js'
 import { t as tr } from '../i18n/index.js'
+import { matchSpoken } from './voiceMatch.js'
 import { FUNNEL_QUESTIONS, FUNNEL_FIELDS, loadServices, servicesCached, funnel as funnelOf } from './funnel.js'
 
 export const MAX_STEPS = 10
@@ -206,6 +207,10 @@ export function useQuickCheck(opts = {}) {
     if (!q) throw new Error(tr('qc_voice_error', l))
     const spoken = String(text || '').trim()
     if (!spoken) throw new Error(tr('qc_voice_error', l))
+    // 1) on-device match first (houdu / illa / yes / no / option words) – instant, offline
+    const local = matchSpoken(q, spoken)
+    if (local?.dontKnow) return { value: null, dontKnow: true, valueLabel: valueLabel(q, null, l) }
+    if (local && local.value !== undefined) return { value: local.value, valueLabel: valueLabel(q, local.value, l) }
     let value
     try {
       const r = await api.extractProfile(spoken, q.field, LANG_CODE[l] || 'kn-IN')
