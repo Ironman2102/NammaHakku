@@ -1,1 +1,855 @@
-[]
+[
+  {
+    "id": "widow-pension",
+    "name": "Destitute Widow Pension sanction",
+    "dept": "Directorate of social security and pensions",
+    "category": "pension",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": 9600,
+      "text_en": "Rs 800 per month pension (raised from Rs 600 in 2021)",
+      "source_url": "https://www.thehansindia.com/karnataka/new-cm-basavaraj-bommai-announces-scholarship-for-children-of-farmers-698602"
+    },
+    "delivery_days": 45,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 35",
+    "documents": [
+      "photo",
+      "ration_card",
+      "voter_id",
+      "aadhaar",
+      "residence_certificate",
+      "age_certificate",
+      "income_certificate",
+      "death_certificate",
+      "address_proof",
+      "bank_passbook"
+    ],
+    "documents_text": "1.Applicant Photo 2.Ration Card 3.EPIC 4.ID Proof 5.Residence Certificate 6. Age Certificate 7.Income Certificate 8.Husband's Death \nCertificate 9.Address Proof 10.Bank Account(Passbook FirstPage)",
+    "definition": "This service is for widows to avail pension",
+    "eligibility_text": "Citizens in need of this service",
+    "rules": [
+      {
+        "field": "marital_status",
+        "op": "eq",
+        "value": "widow",
+        "label_en": "You are a widow"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "label_en": "You are 18 or older"
+      },
+      {
+        "field": "ration_card",
+        "op": "in",
+        "value": [
+          "BPL",
+          "AAY"
+        ],
+        "label_en": "Your family has a BPL / Antyodaya ration card"
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 120000,
+        "label_en": "Family income is under Rs 1.2 lakh a year"
+      },
+      {
+        "field": "receiving_pension",
+        "op": "false",
+        "value": null,
+        "label_en": "You are not already getting a government pension"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "old-age-pension",
+    "name": "Indira Gandhi National Old Age Pension",
+    "dept": "Directorate of social security and pensions",
+    "category": "pension",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Amount: check the official page",
+      "source_url": null
+    },
+    "delivery_days": 45,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 25",
+    "documents": [
+      "photo",
+      "ration_card",
+      "voter_id",
+      "aadhaar",
+      "residence_certificate",
+      "age_certificate",
+      "income_certificate",
+      "address_proof",
+      "bank_passbook"
+    ],
+    "documents_text": "1.Applicant Photo 2.Ration Card 3.EPIC 4.ID Proof 5.Residence Certificate 6. Age Certificate 7.Income Certificate 8.Husband's Death \nCertificate 9.Address Proof 10.Bank Account(Passbook FirstPage)",
+    "definition": "This service is to avail pension under Indira Gandhi National Old Age Pension Scheme",
+    "eligibility_text": "Below Poverty line Aged above 60 years",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 60,
+        "label_en": "You are 60 or older"
+      },
+      {
+        "field": "ration_card",
+        "op": "in",
+        "value": [
+          "BPL",
+          "AAY"
+        ],
+        "label_en": "Your family has a BPL / Antyodaya ration card"
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 120000,
+        "label_en": "Family income is under Rs 1.2 lakh a year"
+      },
+      {
+        "field": "receiving_pension",
+        "op": "false",
+        "value": null,
+        "label_en": "You are not already getting a government pension"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "sandhya-suraksha",
+    "name": "Sandhya Suraksha Yojane",
+    "dept": "Directorate of social security and pensions",
+    "category": "pension",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": 14400,
+      "text_en": "Rs 1,200 per month pension (raised from Rs 1,000 in 2021)",
+      "source_url": "https://www.thehansindia.com/karnataka/new-cm-basavaraj-bommai-announces-scholarship-for-children-of-farmers-698602"
+    },
+    "delivery_days": 45,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 30",
+    "documents": [
+      "photo",
+      "ration_card",
+      "voter_id",
+      "aadhaar",
+      "residence_certificate",
+      "age_certificate",
+      "income_certificate",
+      "address_proof",
+      "bank_passbook"
+    ],
+    "documents_text": "1.Applicant Photo 2.Ration Card 3.EPIC 4.ID Proof 5.Residence Certificate 6. Age Certificate 7.Income Certificate 8.Husband's Death \nCertificate 9.Address Proof 10.Bank Account(Passbook FirstPage)",
+    "definition": "This service is for senior citizens to avail pension",
+    "eligibility_text": "People Below Poverty line / Family income of Below Rs/-20,000 Per Annum. Age above 65 years",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 65,
+        "label_en": "You are 65 or older"
+      },
+      {
+        "field": "ration_card",
+        "op": "in",
+        "value": [
+          "BPL",
+          "AAY"
+        ],
+        "label_en": "Your family has a BPL / Antyodaya ration card"
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 120000,
+        "label_en": "Family income is under Rs 1.2 lakh a year"
+      },
+      {
+        "field": "receiving_pension",
+        "op": "false",
+        "value": null,
+        "label_en": "You are not already getting a government pension"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "manaswini",
+    "name": "Manaswini Yojane",
+    "dept": "Directorate of social security and pensions",
+    "category": "pension",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Amount: check the official page",
+      "source_url": null
+    },
+    "delivery_days": 45,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 30",
+    "documents": [
+      "photo",
+      "ration_card",
+      "voter_id",
+      "aadhaar",
+      "residence_certificate",
+      "age_certificate",
+      "income_certificate",
+      "address_proof",
+      "bank_passbook"
+    ],
+    "documents_text": "1.Applicant Photo 2.Ration Card 3.EPIC 4.ID Proof 5.Residence Certificate 6.Age Certificate 7.Income Certificate 8.Address Proof 9.Bank Account(Passbook FirstPage)",
+    "definition": "This service is to avail monthly pension by unmarried/divorcee women under Manswini scheme",
+    "eligibility_text": "Women from BPL family aged above 40 to 64 years",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "label_en": "You are a woman"
+      },
+      {
+        "field": "marital_status",
+        "op": "in",
+        "value": [
+          "single",
+          "divorced",
+          "separated"
+        ],
+        "label_en": "You are unmarried, divorced or separated"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 40,
+        "label_en": "You are 40 or older"
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 64,
+        "label_en": "You are 64 or younger"
+      },
+      {
+        "field": "ration_card",
+        "op": "in",
+        "value": [
+          "BPL",
+          "AAY"
+        ],
+        "label_en": "Your family has a BPL / Antyodaya ration card"
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 120000,
+        "label_en": "Family income is under Rs 1.2 lakh a year"
+      },
+      {
+        "field": "receiving_pension",
+        "op": "false",
+        "value": null,
+        "label_en": "You are not already getting a government pension"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "disability-pension",
+    "name": "Physically Handicapped Pension",
+    "dept": "Directorate of social security and pensions",
+    "category": "pension",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": 9600,
+      "text_en": "Rs 800 per month for 40-75% disability (raised from Rs 600 in 2021)",
+      "source_url": "https://www.thehansindia.com/karnataka/new-cm-basavaraj-bommai-announces-scholarship-for-children-of-farmers-698602"
+    },
+    "delivery_days": 45,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 35",
+    "documents": [
+      "photo",
+      "ration_card",
+      "voter_id",
+      "aadhaar",
+      "residence_certificate",
+      "age_certificate",
+      "address_proof",
+      "bank_passbook"
+    ],
+    "documents_text": "1.Applicant Photo 2. Ration Card 3.EPIC 4.ID Proof 5.Residence Certificate 6.Age Certificate 7.Address Proof 8. Bank Account \n(Passbook First Page)",
+    "definition": "This is pension for Physically Handicapped",
+    "eligibility_text": "People Below Poverty line With Disability above 40 Percentage",
+    "rules": [
+      {
+        "field": "disability",
+        "op": "true",
+        "value": null,
+        "label_en": "You have a disability (40% or more)"
+      },
+      {
+        "field": "ration_card",
+        "op": "in",
+        "value": [
+          "BPL",
+          "AAY"
+        ],
+        "label_en": "Your family has a BPL / Antyodaya ration card"
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 120000,
+        "label_en": "Family income is under Rs 1.2 lakh a year"
+      },
+      {
+        "field": "receiving_pension",
+        "op": "false",
+        "value": null,
+        "label_en": "You are not already getting a government pension"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "gruha-lakshmi",
+    "name": "Gruha Lakshmi",
+    "dept": "Women and Child Development",
+    "category": "welfare",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": 24000,
+      "text_en": "Rs 2,000 per month to the woman head of the family",
+      "source_url": "https://www.myscheme.gov.in/schemes/gls"
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [],
+    "documents_text": "",
+    "definition": "Gruha Lakshmi",
+    "eligibility_text": "",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "label_en": "You are a woman"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 18,
+        "label_en": "You are 18 or older"
+      },
+      {
+        "field": "marital_status",
+        "op": "in",
+        "value": [
+          "married",
+          "widow",
+          "divorced",
+          "separated"
+        ],
+        "label_en": "You can be the woman head of your family (one woman per family)"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "arogya-karnataka",
+    "name": "Issue of Ayushmaan Bharat Arogya Karnataka Health Card",
+    "dept": "Health And Family Welfare",
+    "category": "health",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Free treatment at listed hospitals (cover amount: check the official page)",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "aadhaar",
+      "ration_card"
+    ],
+    "documents_text": "",
+    "definition": "Issue of Ayushmaan Bharat Arogya Karnataka Health Card",
+    "eligibility_text": "",
+    "rules": [
+      {
+        "field": "ration_card",
+        "op": "in",
+        "value": [
+          "BPL",
+          "AAY"
+        ],
+        "label_en": "Your family has a BPL / Antyodaya ration card"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "ex-servicemen-widow-id",
+    "name": "Issue of Identity Card to Widow of Ex-Servicemen",
+    "dept": "Sainik Welfare & Resettlement",
+    "category": "welfare",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "ID card that opens Sainik Welfare benefits for ex-servicemen widows",
+      "source_url": null
+    },
+    "delivery_days": 7,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 35",
+    "documents": [
+      "ppo",
+      "death_certificate",
+      "aadhaar",
+      "address_proof",
+      "bank_passbook"
+    ],
+    "documents_text": "1. Copy of Discharge Book/ Record of Services/ Service Particulars \n2. Copy of Release Order and Gratuity Sanction letter (for wife of SSC Officer) \n3. Copy of Pension Payment Order (for pensioners) \n4. Copy of Death Certificate \n5. Photo ID Proof \n6. Residential Proof \n7. Widows Bank Pass Book \n8. Identity Card issued to late Ex-Serviceman \n9. NOC in case of residents of other District/State",
+    "definition": "This is an online application for Widows of Ex-Servicemen to apply for Identity Card",
+    "eligibility_text": "",
+    "rules": [
+      {
+        "field": "marital_status",
+        "op": "eq",
+        "value": "widow",
+        "label_en": "You are a widow"
+      },
+      {
+        "field": "ex_serviceman_family",
+        "op": "true",
+        "value": null,
+        "label_en": "Your husband served in the armed forces"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "senior-citizen-card",
+    "name": "Application for Senior Citizen Card",
+    "dept": "Empowerment of Differently Abled and Senior Citizen",
+    "category": "certificate",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Card for senior citizen concessions and exemptions",
+      "source_url": null
+    },
+    "delivery_days": 21,
+    "fee_text": "No application fee · Service charge (at centre): Rs. 20",
+    "documents": [
+      "age_certificate",
+      "address_proof",
+      "residence_certificate"
+    ],
+    "documents_text": "1) Age proof \n2) Address proof 3) Residence Certificate \n3) Blood group report(If blood group details are provided)",
+    "definition": "Application for issuance of senior citizen card. This card can be used for availing various concessions and exemptions applicable to senior citizens .",
+    "eligibility_text": "The applicant must be at least 60 years of age The applicant must be a resident of Karnataka",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 60,
+        "label_en": "You are 60 or older"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "death-certificate",
+    "name": "Application for Death Certificate",
+    "dept": "Planning, Programme Monitoring & Statistics Department",
+    "category": "certificate",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Husband's death certificate - needed for widow pension",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Application fee: Rs.50 per copy · Service charge (at centre): Rs. 35",
+    "documents": [],
+    "documents_text": "",
+    "definition": "Citizens can use this service to get Death certificate",
+    "eligibility_text": "Citizens of India",
+    "rules": [
+      {
+        "field": "marital_status",
+        "op": "eq",
+        "value": "widow",
+        "label_en": "Needed for widow pension (husband's death certificate)"
+      }
+    ],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "income-certificate",
+    "name": "Income Certificate",
+    "dept": "Revenue Department",
+    "category": "certificate",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Needed for pensions and scholarships",
+      "source_url": null
+    },
+    "delivery_days": 21,
+    "fee_text": "Application fee: Rs.40 · Service charge (at centre): Rs. 35",
+    "documents": [
+      "address_proof",
+      "bank_passbook",
+      "voter_id",
+      "aadhaar",
+      "ration_card"
+    ],
+    "documents_text": "1. Address Proof\n2. Bank Statement for last one year (Urban)\n3. Epic\n4. ID Proof\n5. Rationcard\n6. Salary certificate self declaration",
+    "definition": "Income Certificate",
+    "eligibility_text": "Citizens in need of this service",
+    "rules": [],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "caste-certificate",
+    "name": "Caste Certificate",
+    "dept": "Revenue Department",
+    "category": "certificate",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Needed for caste-based scholarships and reservations",
+      "source_url": null
+    },
+    "delivery_days": 21,
+    "fee_text": "Application fee: Rs.40 · Service charge (at centre): Rs. 35",
+    "documents": [
+      "address_proof",
+      "voter_id",
+      "aadhaar",
+      "ration_card",
+      "study_certificate"
+    ],
+    "documents_text": "1. Address Proof\n2. Epic\n3. ID Proof\n4. Old Caste Certificate\n5. Rationcard\n6. Relatives Certificate & Genealogical tree if none of the documents available\n7. School certificate (If Studied)\n8. Self Declaration by applicant before RI (Urban)",
+    "definition": "Caste Certificate (Cat-A)",
+    "eligibility_text": "Citizens in need of this service",
+    "rules": [],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "residence-certificate",
+    "name": "Residence Certificate",
+    "dept": "Revenue Department",
+    "category": "certificate",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Needed for pension applications",
+      "source_url": null
+    },
+    "delivery_days": 14,
+    "fee_text": "Application fee: Rs.40 · Service charge (at centre): Rs. 40",
+    "documents": [
+      "address_proof",
+      "voter_id",
+      "aadhaar",
+      "ration_card"
+    ],
+    "documents_text": "1. Address Proof\n2. Epic\n3. ID Proof\n4. Passport (Urban)\n5. Rationcard\n6. Rental Agreement (Urban)",
+    "definition": "Residence Certificate",
+    "eligibility_text": "Citizens in need of this service",
+    "rules": [],
+    "verified": true,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "new-ration-card",
+    "name": "New Ration Card",
+    "dept": "Food And Civil Supplies Department",
+    "category": "welfare",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Ration card for subsidised food grains (if you don't have one)",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "aadhaar",
+      "photo",
+      "address_proof"
+    ],
+    "documents_text": "",
+    "definition": "This application is for New Ration Card",
+    "eligibility_text": "",
+    "rules": [],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "ssp-post-matric",
+    "name": "State Scholarship Portal (Post-Matric)",
+    "dept": "Centre for e-Governance",
+    "category": "scholarship",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Amount: check the official page",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "aadhaar",
+      "caste_certificate",
+      "income_certificate",
+      "study_certificate",
+      "bank_passbook"
+    ],
+    "documents_text": "1) e-Attestation is utilised in SSP where documents are uploaded in a portal and electronic signature of attestation officer is used to validate authenticity of document.\n2) Student should enter numbers like Caste and Income certificate number, UDID number, Aadhar number, University Registration Number, Counselling number etc.",
+    "definition": "An Integrated State Scholarship Portal (SSP) is developed by Center for e-Governance, GoK for sanctioning of Post-Matric Scholarship under various Schemes of Government of Karnataka. SSP does Direct Benefit Transfer into Aadhaar seeded account of the student.",
+    "eligibility_text": "2122 SSP Eligibility Criteria",
+    "rules": [
+      {
+        "field": "is_student",
+        "op": "true",
+        "value": null,
+        "label_en": "You are a student"
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 35,
+        "label_en": "You are of student age"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 15,
+        "label_en": "You are studying after 10th (PUC / degree)"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "bc-post-matric",
+    "name": "Post-matric Scholarship to  BC Students",
+    "dept": "Backward Classes Welfare Department",
+    "category": "scholarship",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Amount: check the official page",
+      "source_url": null
+    },
+    "delivery_days": 365,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "caste_certificate",
+      "income_certificate",
+      "study_certificate",
+      "aadhaar",
+      "ration_card",
+      "photo",
+      "bank_passbook"
+    ],
+    "documents_text": "1. Caste And Income Certificate\n2. Previous year’s passing Marks Card\n3. Aadhar UID, if you have Aadhar Card\n4. Ration Card Copy, if you have \n5. Passport Size Photograph \n6. Account should be opened in any nationalized bank which have got core banking facility. (name should be as in SSLC certificate)",
+    "definition": "Application for Post-matric Scholarship to BC Students",
+    "eligibility_text": "According to a notification issued by the Department",
+    "rules": [
+      {
+        "field": "is_student",
+        "op": "true",
+        "value": null,
+        "label_en": "You are a student"
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 35,
+        "label_en": "You are of student age"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 15,
+        "label_en": "You are studying after 10th (PUC / degree)"
+      },
+      {
+        "field": "caste_category",
+        "op": "eq",
+        "value": "OBC",
+        "label_en": "You belong to a Backward Class (OBC)"
+      },
+      {
+        "field": "annual_income",
+        "op": "lte",
+        "value": 250000,
+        "label_en": "Family income is under Rs 2.5 lakh a year"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "girl-tuition-fee",
+    "name": "Tuition Fee Reimbursement for girl students pursuing general degree courses in government and aided",
+    "dept": "Collegiate Education",
+    "category": "scholarship",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Tuition fee paid back for girls in government / aided degree colleges",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "aadhaar",
+      "study_certificate",
+      "bank_passbook"
+    ],
+    "documents_text": "",
+    "definition": "",
+    "eligibility_text": "",
+    "rules": [
+      {
+        "field": "gender",
+        "op": "eq",
+        "value": "female",
+        "label_en": "You are a girl student"
+      },
+      {
+        "field": "is_student",
+        "op": "true",
+        "value": null,
+        "label_en": "You are a student"
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 35,
+        "label_en": "You are of student age"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 17,
+        "label_en": "You are of degree-college age"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "soldier-children-scholarship",
+    "name": "Scholarship to SC ST students and children of soldiers",
+    "dept": "Collegiate Education",
+    "category": "scholarship",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Amount: check the official page",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "aadhaar",
+      "study_certificate",
+      "bank_passbook",
+      "ppo"
+    ],
+    "documents_text": "",
+    "definition": "",
+    "eligibility_text": "",
+    "rules": [
+      {
+        "field": "is_student",
+        "op": "true",
+        "value": null,
+        "label_en": "You are a student"
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 35,
+        "label_en": "You are of student age"
+      },
+      {
+        "field": "ex_serviceman_family",
+        "op": "true",
+        "value": null,
+        "label_en": "Your parent served in the armed forces"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  },
+  {
+    "id": "defence-kin-fee",
+    "name": "Fee reimbursement for kin of defense personnel",
+    "dept": "Technical Education",
+    "category": "scholarship",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Fee paid back for technical courses (amount: check the official page)",
+      "source_url": null
+    },
+    "delivery_days": null,
+    "fee_text": "Fee: check at office",
+    "documents": [
+      "aadhaar",
+      "study_certificate",
+      "bank_passbook",
+      "ppo"
+    ],
+    "documents_text": "",
+    "definition": "",
+    "eligibility_text": "",
+    "rules": [
+      {
+        "field": "is_student",
+        "op": "true",
+        "value": null,
+        "label_en": "You are a student"
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 35,
+        "label_en": "You are of student age"
+      },
+      {
+        "field": "ex_serviceman_family",
+        "op": "true",
+        "value": null,
+        "label_en": "Your parent served in the armed forces"
+      }
+    ],
+    "verified": false,
+    "source": "Seva Sindhu"
+  }
+]
