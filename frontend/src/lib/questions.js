@@ -242,6 +242,55 @@ export const QUESTIONS = [
       { value: 'other', label: { en: 'Other', kn: 'ಇತರೆ', hi: 'अन्य' } },
     ],
   },
+  {
+    field: 'owns_business', type: 'yesno', icon: '🏪',
+    q: { en: 'Do you run a shop, business or factory?', kn: 'ನೀವು ಅಂಗಡಿ, ವ್ಯಾಪಾರ ಅಥವಾ ಕಾರ್ಖಾನೆ ನಡೆಸುತ್ತೀರಾ?', hi: 'क्या आप दुकान, व्यापार या कारखाना चलाते हैं?' },
+    help: { en: 'Many Seva Sindhu services are licences for businesses.', kn: 'ಸೇವಾ ಸಿಂಧುವಿನ ಹಲವು ಸೇವೆಗಳು ವ್ಯಾಪಾರದ ಪರವಾನಗಿಗಳು.', hi: 'सेवा सिंधु की कई सेवाएँ व्यापार के लाइसेंस हैं।' },
+    options: yesno,
+  },
+  {
+    field: 'is_farmer', type: 'yesno', icon: '🌾',
+    q: { en: 'Does your family farm or own farm land?', kn: 'ನಿಮ್ಮ ಕುಟುಂಬ ಕೃಷಿ ಮಾಡುತ್ತದೆಯೇ ಅಥವಾ ಕೃಷಿ ಭೂಮಿ ಇದೆಯೇ?', hi: 'क्या आपका परिवार खेती करता है या खेती की ज़मीन है?' },
+    help: { en: 'Farm and land schemes are only for farming families.', kn: 'ಕೃಷಿ ಮತ್ತು ಭೂಮಿ ಯೋಜನೆಗಳು ಕೃಷಿ ಕುಟುಂಬಗಳಿಗೆ ಮಾತ್ರ.', hi: 'खेती और ज़मीन की योजनाएँ सिर्फ़ किसान परिवारों के लिए हैं।' },
+    options: yesno,
+  },
+  {
+    field: 'occupation', type: 'choice', icon: '🧰',
+    q: { en: 'What work do you do?', kn: 'ನೀವು ಯಾವ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ?', hi: 'आप क्या काम करते हैं?' },
+    help: { en: 'Workers’ welfare boards give money for education, marriage, illness and pension.', kn: 'ಕಾರ್ಮಿಕ ಕಲ್ಯಾಣ ಮಂಡಳಿಗಳು ಶಿಕ್ಷಣ, ಮದುವೆ, ಚಿಕಿತ್ಸೆ, ಪಿಂಚಣಿಗೆ ಹಣ ಕೊಡುತ್ತವೆ.', hi: 'मज़दूर कल्याण बोर्ड पढ़ाई, शादी, इलाज और पेंशन के लिए पैसे देते हैं।' },
+    options: [
+      { value: 'none', label: { en: 'No paid work / home', kn: 'ಮನೆ ಕೆಲಸ / ಕೆಲಸ ಇಲ್ಲ', hi: 'घर का काम / कोई काम नहीं' } },
+      { value: 'construction_worker', label: { en: 'Construction worker', kn: 'ಕಟ್ಟಡ ಕಾರ್ಮಿಕ', hi: 'निर्माण मज़दूर' } },
+      { value: 'unorganised_worker', label: { en: 'Daily wage / house help', kn: 'ದಿನಗೂಲಿ / ಮನೆಗೆಲಸ', hi: 'दिहाड़ी / घरेलू काम' } },
+      { value: 'street_vendor', label: { en: 'Street vendor', kn: 'ಬೀದಿ ವ್ಯಾಪಾರಿ', hi: 'रेहड़ी-पटरी विक्रेता' } },
+      { value: 'weaver_artisan', label: { en: 'Weaver / artisan', kn: 'ನೇಕಾರ / ಕುಶಲಕರ್ಮಿ', hi: 'बुनकर / कारीगर' } },
+      { value: 'fisher', label: { en: 'Fisher', kn: 'ಮೀನುಗಾರ', hi: 'मछुआरा' } },
+      { value: 'driver', label: { en: 'Driver', kn: 'ಚಾಲಕ', hi: 'ड्राइवर' } },
+      { value: 'private_job', label: { en: 'Private job', kn: 'ಖಾಸಗಿ ಕೆಲಸ', hi: 'प्राइवेट नौकरी' } },
+      { value: 'govt_employee', label: { en: 'Government job', kn: 'ಸರ್ಕಾರಿ ಕೆಲಸ', hi: 'सरकारी नौकरी' } },
+    ],
+  },
+  {
+    field: 'is_minority', type: 'yesno', icon: '🕌',
+    q: { en: 'Are you Muslim, Christian, Sikh, Buddhist, Jain or Parsi?', kn: 'ನೀವು ಮುಸ್ಲಿಂ, ಕ್ರೈಸ್ತ, ಸಿಖ್, ಬೌದ್ಧ, ಜೈನ ಅಥವಾ ಪಾರ್ಸಿ ಧರ್ಮದವರಾ?', hi: 'क्या आप मुस्लिम, ईसाई, सिख, बौद्ध, जैन या पारसी हैं?' },
+    help: { en: 'Minority welfare schemes give scholarships, loans and marriage help.', kn: 'ಅಲ್ಪಸಂಖ್ಯಾತ ಯೋಜನೆಗಳು ವಿದ್ಯಾರ್ಥಿವೇತನ, ಸಾಲ, ಮದುವೆ ಸಹಾಯ ಕೊಡುತ್ತವೆ.', hi: 'अल्पसंख्यक योजनाएँ छात्रवृत्ति, कर्ज़ और शादी में मदद देती हैं।' },
+    options: yesno,
+  },
+  {
+    field: 'residence', type: 'choice', icon: '🏘️',
+    q: { en: 'Do you live in a village or a town/city?', kn: 'ನೀವು ಹಳ್ಳಿಯಲ್ಲಿ ಇದ್ದೀರಾ ಅಥವಾ ಪಟ್ಟಣ/ನಗರದಲ್ಲಿ?', hi: 'आप गाँव में रहते हैं या शहर में?' },
+    help: { en: 'Some housing and job schemes are only for villages, some only for towns.', kn: 'ಕೆಲವು ವಸತಿ, ಉದ್ಯೋಗ ಯೋಜನೆಗಳು ಹಳ್ಳಿಗೆ ಮಾತ್ರ, ಕೆಲವು ನಗರಕ್ಕೆ ಮಾತ್ರ.', hi: 'कुछ आवास और रोज़गार योजनाएँ सिर्फ़ गाँव के लिए हैं, कुछ सिर्फ़ शहर के लिए।' },
+    options: [
+      { value: 'rural', label: { en: 'Village', kn: 'ಹಳ್ಳಿ', hi: 'गाँव' } },
+      { value: 'urban', label: { en: 'Town / city', kn: 'ಪಟ್ಟಣ / ನಗರ', hi: 'शहर / कस्बा' } },
+    ],
+  },
+  {
+    field: 'pregnant_or_new_mother', type: 'yesno', icon: '🤰',
+    q: { en: 'Are you pregnant, or did you have a baby in the last year?', kn: 'ನೀವು ಗರ್ಭಿಣಿಯೇ, ಅಥವಾ ಕಳೆದ ಒಂದು ವರ್ಷದಲ್ಲಿ ಮಗು ಆಗಿದೆಯೇ?', hi: 'क्या आप गर्भवती हैं, या पिछले एक साल में बच्चा हुआ है?' },
+    help: { en: 'Mothers get money for nutrition and hospital delivery.', kn: 'ತಾಯಂದಿರಿಗೆ ಪೌಷ್ಟಿಕ ಆಹಾರ ಮತ್ತು ಆಸ್ಪತ್ರೆ ಹೆರಿಗೆಗೆ ಹಣ ಸಿಗುತ್ತದೆ.', hi: 'माँ को पोषण और अस्पताल में डिलीवरी के लिए पैसे मिलते हैं।' },
+    options: yesno,
+  },
 ]
 
 /** Rule fields that are answered by a different question (annual income is asked monthly). */

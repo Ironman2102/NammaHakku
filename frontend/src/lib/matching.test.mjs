@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import { matchSchemes, totalUnclaimed, missingDocs, nextQuestion, newlyUnlocked, evaluateRule } from './matching.js'
 import { QUESTIONS } from './questions.js'
 
-const schemes = JSON.parse(readFileSync(new URL('../../public/data/schemes.json', import.meta.url), 'utf8'))
+// unit tests run on the 20 hand-checked schemes; the full catalogue has its own sanity check (catalog.test.mjs)
+const schemes = JSON.parse(readFileSync(new URL('../../../backend/data/schemes_curated.json', import.meta.url), 'utf8'))
 const ids = ms => ms.map(m => m.scheme.id)
 const statusOf = (ms, id) => ms.find(m => m.scheme.id === id)?.status
 

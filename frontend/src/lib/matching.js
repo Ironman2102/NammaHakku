@@ -52,7 +52,12 @@ export function evaluateRule(rule, profile) {
 /** Evaluate one scheme → { scheme, status:'likely'|'possible'|'check'|'excluded', met, unknown, failed } */
 export function evaluateScheme(profile, scheme) {
   const rules = scheme.rules || []
-  if (!rules.length) return { scheme, status: 'check', met: [], unknown: [], failed: [] }
+  // v5 catalogue: an entry with rules_source and no rules is open to everyone → likely; old entries without rules → check
+  if (!rules.length) {
+    // services open to all → likely; a benefit with no checkable rule → possible (confirm at office); old entries → check
+    const st = !scheme.rules_source ? 'check' : scheme.kind === 'service' ? 'likely' : 'possible'
+    return { scheme, status: st, met: [], unknown: [], failed: [] }
+  }
   const met = [], unknown = [], failed = []
   for (const r of rules) {
     const res = evaluateRule(r, profile)
@@ -60,7 +65,9 @@ export function evaluateScheme(profile, scheme) {
     else if (res === false) failed.push(r.label_en)
     else if (!unknown.includes(r.field)) unknown.push(r.field)
   }
-  const status = failed.length ? 'excluded' : unknown.length ? 'possible' : 'likely'
+  let status = failed.length ? 'excluded' : unknown.length ? 'possible' : 'likely'
+  // v5 honesty: only hand-checked (curated) benefits can be "likely"; catalogue benefits whose rules pass stay "possible"
+  if (status === 'likely' && scheme.rules_source && !scheme.curated && scheme.kind === 'benefit') status = 'possible'
   return { scheme, status, met, unknown, failed }
 }
 
@@ -84,6 +91,9 @@ export function totalUnclaimed(matches, profile) {
   let pensionMax = 0, other = 0
   for (const m of matches || []) {
     if (m.status !== 'likely') continue   // Manager fix: the ₹ headline counts only "Likely" benefits, never guesses
+    // v5: only trusted amounts reach the headline – verified schemes, or official rules that actually check something
+    const sc = m.scheme || {}
+    if (sc.rules_source && !sc.curated && (sc.rules_source !== 'official' || !(sc.rules || []).length)) continue
     const amt = amountOf(m)
     if (!amt) continue
     if (m.scheme.category === 'pension') {
@@ -106,10 +116,14 @@ const askedField = f => FIELD_ALIASES[f] || f
 // Manager: money-first demo order – gender → marital → age unlocks Gruha Lakshmi (₹24,000) by answer 3,
 // ration/income/pension unlock the widow pension (~answer 6); army question then opens the special-family-pension path.
 export const DOC_FREE_PRIORITY = ['gender', 'marital_status', 'age', 'ration_card', 'monthly_income', 'receiving_pension',
-  'ex_serviceman_family', 'is_student', 'disability', 'caste_category']
+  'ex_serviceman_family', 'is_student', 'disability', 'caste_category', 'occupation', 'is_minority', 'residence']
 // Special family pension (armed forces) follow-ups: only relevant for an army-family widow, asked as a chain.
 const SFP_CHAIN = ['spouse_died_in_service', 'death_due_to_service', 'family_pension_type']
 function relevant(field, profile) {
+  if (field === 'pregnant_or_new_mother') {   // only ask women of child-bearing age
+    const g = fieldValue(profile, 'gender'), a = fieldValue(profile, 'age')
+    if (g === 'male' || (a !== null && (a < 15 || a > 50))) return false
+  }
   const i = SFP_CHAIN.indexOf(field)
   if (i < 0) return true
   if (fieldValue(profile, 'marital_status') !== 'widow' || fieldValue(profile, 'ex_serviceman_family') !== true) return false

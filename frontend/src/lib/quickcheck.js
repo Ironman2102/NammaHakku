@@ -8,10 +8,11 @@ import { QUESTIONS, questionFor, YES, NO, DONT_KNOW } from './questions.js'
 import { api, LANG_CODE } from './api.js'
 import { t as tr } from '../i18n/index.js'
 import { matchSpoken } from './voiceMatch.js'
-import { FUNNEL_QUESTIONS, FUNNEL_FIELDS, loadServices, servicesCached, funnel as funnelOf } from './funnel.js'
+import { FUNNEL_QUESTIONS, funnel as funnelOf } from './funnel.js'
 
 export const MAX_STEPS = 10
 export const QC_OPTS = { docFree: true, maxQuestions: MAX_STEPS }
+export const PHONE_STEPS = 15   // phone funnel: 3 reality-check questions + up to 12 more
 
 /** fmt('Claim ₹{x}', {x: '33,600'}) → 'Claim ₹33,600' */
 export function fmt(str, vars) {
@@ -35,9 +36,9 @@ export function loadSchemes() {
   return schemesPromise
 }
 
-const Q_FIELDS = [...QUESTIONS.map(q => q.field), ...FUNNEL_FIELDS]
+const Q_FIELDS = QUESTIONS.map(q => q.field)
 // funnel question defs (is_student reuses the shared question)
-const FUNNEL_QS = FUNNEL_QUESTIONS.map(q => (q.q ? q : questionFor(q.field)))
+const FUNNEL_QS = FUNNEL_QUESTIONS.map(q => questionFor(q.field)).filter(Boolean)
 const qDef = field => FUNNEL_QS.find(q => q.field === field) || questionFor(field)
 const benefits = ms => (ms || []).filter(m => m.status === 'likely' || m.status === 'possible')
 
@@ -110,12 +111,6 @@ export function useQuickCheck(opts = {}) {
     if (!schemes) loadSchemes().then(s => on && setSchemes(s)).catch(e => console.warn('quickcheck: schemes', e))
     return () => { on = false }
   }, [schemes])
-  const [services, setServices] = useState(servicesCached)
-  useEffect(() => {
-    let on = true
-    if (useFunnel && !services) loadServices().then(s => on && setServices(s)).catch(e => console.warn('quickcheck: services', e))
-    return () => { on = false }
-  }, [useFunnel, services])
 
   // ensure an active profile exists
   const profile = state.profiles.find(p => p.id === state.activeProfileId) || null
@@ -133,8 +128,11 @@ export function useQuickCheck(opts = {}) {
   const schemesLoaded = !!schemes
   // Manager: the money-first check shows BENEFITS only – certificates (death/income/caste/residence) are documents you need,
   // not money you're owed; they still appear on the Results detail page and in the document gap checker.
-  const isBenefit = m => m.scheme?.category !== 'certificate' || m.scheme?.id === 'senior-citizen-card'
-  const matches = useMemo(() => (schemes ? matchSchemes(p, schemes).filter(m => m.status !== 'check' && isBenefit(m)) : []), [p, schemes])
+  // v5: catalogue entries carry kind 'benefit' | 'service'; old curated entries fall back to category.
+  const isBenefit = m => (m.scheme?.kind ? m.scheme.kind === 'benefit' : (m.scheme?.category !== 'certificate' || m.scheme?.id === 'senior-citizen-card'))
+  const allMatches = useMemo(() => (schemes ? matchSchemes(p, schemes).filter(m => m.status !== 'check') : []), [p, schemes])
+  const matches = useMemo(() => allMatches.filter(isBenefit), [allMatches])
+  const servicesOpen = useMemo(() => allMatches.length - matches.length, [allMatches, matches])
   const likely = useMemo(() => matches.filter(m => m.status === 'likely'), [matches])
   const possible = useMemo(() => matches.filter(m => m.status === 'possible'), [matches])
   const totalLikely = useMemo(() => totalUnclaimed(matches, p), [matches, p])
@@ -145,11 +143,11 @@ export function useQuickCheck(opts = {}) {
     if (useFunnel) {
       const f = FUNNEL_QS.find(q => q && !p.answered?.[q.field])
       if (f) return f
-      return nextQuestion(p, schemes, { ...QC_OPTS, maxQuestions: MAX_STEPS + 1 })
+      return nextQuestion(p, schemes, { ...QC_OPTS, maxQuestions: PHONE_STEPS })
     }
     return nextQuestion(p, schemes, QC_OPTS)
   }, [p, schemes, profile, useFunnel])
-  const funnel = useMemo(() => (useFunnel && services ? funnelOf(services, p) : null), [useFunnel, services, p])
+  const funnel = useMemo(() => (useFunnel && schemes ? funnelOf(schemes, p) : null), [useFunnel, schemes, p])
   const done = !!p.qc_done || (schemesLoaded && !!profile && !nq)
   const question = done ? null : nq
   const questionText = question ? (question.q?.[lang] || question.q?.en || '') : ''
@@ -159,7 +157,7 @@ export function useQuickCheck(opts = {}) {
     const q = qDef(field) || { field }
     return { field, questionText: q.q?.[lang] || q.q?.en || field, value: p[field] ?? null, valueLabel: valueLabel(q, p[field] ?? null, lang) }
   })
-  const maxSteps = useFunnel ? MAX_STEPS + 3 : MAX_STEPS   // 2 funnel-only + is_student counted in the +1 budget
+  const maxSteps = useFunnel ? PHONE_STEPS : MAX_STEPS
   const step = Math.min(order.length + 1, maxSteps)
 
   const answer = useCallback(value => {
@@ -225,7 +223,7 @@ export function useQuickCheck(opts = {}) {
   }, [question, lang])
 
   return {
-    lang, t, profile, schemesLoaded, question, questionText, step, maxSteps, history, funnel,
+    lang, t, profile, schemesLoaded, question, questionText, step, maxSteps, history, funnel, servicesOpen,
     answer, dontKnow, back, voice,
     matches, likely, possible, totalLikely, totalPossible, newlyAdded, done,
     finish, reset, goClaim: () => nav('/wallet'), goResults: () => nav('/results'),
