@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .services import config
 from .services.llm import ollama_up
-from .routers import voice, profile, explain, letter
+from .routers import voice, profile, explain, letter, doc
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("nammahakku")
@@ -24,7 +24,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (voice, profile, explain, letter):
+for r in (voice, profile, explain, letter, doc):
     app.include_router(r.router, prefix="/api")
 
 try:
