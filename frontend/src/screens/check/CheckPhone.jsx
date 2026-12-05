@@ -6,6 +6,7 @@ import * as QC from '../../lib/quickcheck.js'
 import MicButton from '../../components/MicButton.jsx'
 import SpeakButton from '../../components/SpeakButton.jsx'
 import { LANG_CODE } from '../../lib/api.js'
+import { REASON, biggestCut } from '../../lib/funnel.js'
 import './phone.css'
 
 const { useQuickCheck } = QC
@@ -27,6 +28,9 @@ const L = {
     qc_top: 'Top schemes for you', qc_likely: 'Likely', qc_possible: 'Possible', qc_amount_check: 'amount: check',
     qc_claim_cta: 'Claim ₹{x} – add your documents', qc_claim_plain: 'Claim it – add your documents',
     qc_see_details: 'See all details', qc_start_again: 'Start again', qc_and_more: '+ {n} more schemes', qc_ph_speak: 'Speak', qc_none: 'No schemes found yet. Try again with more answers.',
+    fn_label: 'Still open to you', fn_of: 'of {x} Seva Sindhu services', fn_start: 'With Aadhaar you can apply to {x} services. Let’s see which are really for you.',
+    fn_cut: 'ruled out', fn_reason: 'That removes {r}.', fn_same: 'No change – your answer keeps these open.', fn_left: '{n} services still open', fn_continue: 'Continue',
+    fn_reality: 'Reality check: {x} → {n} services are really for you',
   },
   kn: {
     qc_meter: 'ನಿಮಗೆ ಸಿಗಬಹುದು', qc_per_year: '/ ವರ್ಷ', qc_possible_more: '+₹{x} ಸಾಧ್ಯತೆ',
@@ -43,6 +47,9 @@ const L = {
     qc_top: 'ನಿಮಗಾಗಿ ಮುಖ್ಯ ಯೋಜನೆಗಳು', qc_likely: 'ಸಿಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು', qc_possible: 'ಸಾಧ್ಯತೆ', qc_amount_check: 'ಮೊತ್ತ: ಪರಿಶೀಲಿಸಿ',
     qc_claim_cta: '₹{x} ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ', qc_claim_plain: 'ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ',
     qc_see_details: 'ಎಲ್ಲಾ ವಿವರ ನೋಡಿ', qc_start_again: 'ಮತ್ತೆ ಶುರು ಮಾಡಿ', qc_and_more: '+ ಇನ್ನೂ {n} ಯೋಜನೆಗಳು', qc_ph_speak: 'ಹೇಳಿ', qc_none: 'ಇನ್ನೂ ಯೋಜನೆಗಳು ಸಿಕ್ಕಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    fn_label: 'ನಿಮಗೆ ಇನ್ನೂ ತೆರೆದಿರುವ ಸೇವೆಗಳು', fn_of: '{x} ಸೇವಾ ಸಿಂಧು ಸೇವೆಗಳಲ್ಲಿ', fn_start: 'ಆಧಾರ್ ಇದ್ದರೆ {x} ಸೇವೆಗಳಿಗೆ ಅರ್ಜಿ ಹಾಕಬಹುದು. ನಿಜವಾಗಿ ನಿಮಗೆ ಯಾವುವು ಎಂದು ನೋಡೋಣ.',
+    fn_cut: 'ಹೊರಗಿಡಲಾಗಿದೆ', fn_reason: 'ಇದರಿಂದ {r} ಹೊರಗೆ.', fn_same: 'ಬದಲಾವಣೆ ಇಲ್ಲ – ಈ ಸೇವೆಗಳು ಇನ್ನೂ ತೆರೆದಿವೆ.', fn_left: 'ಇನ್ನೂ {n} ಸೇವೆಗಳು ತೆರೆದಿವೆ', fn_continue: 'ಮುಂದೆ',
+    fn_reality: 'ನಿಜಸ್ಥಿತಿ: {x} → ನಿಮಗೆ ನಿಜವಾಗಿ {n} ಸೇವೆಗಳು',
   },
   hi: {
     qc_meter: 'आपको मिल सकता है', qc_per_year: '/ साल', qc_possible_more: '+₹{x} संभव',
@@ -59,6 +66,9 @@ const L = {
     qc_top: 'आपके लिए मुख्य योजनाएँ', qc_likely: 'संभावित', qc_possible: 'संभव', qc_amount_check: 'राशि: जाँचें',
     qc_claim_cta: '₹{x} पाएँ – दस्तावेज़ जोड़ें', qc_claim_plain: 'पाएँ – दस्तावेज़ जोड़ें',
     qc_see_details: 'सभी विवरण देखें', qc_start_again: 'फिर से शुरू करें', qc_and_more: '+ {n} और योजनाएँ', qc_ph_speak: 'बोलें', qc_none: 'अभी कोई योजना नहीं मिली।',
+    fn_label: 'आपके लिए अब भी खुली', fn_of: '{x} सेवा सिंधु सेवाओं में से', fn_start: 'आधार से आप {x} सेवाओं में आवेदन कर सकते हैं। देखें कौन-सी सच में आपके लिए हैं।',
+    fn_cut: 'हटाई गईं', fn_reason: 'इससे {r} हट गईं।', fn_same: 'कोई बदलाव नहीं – ये सेवाएँ अब भी खुली हैं।', fn_left: '{n} सेवाएँ अब भी खुली', fn_continue: 'आगे',
+    fn_reality: 'सच्चाई: {x} → {n} सेवाएँ सच में आपके लिए',
   },
 }
 
@@ -106,7 +116,7 @@ function useCountUp(value, { from, ms = 900 } = {}) {
 const shortLabel = t => String(t).replace(/\s*[（(][^)）]*[)）]\s*$/, '') || String(t)
 
 export default function CheckPhone() {
-  const qc = useQuickCheck() || {}
+  const qc = useQuickCheck({ funnel: true }) || {}
   const lang = qc.lang || 'kn'
   const T = (key, vars) => {
     let s = qc.t?.(key)
@@ -151,6 +161,63 @@ function Meter({ qc, T }) {
   )
 }
 
+/** Reality-check meter: services still open (only goes down) + a shrinking bar. */
+function FunnelMeter({ qc, T }) {
+  const f = qc.funnel
+  const shown = useCountUp(f.open, { ms: 1100 })
+  const pct = f.total ? (f.open / f.total) * 100 : 100
+  return (
+    <div className="ph-meter fn-meter" aria-live="polite">
+      <div className="ph-meter-main">
+        <div className="ph-mono ph-meter-label">{T('fn_label')}</div>
+        <div className="ph-meter-amt fn-amt">{Math.round(shown).toLocaleString('en-IN')}
+          <span className="ph-meter-per">{T('fn_of', { x: f.total.toLocaleString('en-IN') })}</span>
+        </div>
+        <div className="fn-bar" aria-hidden="true"><i style={{ width: pct + '%' }} /></div>
+        {!(qc.history?.length) ? <div className="fn-start">🪪 {T('fn_start', { x: f.total.toLocaleString('en-IN') })}</div> : null}
+      </div>
+    </div>
+  )
+}
+
+/** Noom-style insight card after each answer: big "−184", why, and what's left. Tap or wait to continue. */
+function Insight({ qc, T, lang }) {
+  const f = qc.funnel
+  const prev = useRef(null)
+  const [card, setCard] = useState(null)
+  const answered = qc.history?.length || 0
+  const lastAns = useRef(answered)
+  useEffect(() => {
+    if (!f) return
+    const before = prev.current
+    prev.current = f
+    const grew = answered > lastAns.current
+    lastAns.current = answered
+    if (!before || !grew) { if (!grew) setCard(null); return }
+    const cutN = before.open - f.open
+    const why = biggestCut(before, f)
+    setCard({ k: answered, cutN, open: f.open, why })
+    const id = setTimeout(() => setCard(c => (c && c.k === answered ? null : c)), cutN > 0 ? 2600 : 1200)
+    return () => clearTimeout(id)
+  }, [f, answered])
+  if (!f) return null
+  if (!card) return null
+  const reason = card.why ? REASON[card.why.tag]?.[lang] || REASON[card.why.tag]?.en : null
+  if (card.cutN <= 0) return <div className="fn-toast" role="status" onClick={() => setCard(null)}>✓ {T('fn_same')}</div>
+  return (
+    <div className="fn-card" role="dialog" aria-live="assertive" onClick={() => setCard(null)}>
+      <div className="fn-card-in">
+        <div className="ph-mono fn-k">{T('fn_label')}</div>
+        <div className="fn-big">−{card.cutN.toLocaleString('en-IN')} <small>{T('fn_cut')}</small></div>
+        {reason ? <p className="fn-why">{T('fn_reason', { r: reason })}</p> : null}
+        <div className="fn-left">{T('fn_left', { n: card.open.toLocaleString('en-IN') })}</div>
+        <div className="fn-bar big" aria-hidden="true"><i style={{ width: (card.open / f.total) * 100 + '%' }} /></div>
+        <button type="button" className="ph-cta">{T('fn_continue')} →</button>
+      </div>
+    </div>
+  )
+}
+
 function Dots({ step = 1, max = 10 }) {
   const m = Math.max(1, max || 1)
   return (
@@ -175,7 +242,7 @@ function Ask({ qc, T, lang }) {
           <Dots step={qc.step} max={qc.maxSteps} />
           <span className="ph-mono ph-stepno">{String(qc.step || 1).padStart(2, '0')} / {String(qc.maxSteps || 10).padStart(2, '0')}</span>
         </div>
-        <Meter qc={qc} T={T} />
+        {qc.funnel ? <FunnelMeter qc={qc} T={T} /> : <Meter qc={qc} T={T} />}
       </header>
 
       <main className="ph-main">
@@ -204,6 +271,7 @@ function Ask({ qc, T, lang }) {
       </main>
 
       <footer className="ph-privacy">🔒 {T('qc_privacy')}</footer>
+      <Insight qc={qc} T={T} lang={lang} />
     </>
   )
 }
@@ -362,6 +430,7 @@ function Reveal({ qc, T, lang }) {
           </>
         )}
         {qc.totalPossible > 0 ? <p className="ph-reveal-extra">{T('qc_reveal_extra', { x: inr(qc.totalPossible) })}</p> : null}
+        {qc.funnel ? <p className="ph-reveal-extra fn-reality">🔎 {T('fn_reality', { x: qc.funnel.total.toLocaleString('en-IN'), n: qc.funnel.open.toLocaleString('en-IN') })}</p> : null}
       </div>
 
       {top.length ? (
