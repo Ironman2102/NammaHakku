@@ -165,7 +165,7 @@
 .hs-priv-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--h-stage); color: var(--h-green); }
 .hs-priv-item h3 { margin-top: 22px; font-family: var(--h-display); font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; }
 .hs-priv-item p { margin-top: 10px; line-height: 1.6; }
-.hs-aadhaar { margin-top: 56px; display: flex; gap: clamp(14px, 3vw, 40px); font-family: var(--h-mono); font-weight: 600; font-size: clamp(2rem, 6vw, 5.4rem); letter-spacing: .08em; color: color-mix(in srgb, var(--h-gray) 70%, var(--h-light)); }
+.hs-aadhaar { margin-top: 56px; display: flex; gap: clamp(14px, 3vw, 40px); font-family: var(--h-mono); font-weight: 600; font-size: clamp(2rem, 6vw, 5.4rem); letter-spacing: .08em; color: color-mix(in srgb, var(--h-gray) 45%, var(--ink, #112f2c)); }
 
 .hs-tiles { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
 .hs-tile { display: flex; align-items: center; gap: 16px; padding: 22px 22px; min-height: 96px; }
