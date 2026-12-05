@@ -61,7 +61,8 @@ export function evaluateScheme(profile, scheme) {
   const met = [], unknown = [], failed = []
   for (const r of rules) {
     const res = evaluateRule(r, profile)
-    if (res === true) met.push(r.label_en)
+    // the student question is asked about the whole family, so say it that way
+    if (res === true) met.push(r.field === 'is_student' && r.op === 'true' ? 'Someone in your family is studying' : r.label_en)
     else if (res === false) failed.push(r.label_en)
     else if (!unknown.includes(r.field)) unknown.push(r.field)
   }
