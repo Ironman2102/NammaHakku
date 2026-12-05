@@ -8,6 +8,7 @@ import { useStore, getState } from '../lib/store.js'
 import { LANG_CODE } from '../lib/api.js'
 import { t } from '../i18n/index.js'
 import { compressImage, readImage, parseAadhaar, parseRationCard } from '../lib/ocr.js'
+import { api } from '../lib/api.js'
 
 // --- simple illustrative drawings (not real documents) ---
 const Frame = ({ children, bg = '#fff' }) => (
@@ -30,8 +31,11 @@ const SAMPLES = {
   photo: <Frame bg="#EEF1F4"><circle cx="40" cy="20" r="10" fill="#9aa5ae" /><rect x="24" y="32" width="32" height="20" rx="10" fill="#9aa5ae" /></Frame>,
 }
 
+SAMPLES.aadhaar_back = SAMPLES.aadhaar
+
 const DOCS = [
-  { type: 'aadhaar', key: 'w_aadhaar', needed: true },
+  { type: 'aadhaar', key: 'w_aadhaar', needed: true, hint: 'w_aadhaar_both' },
+  // ration card: family page + any other pages
   { type: 'ration_card', key: 'w_ration', needed: true },
   { type: 'voter_id', key: 'w_voter' },
   { type: 'bank_passbook', key: 'w_bank' },
@@ -70,21 +74,43 @@ export default function Wallet() {
   const pid = profile?.id
   const docs = (pid && state.docs[pid]) || {}
 
-  async function addDoc(type, src) {
+  /** Add one or more photos to a document (front, back, extra pages) and read ALL of them together. */
+  async function addDoc(type, srcs, { replace = false } = {}) {
+    const list = [].concat(srcs).filter(Boolean)
+    if (!list.length) return
     const id = pid || actions.upsertProfile({ relation: 'self' })
     setBusy({ type, progress: 0 })
     try {
-      const dataUrl = await compressImage(src)
+      const prev = replace ? [] : (getState().docs[id]?.[type]?.pages || (getState().docs[id]?.[type]?.dataUrl ? [getState().docs[id][type].dataUrl] : []))
+      const added = []
+      for (const src of list) added.push(await compressImage(src))
+      const pages = [...prev, ...added].slice(-4)            // keep up to 4 photos per document
       let ocrText = ''
+      let fields = {}, answered = {}
       if (type !== 'photo') {
-        try { ocrText = await readImage(src, p => setBusy({ type, progress: p })) } catch (e) { console.warn('OCR failed', e) }
+        // 1st choice: local vision AI on our laptop reads ALL photos of this document together
+        try {
+          setBusy({ type, progress: 15 })
+          const r = await api.docExtract(pages, type)
+          fields = r.fields || {}
+          for (const k of Object.keys(fields)) answered[k] = true
+          ocrText = '[read by local vision AI from ' + pages.length + ' photo(s)] ' + JSON.stringify({ ...fields, aadhaarLast4: fields.aadhaarLast4 ? 'XXXX ' + fields.aadhaarLast4 : undefined })
+        } catch (e) {
+          console.warn('Vision read failed, using on-device OCR', e)
+          const texts = []
+          for (let i = 0; i < pages.length; i++) {
+            try { texts.push(await readImage(pages[i], p => setBusy({ type, progress: Math.round((i * 100 + p) / pages.length) }))) } catch (e2) { console.warn('OCR failed', e2) }
+          }
+          ocrText = texts.join('\n')
+          const parsed = parseFor(type, ocrText)
+          fields = parsed.fields; answered = parsed.answered
+        }
       }
-      actions.saveDoc(id, type, { dataUrl, ocrText: scrubAadhaar(ocrText) })
-      const { fields, answered } = parseFor(type, ocrText)
+      actions.saveDoc(id, type, { dataUrl: pages[0], pages, ocrText: scrubAadhaar(ocrText) })
       if (Object.keys(fields).length) actions.upsertProfile({ id, ...fields, answered })
       const shown = [fields.name, fields.dob?.split('-').reverse().join('/'), fields.gender && tr('c_' + fields.gender),
         fields.aadhaarLast4 && 'XXXX XXXX ' + fields.aadhaarLast4, fields.ration_card,
-        fields.family_members && `${tr('c_members')}: ${fields.family_members}`].filter(Boolean)
+        fields.family_members && `${tr('c_members')}: ${fields.family_members}`, fields.address && '📍 ' + fields.address].filter(Boolean)
       setMsg(m => ({ ...m, [type]: type === 'photo' ? null : shown.length ? { ok: true, text: shown.join(' · ') } : (type === 'aadhaar' || type === 'ration_card') ? { ok: false, text: tr('w_read_none') } : null }))
     } catch (e) {
       console.warn(e)
@@ -93,11 +119,11 @@ export default function Wallet() {
   }
 
   async function loadSamples() {
-    await addDoc('aadhaar', '/samples/aadhaar_sample.png')
-    await addDoc('ration_card', '/samples/ration_sample.png')
+    await addDoc('aadhaar', ['/samples/aadhaar_sample.png', '/samples/aadhaar_back_sample.png'], { replace: true })
+    await addDoc('ration_card', ['/samples/ration_sample.png'], { replace: true })
   }
 
-  const onPick = type => e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) addDoc(type, f) }
+  const onPick = type => e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) addDoc(type, fs) }
 
   const renderCard = d => {
     const have = !!docs[d.type]
@@ -106,12 +132,13 @@ export default function Wallet() {
       <Card key={d.type}>
         <div className="row" style={{ gap: 12, alignItems: 'center' }}>
           {have && docs[d.type].dataUrl
-            ? <img src={docs[d.type].dataUrl} alt="" width="80" height="52" style={{ objectFit: 'cover', borderRadius: 6, flex: 'none' }} />
+            ? <div style={{ display: 'flex', gap: 4, flex: 'none' }}>{(docs[d.type].pages || [docs[d.type].dataUrl]).map((u, i) =>
+                <img key={i} src={u} alt="" width={(docs[d.type].pages || []).length > 1 ? 44 : 80} height="52" style={{ objectFit: 'cover', borderRadius: 6 }} />)}</div>
             : SAMPLES[d.type]}
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>{tr(d.key)}</div>
             {d.hint ? <div className="muted" style={{ fontSize: '.85rem' }}>{tr(d.hint)}</div> : null}
-            <div style={{ marginTop: 4 }}>{have ? <Chip tone="green">✓ {tr('w_added')}</Chip> : <Chip tone={d.needed ? 'amber' : 'grey'}>{tr('w_add')}</Chip>}</div>
+            <div style={{ marginTop: 4 }}>{have ? <Chip tone="green">✓ {tr('w_added')}{(docs[d.type].pages || []).length > 1 ? ` · ${docs[d.type].pages.length} 📷` : ''}</Chip> : <Chip tone={d.needed ? 'amber' : 'grey'}>{tr('w_add')}</Chip>}</div>
           </div>
         </div>
         {isBusy ? (
@@ -125,12 +152,12 @@ export default function Wallet() {
         {msg[d.type] ? <p style={{ margin: '8px 0 0', color: msg[d.type].ok ? '#2E9E63' : '#9a6a10', fontSize: '.9rem' }}>
           {msg[d.type].ok ? tr('w_read_ok') + ' ' : ''}{msg[d.type].text}</p> : null}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
-          <Button variant={have ? 'secondary' : 'primary'} disabled={!!busy} onClick={() => camRefs.current[d.type]?.click()}>📷 {tr('w_take')}</Button>
+          <Button variant={have ? 'secondary' : 'primary'} disabled={!!busy} onClick={() => camRefs.current[d.type]?.click()}>📷 {have && d.type !== 'photo' ? tr('w_take_more') : tr('w_take')}</Button>
           <Button variant="secondary" disabled={!!busy} onClick={() => galRefs.current[d.type]?.click()}>🖼 {tr('w_gallery')}</Button>
           {have ? <Button variant="ghost" style={{ gridColumn: '1 / -1' }} disabled={!!busy} onClick={() => { actions.removeDoc(pid, d.type); setMsg(m => ({ ...m, [d.type]: null })) }}>✕ {tr('w_remove')}</Button> : null}
         </div>
         <input ref={el => (camRefs.current[d.type] = el)} type="file" accept="image/*" capture={d.type === 'photo' ? 'user' : 'environment'} hidden onChange={onPick(d.type)} />
-        <input ref={el => (galRefs.current[d.type] = el)} type="file" accept="image/*" hidden onChange={onPick(d.type)} />
+        <input ref={el => (galRefs.current[d.type] = el)} type="file" accept="image/*" multiple={d.type !== 'photo'} hidden onChange={onPick(d.type)} />
       </Card>
     )
   }

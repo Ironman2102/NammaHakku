@@ -28,5 +28,7 @@ export const api = {
   extractProfile: (text, field, language_code) => req('/profile/extract', { body: { text, field, language_code } }), // {fields}
   explain: (body) => req('/explain', { body }),          // {scheme_name, met, language_code} -> {text_en, text}
   letter: (text, language_code) => req('/letter', { body: { text, language_code } }),
+  /** Local vision model reads a document photo. image = dataURL. → {fields} */
+  docExtract: (images, doc_type) => req('/doc/extract', { body: { images: [].concat(images), doc_type }, timeout: 240000 }),
   rtiDraft: (body) => req('/rti/draft', { body, timeout: 180000 }), // {complaint, language_code, bpl, facts}
 }
