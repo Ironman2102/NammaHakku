@@ -59,8 +59,14 @@ export function buildTree(services, catalog, opts = {}) {
     return c ? c._order : Number.MAX_SAFE_INTEGER
   }
   // a beats b?  higher count, then catalog order, then key.
+  // Manager: citizens think in everyday documents (Aadhaar → PAN → ration card …), so business/industrial
+  // paperwork is down-weighted when choosing the next branch. Counts and coverage are unchanged.
+  const BUSINESS = { previous_certificate: 0.3, project_report: 0.3, business_registration: 0.3, fee_receipt: 0.3,
+    police_noc: 0.35, application_form: 0.35, affidavit: 0.45, salary_certificate: 0.6, property_documents: 0.6, id_proof: 0.5 }
+  const weight = k => BUSINESS[k] ?? 1
   const better = (ka, na, kb, nb) => {
-    if (na !== nb) return na > nb
+    const sa = na * weight(ka), sb = nb * weight(kb)
+    if (sa !== sb) return sa > sb
     const ra = rank(ka), rb = rank(kb)
     if (ra !== rb) return ra < rb
     return ka < kb
