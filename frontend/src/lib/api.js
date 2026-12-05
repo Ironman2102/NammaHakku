@@ -30,5 +30,7 @@ export const api = {
   letter: (text, language_code) => req('/letter', { body: { text, language_code } }),
   /** Local vision model reads a document photo. image = dataURL. → {fields} */
   docExtract: (images, doc_type) => req('/doc/extract', { body: { images: [].concat(images), doc_type }, timeout: 240000 }),
+  /** Locate the printed face photo on an ID card → {found, box:[x1,y1,x2,y2] fractions} */
+  findFace: (image) => req('/doc/face', { body: { image }, timeout: 120000 }),
   rtiDraft: (body) => req('/rti/draft', { body, timeout: 180000 }), // {complaint, language_code, bpl, facts}
 }

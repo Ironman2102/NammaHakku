@@ -55,6 +55,24 @@ function parseFor(type, text) {
 /** Never keep the full Aadhaar number in stored OCR text. */
 const scrubAadhaar = s => String(s || '').replace(/\b\d{4}\s?\d{4}\s?(\d{4})\b/g, 'XXXX XXXX $1')
 
+
+/** Crop a region (fractions 0..1, padded) out of an image dataURL → small JPEG dataURL. */
+function cropToDataUrl(src, [x1, y1, x2, y2], pad = 0.04, maxSide = 600) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => {
+      const W = img.naturalWidth, H = img.naturalHeight
+      const ax = Math.max(0, (x1 - pad) * W), ay = Math.max(0, (y1 - pad) * H)
+      const bx = Math.min(W, (x2 + pad) * W), by = Math.min(H, (y2 + pad) * H)
+      const w = bx - ax, h = by - ay, k = Math.min(1, maxSide / Math.max(w, h))
+      const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k)
+      c.getContext('2d').drawImage(img, ax, ay, w, h, 0, 0, c.width, c.height)
+      resolve(c.toDataURL('image/jpeg', 0.9))
+    }
+    img.onerror = reject; img.src = src
+  })
+}
+
 export default function Wallet() {
   const [state, actions] = useStore()
   const nav = useNavigate()
@@ -111,6 +129,20 @@ export default function Wallet() {
         }
       }
       actions.saveDoc(id, type, { dataUrl: pages[0], pages, ocrText: scrubAadhaar(ocrText) })
+      // Re-use the face printed on the Aadhaar as "Your photo" (only if she hasn't added her own photo)
+      if (type === 'aadhaar' && !getState().docs[id]?.photo && fields.name) {
+        for (const pg of sharpPages.slice(0, 2)) {
+          try {
+            setBusy({ type, progress: 85 })
+            const f = await api.findFace(pg)
+            if (f.found && f.box) {
+              const face = await cropToDataUrl(pg, f.box)
+              actions.saveDoc(id, 'photo', { dataUrl: face, pages: [face], fromAadhaar: true, ocrText: '' })
+              break
+            }
+          } catch (e) { console.warn('face crop skipped', e) }
+        }
+      }
       if (Object.keys(fields).length) actions.upsertProfile({ id, ...fields, answered })
       const shown = [fields.name, fields.dob?.split('-').reverse().join('/'), fields.gender && tr('c_' + fields.gender),
         fields.aadhaarLast4 && 'XXXX XXXX ' + fields.aadhaarLast4, fields.ration_card,
@@ -142,6 +174,7 @@ export default function Wallet() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>{tr(d.key)}</div>
             {d.hint ? <div className="muted" style={{ fontSize: '.85rem' }}>{tr(d.hint)}</div> : null}
+            {d.type === 'photo' && docs.photo?.fromAadhaar ? <div style={{ fontSize: '.85rem', color: '#9a6a10', marginTop: 2 }}>🪪 {tr('w_photo_from_aadhaar')}</div> : null}
             <div style={{ marginTop: 4 }}>{have ? <Chip tone="green">✓ {tr('w_added')}{(docs[d.type].pages || []).length > 1 ? ` · ${docs[d.type].pages.length} 📷` : ''}</Chip> : <Chip tone={d.needed ? 'amber' : 'grey'}>{tr('w_add')}</Chip>}</div>
           </div>
         </div>
