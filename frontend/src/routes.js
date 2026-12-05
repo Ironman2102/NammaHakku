@@ -3,6 +3,7 @@ import { lazy } from 'react'
 const L = f => lazy(f)
 export const routes = [
   { path: '/', Component: L(() => import('./screens/Home.jsx')) },
+  { path: '/check', Component: L(() => import('./screens/check/Check.jsx')) },
   { path: '/privacy', Component: L(() => import('./screens/Privacy.jsx')) },
   { path: '/who', Component: L(() => import('./screens/Who.jsx')) },
   { path: '/settings', Component: L(() => import('./screens/Settings.jsx')) },
