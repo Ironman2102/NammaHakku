@@ -851,5 +851,63 @@
     ],
     "verified": false,
     "source": "Seva Sindhu"
+  },
+  {
+    "id": "special-family-pension",
+    "name": "Special Family Pension (Armed Forces)",
+    "dept": "Ministry of Defence – Department of Ex-Servicemen Welfare (Central Govt)",
+    "category": "pension",
+    "for_relation": null,
+    "benefit": {
+      "amount_per_year": null,
+      "text_en": "Higher than ordinary family pension (60% of the soldier's last pay under the 7th Pay Commission), with arrears from the date of death. Exact amount: ask the Record Office / SPARSH.",
+      "source_url": "https://www.tribuneindia.com/news/india/soldiers-widow-gets-higher-pension-37-yrs-after-his-death"
+    },
+    "delivery_days": null,
+    "fee_text": "No fee · Ask through the unit Record Office, Zila Sainik Board or an RTI",
+    "documents": [
+      "death_certificate",
+      "ppo",
+      "aadhaar",
+      "bank_passbook"
+    ],
+    "documents_text": "Husband's death certificate · Medical Board proceedings (death attributable to / aggravated by service) · Pension Payment Order (PPO) · Aadhaar · Bank passbook",
+    "definition": "Paid to the family of a soldier whose death was attributable to or aggravated by military service, instead of the lower ordinary family pension.",
+    "eligibility_text": "Widow of a serving soldier whose death was caused or aggravated by military service.",
+    "rules": [
+      {
+        "field": "marital_status",
+        "op": "eq",
+        "value": "widow",
+        "label_en": "You are a widow"
+      },
+      {
+        "field": "ex_serviceman_family",
+        "op": "true",
+        "value": null,
+        "label_en": "Your husband served in the armed forces"
+      },
+      {
+        "field": "spouse_died_in_service",
+        "op": "true",
+        "value": null,
+        "label_en": "Your husband died while in service"
+      },
+      {
+        "field": "death_due_to_service",
+        "op": "true",
+        "value": null,
+        "label_en": "His illness was caused or made worse by military service"
+      },
+      {
+        "field": "family_pension_type",
+        "op": "neq",
+        "value": "special",
+        "label_en": "You are not yet getting the special family pension"
+      }
+    ],
+    "verified": false,
+    "source": "Govt of India",
+    "apply_via": "rti"
   }
 ]

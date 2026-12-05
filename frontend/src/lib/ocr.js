@@ -155,6 +155,35 @@ export function parseRationCard(text) {
   return { ration_card, family_members, district: detectDistrict(s) }
 }
 
+const ARMY = /\b(naik|lance\s*naik|sepoy|havildar|subedar|jawan|army|regiment|battalion|infantry|rifles|military|armed\s*forces|defence)\b/i
+
+/** Husband's death certificate → widow-side fields for the special family pension check. */
+export function parseDeathCertificate(text) {
+  const s = String(text || '')
+  const out = {}
+  if (/died\s+in\s+service|death\s+in\s+service|serving\s+soldier|while\s+(on\s+duty|in\s+service)/i.test(s)) out.spouse_died_in_service = true
+  if (/(aggravated|attributable)\s+(to|by)\s+(military\s+|army\s+)?service/i.test(s)) out.death_due_to_service = true
+  else if (/not\s+(aggravated|attributable)/i.test(s)) out.death_due_to_service = false
+  if (ARMY.test(s)) out.ex_serviceman_family = true
+  if (/death\s+certificate/i.test(s)) out.marital_status = 'widow'
+  return out
+}
+
+/** Pension sanction letter / PPO → which family pension she gets now. */
+export function parsePensionLetter(text) {
+  const s = String(text || '')
+  const out = {}
+  if (/ordinary\s+family\s+pension/i.test(s)) out.family_pension_type = 'ordinary'
+  else if (/special\s+family\s+pension/i.test(s) && !/not\s+(been\s+)?(considered|granted|sanctioned)/i.test(s)) out.family_pension_type = 'special'
+  if (out.family_pension_type) out.receiving_pension = true
+  if (ARMY.test(s)) out.ex_serviceman_family = true
+  if (/\bwidow\b|W\/O\s+Late/i.test(s)) out.marital_status = 'widow'
+  return out
+}
+
+/** Letter says she got only the ordinary family pension while special was refused/not considered. */
+export const mentionsOrdinaryFamilyPension = text => /ordinary\s+family\s+pension/i.test(String(text || ''))
+
 /** 'aadhaar' | 'ration_card' | 'voter_id' | 'bank_passbook' | null */
 export function detectDocType(text) {
   const s = String(text || '')

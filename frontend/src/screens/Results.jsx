@@ -8,6 +8,7 @@ import { t } from '../i18n/index.js'
 import Layout from '../components/Layout.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
 import { Button, Card, Chip, BigNumber, Spinner } from '../components/ui.jsx'
+import { SFP_COMPLAINT } from './Rti.jsx'
 
 // ---- matching: use A2's module when present; tiny guarded fallback otherwise (glob = no build error if missing)
 const realMatching = Object.values(import.meta.glob('../lib/matching.js', { eager: true }))[0] || null
@@ -164,8 +165,10 @@ export function SchemeCard({ match, highlight }) {
             {scheme.delivery_days ? <>⏱ {T('delivery', { d: scheme.delivery_days })} · </> : null}
             {scheme.fee_text ? <>🧾 <span lang="en">{/fee/i.test(scheme.fee_text) ? scheme.fee_text : T('fee') + ': ' + scheme.fee_text}</span></> : null}
           </div>
-          <div className="muted" style={{ fontSize: 13 }}>{T('source')}: Seva Sindhu · <span lang="en">{scheme.dept}</span>{scheme.benefit?.source_url ? <> · <a href={scheme.benefit.source_url} target="_blank" rel="noreferrer">{T('official_page')}</a></> : null}</div>
-          <Button variant="primary" big onClick={e => { e.stopPropagation(); nav('/apply/' + scheme.id) }}>{T('apply')} →</Button>
+          <div className="muted" style={{ fontSize: 13 }}>{T('source')}: {scheme.source || 'Seva Sindhu'} · <span lang="en">{scheme.dept}</span>{scheme.benefit?.source_url ? <> · <a href={scheme.benefit.source_url} target="_blank" rel="noreferrer">{T('official_page')}</a></> : null}</div>
+          {scheme.apply_via === 'rti'
+            ? <Button variant="primary" big onClick={e => { e.stopPropagation(); nav('/rti', { state: { complaint: SFP_COMPLAINT } }) }}>📝 {T('apply_rti')} →</Button>
+            : <Button variant="primary" big onClick={e => { e.stopPropagation(); nav('/apply/' + scheme.id) }}>{T('apply')} →</Button>}
         </div>
       </Card>
     </div>
