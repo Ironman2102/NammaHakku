@@ -182,11 +182,16 @@ function Ask({ qc, T, lang }) {
         {q ? (
           <section key={q.field} className="ph-q">
             <div className="ph-q-head">
-              <span className="ph-q-icon" aria-hidden="true">{FIELD_ICON[q.field] || '❓'}</span>
+              <span className="ph-q-icon" aria-hidden="true">{q.icon || FIELD_ICON[q.field] || '❓'}</span>
               <span className="ph-mono ph-q-kicker">{T('qc_progress', { n: qc.step || 1, x: qc.maxSteps || 10 })}</span>
               <span className="ph-q-speak"><SpeakButton text={qc.questionText} lang={LANG_CODE[lang] || 'kn-IN'} /></span>
             </div>
             <h1 className="ph-q-text">{qc.questionText || q.q?.[lang] || q.q?.en}</h1>
+            {q.help && (typeof window === 'undefined' || window.innerHeight >= 600) ? (
+              <p className="ph-q-help" style={{ flex: 'none', margin: '-4px 0 10px', fontSize: 14, lineHeight: lang === 'en' ? 1.35 : 1.6, color: 'var(--ph-gray)', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: window.innerHeight < 700 && q.type === 'choice' ? 1 : 2, overflow: 'hidden' }}>
+                {q.help[lang] || q.help.en}
+              </p>
+            ) : null}
             <Answers qc={qc} q={q} T={T} lang={lang} voice={<Voice qc={qc} q={q} T={T} lang={lang} />} />
           </section>
         ) : (

@@ -263,7 +263,12 @@ export default function CheckLaptop() {
               <div className="lp-q-wait">{done ? '' : (qc.schemesLoaded === false ? tx('qc_loading') : tx('qc_loading'))}</div>
             ) : (
               <div className="lp-q-block" key={`${field}-${step}`}>
-                <h1 className="lp-q">{qText}</h1>
+                <h1 className="lp-q">{q.icon ? <span aria-hidden="true" style={{ marginRight: '.35em' }}>{q.icon}</span> : null}{qText}</h1>
+                {q.help ? (
+                  <p className="lp-q-help" style={{ margin: '6px 0 0', maxWidth: '62ch', fontSize: '1rem', lineHeight: 1.45, color: 'var(--lp-muted)', fontFamily: lang === 'kn' ? 'var(--font-kn, inherit)' : undefined }}>
+                    {q.help[lang] || q.help.en}
+                  </p>
+                ) : null}
                 <div className="lp-q-tools">
                   <SpeakButton text={qText} lang={LANG_CODE?.[lang] || 'kn-IN'} />
                   <div className="lp-mic">

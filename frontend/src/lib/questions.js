@@ -1,7 +1,12 @@
 // A2 – Question bank for the smart questionnaire (one question per profile field used in scheme rules).
-// Shape: { field, type:'yesno'|'number'|'choice', options?:[{value, label:{en,kn,hi}}], q:{en,kn,hi}, unit? }
+// Shape: { field, type:'yesno'|'number'|'choice', icon, q:{en,kn,hi}, help:{en,kn,hi}, options?:[{value, label:{en,kn,hi}}], unit? }
+//   q    – one short, plain question (one idea). Spoken aloud by the 🔊 button, so keep it natural.
+//   help – one line under the question: why we ask, or an example. "A rough answer is fine" where it helps.
+//   option labels – short (phone strips a trailing "(...)"), no jargon; acronyms only next to a plain word.
 // yesno questions also carry options (true/false) so the UI can render them the same way as choices.
 // "Don't know" is handled by the UI (leave field null, mark answered) – label in DONT_KNOW.
+// A-Questions: field / type / option values are unchanged (matching engine + tests depend on them);
+// ration_card gained a 'none' option ("No ration card") – it simply fails every BPL/AAY rule, as it should.
 
 export const YES = { en: 'Yes', kn: 'ಹೌದು', hi: 'हाँ' }
 export const NO = { en: 'No', kn: 'ಇಲ್ಲ', hi: 'नहीं' }
@@ -16,50 +21,88 @@ export const QUESTIONS = [
   {
     field: 'marital_status',
     type: 'choice',
-    q: { en: 'Are you married?', kn: 'ನಿಮಗೆ ಮದುವೆ ಆಗಿದೆಯಾ?', hi: 'क्या आपकी शादी हुई है?' },
+    icon: '💍',
+    q: {
+      en: 'Are you married? Or has your husband or wife passed away?',
+      kn: 'ನಿಮಗೆ ಮದುವೆ ಆಗಿದೆಯಾ? ಅಥವಾ ಗಂಡ/ಹೆಂಡತಿ ತೀರಿಹೋಗಿದ್ದಾರಾ?',
+      hi: 'क्या आपकी शादी हुई है? या पति/पत्नी गुज़र गए हैं?',
+    },
+    help: {
+      en: 'Widows and women living alone can get a monthly pension.',
+      kn: 'ವಿಧವೆಯರಿಗೆ ಮತ್ತು ಒಂಟಿ ಮಹಿಳೆಯರಿಗೆ ತಿಂಗಳ ಪಿಂಚಣಿ ಸಿಗಬಹುದು.',
+      hi: 'विधवा और अकेली रहने वाली महिलाओं को हर महीने पेंशन मिल सकती है।',
+    },
     options: [
       { value: 'married', label: { en: 'Married', kn: 'ಮದುವೆ ಆಗಿದೆ', hi: 'शादीशुदा' } },
-      { value: 'widow', label: { en: 'Widow (husband has passed away)', kn: 'ವಿಧವೆ (ಗಂಡ ತೀರಿಹೋಗಿದ್ದಾರೆ)', hi: 'विधवा (पति का देहांत हो गया)' } },
-      { value: 'single', label: { en: 'Not married', kn: 'ಮದುವೆ ಆಗಿಲ್ಲ', hi: 'शादी नहीं हुई' } },
+      { value: 'widow', label: { en: 'Husband/wife died', kn: 'ಗಂಡ/ಹೆಂಡತಿ ತೀರಿಹೋಗಿದ್ದಾರೆ', hi: 'पति/पत्नी गुज़र गए' } },
+      { value: 'single', label: { en: 'Never married', kn: 'ಮದುವೆ ಆಗಿಲ್ಲ', hi: 'शादी नहीं हुई' } },
       { value: 'divorced', label: { en: 'Divorced', kn: 'ವಿಚ್ಛೇದನ ಆಗಿದೆ', hi: 'तलाक हो गया' } },
-      { value: 'separated', label: { en: 'Living separately', kn: 'ಬೇರೆ ಬೇರೆ ಇದ್ದೇವೆ', hi: 'अलग रहते हैं' } },
+      { value: 'separated', label: { en: 'Living apart', kn: 'ಬೇರೆಯಾಗಿ ಇದ್ದೇವೆ', hi: 'अलग रहते हैं' } },
     ],
   },
   {
     field: 'ex_serviceman_family',
     type: 'yesno',
+    icon: '🎖️',
     q: {
       en: 'Did your husband or father serve in the army, navy or air force?',
-      kn: 'ನಿಮ್ಮ ಗಂಡ ಅಥವಾ ತಂದೆ ಸೈನ್ಯದಲ್ಲಿ ಕೆಲಸ ಮಾಡಿದ್ದಾರಾ?',
-      hi: 'क्या आपके पति या पिता सेना में थे?',
+      kn: 'ನಿಮ್ಮ ಗಂಡ ಅಥವಾ ತಂದೆ ಸೈನ್ಯ, ನೌಕಾಪಡೆ ಅಥವಾ ವಾಯುಪಡೆಯಲ್ಲಿ ಕೆಲಸ ಮಾಡಿದ್ದರಾ?',
+      hi: 'क्या आपके पति या पिता थल सेना, नौसेना या वायुसेना में थे?',
+    },
+    help: {
+      en: "Soldiers' families can get extra pensions and help.",
+      kn: 'ಸೈನಿಕರ ಕುಟುಂಬಗಳಿಗೆ ಹೆಚ್ಚುವರಿ ಪಿಂಚಣಿ ಮತ್ತು ಸಹಾಯ ಸಿಗಬಹುದು.',
+      hi: 'सैनिकों के परिवारों को अतिरिक्त पेंशन और मदद मिल सकती है।',
     },
     options: yesno,
   },
-  // Special family pension (armed forces) – only asked for ex-servicemen widows; usually filled from the death certificate / PPO.
+  // Special family pension (armed forces) – only asked for an army-family widow, as a chain (see matching.js SFP_CHAIN).
   {
     field: 'spouse_died_in_service',
     type: 'yesno',
+    icon: '🎖️',
     q: {
-      en: 'Did your husband pass away while he was still serving in the forces?',
-      kn: 'ನಿಮ್ಮ ಗಂಡ ಸೇನೆಯಲ್ಲಿ ಸೇವೆಯಲ್ಲಿದ್ದಾಗಲೇ ತೀರಿಹೋದರಾ?',
-      hi: 'क्या आपके पति की मृत्यु सेना में नौकरी के दौरान हुई?',
+      en: 'Did your husband die while he was still serving in the army, navy or air force?',
+      kn: 'ನಿಮ್ಮ ಗಂಡ ಸೈನ್ಯದಲ್ಲಿ ಕೆಲಸದಲ್ಲಿ ಇರುವಾಗಲೇ ತೀರಿಹೋದರಾ?',
+      hi: 'क्या आपके पति की मौत तब हुई जब वे सेना में नौकरी पर ही थे?',
+    },
+    help: {
+      en: "Families of soldiers who died in service may get a higher 'special family pension'.",
+      kn: "ಕೆಲಸದಲ್ಲಿದ್ದಾಗಲೇ ತೀರಿಹೋದ ಸೈನಿಕರ ಕುಟುಂಬಕ್ಕೆ ಹೆಚ್ಚಿನ 'ವಿಶೇಷ ಕುಟುಂಬ ಪಿಂಚಣಿ' ಸಿಗಬಹುದು.",
+      hi: "नौकरी के दौरान गुज़रे सैनिकों के परिवार को ज़्यादा 'विशेष पारिवारिक पेंशन' मिल सकती है।",
     },
     options: yesno,
   },
   {
     field: 'death_due_to_service',
     type: 'yesno',
+    icon: '🩺',
     q: {
-      en: 'Did a doctor or medical board say his illness or injury was caused or made worse by his service?',
-      kn: 'ಅವರ ಕಾಯಿಲೆ ಅಥವಾ ಗಾಯ ಸೇನಾ ಸೇವೆಯಿಂದ ಬಂತು ಅಥವಾ ಹೆಚ್ಚಾಯಿತು ಎಂದು ವೈದ್ಯರು ಹೇಳಿದ್ದಾರಾ?',
-      hi: 'क्या डॉक्टर या मेडिकल बोर्ड ने कहा कि उनकी बीमारी या चोट सेना की सेवा से हुई या बढ़ी?',
+      en: 'Was his death linked to his service – an injury or an illness from duty?',
+      kn: 'ಅವರು ತೀರಿಹೋಗಲು ಡ್ಯೂಟಿಯಲ್ಲಿ ಆದ ಗಾಯ ಅಥವಾ ಕಾಯಿಲೆ ಕಾರಣವಾ?',
+      hi: 'क्या उनकी मौत ड्यूटी से जुड़ी थी – ड्यूटी में लगी चोट या हुई बीमारी से?',
+    },
+    help: {
+      en: "Usually written in his service or medical board papers. Not sure? Choose 'Don't know' – we can help you ask for these papers with an RTI.",
+      kn: "ಇದು ಸಾಮಾನ್ಯವಾಗಿ ಅವರ ಸೇವಾ ದಾಖಲೆ ಅಥವಾ ಮೆಡಿಕಲ್ ಬೋರ್ಡ್ ಕಾಗದಗಳಲ್ಲಿ ಇರುತ್ತದೆ. ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ 'ಗೊತ್ತಿಲ್ಲ' ಒತ್ತಿ – RTI ಮೂಲಕ ಆ ಕಾಗದ ಕೇಳಲು ನಾವು ಸಹಾಯ ಮಾಡುತ್ತೇವೆ.",
+      hi: "यह आमतौर पर उनके सेवा या मेडिकल बोर्ड के कागज़ों में लिखा होता है। पक्का नहीं? 'पता नहीं' चुनें – RTI से ये कागज़ माँगने में हम मदद करेंगे।",
     },
     options: yesno,
   },
   {
     field: 'family_pension_type',
     type: 'choice',
-    q: { en: 'Which family pension do you get now?', kn: 'ನಿಮಗೆ ಈಗ ಯಾವ ಕುಟುಂಬ ಪಿಂಚಣಿ ಬರುತ್ತಿದೆ?', hi: 'आपको अभी कौन सी पारिवारिक पेंशन मिलती है?' },
+    icon: '📜',
+    q: {
+      en: 'What kind of family pension do you get now?',
+      kn: 'ನಿಮಗೆ ಈಗ ಯಾವ ರೀತಿಯ ಕುಟುಂಬ ಪಿಂಚಣಿ ಬರುತ್ತಿದೆ?',
+      hi: 'आपको अभी किस तरह की पारिवारिक पेंशन मिलती है?',
+    },
+    help: {
+      en: 'It is written on your pension order (PPO). Getting "ordinary" when it should be "special" means you are paid less.',
+      kn: 'ಇದು ನಿಮ್ಮ ಪಿಂಚಣಿ ಆದೇಶ (PPO) ಕಾಗದದಲ್ಲಿ ಬರೆದಿರುತ್ತದೆ. "ವಿಶೇಷ" ಬದಲು "ಸಾಮಾನ್ಯ" ಬರುತ್ತಿದ್ದರೆ ಕಡಿಮೆ ಹಣ ಸಿಗುತ್ತಿದೆ.',
+      hi: 'यह आपके पेंशन आदेश (PPO) पर लिखा होता है। "विशेष" की जगह "साधारण" मिल रही हो तो आपको कम पैसा मिल रहा है।',
+    },
     options: [
       { value: 'ordinary', label: { en: 'Ordinary family pension', kn: 'ಸಾಮಾನ್ಯ ಕುಟುಂಬ ಪಿಂಚಣಿ', hi: 'साधारण पारिवारिक पेंशन' } },
       { value: 'special', label: { en: 'Special family pension', kn: 'ವಿಶೇಷ ಕುಟುಂಬ ಪಿಂಚಣಿ', hi: 'विशेष पारिवारिक पेंशन' } },
@@ -70,72 +113,129 @@ export const QUESTIONS = [
     field: 'monthly_income',
     type: 'number',
     unit: '₹',
+    icon: '💰',
     q: {
-      en: 'About how much does your family earn in a month (in rupees)?',
-      kn: 'ನಿಮ್ಮ ಮನೆಗೆ ತಿಂಗಳಿಗೆ ಸುಮಾರು ಎಷ್ಟು ರೂಪಾಯಿ ಆದಾಯ ಬರುತ್ತದೆ?',
-      hi: 'आपके घर की महीने की कमाई लगभग कितने रुपये है?',
+      en: 'About how much money does your whole family earn in a month?',
+      kn: 'ನಿಮ್ಮ ಇಡೀ ಮನೆಗೆ ತಿಂಗಳಿಗೆ ಸುಮಾರು ಎಷ್ಟು ದುಡ್ಡು ಬರುತ್ತದೆ?',
+      hi: 'आपके पूरे परिवार की महीने की कमाई लगभग कितनी है?',
+    },
+    help: {
+      en: 'Add up what everyone at home earns. A rough number is fine.',
+      kn: 'ಮನೆಯಲ್ಲಿ ಎಲ್ಲರ ಸಂಪಾದನೆ ಸೇರಿಸಿ ಹೇಳಿ. ಅಂದಾಜು ಸಾಕು.',
+      hi: 'घर में सबकी कमाई जोड़कर बताइए। अंदाज़ा काफ़ी है।',
     },
   },
   {
     field: 'receiving_pension',
     type: 'yesno',
+    icon: '🧾',
     q: {
-      en: 'Are you already getting any pension from the government?',
+      en: 'Do you already get any pension from the government?',
       kn: 'ನಿಮಗೆ ಈಗಾಗಲೇ ಸರ್ಕಾರದಿಂದ ಯಾವುದಾದರೂ ಪಿಂಚಣಿ ಬರುತ್ತಿದೆಯಾ?',
       hi: 'क्या आपको अभी सरकार से कोई पेंशन मिल रही है?',
+    },
+    help: {
+      en: 'For example old-age, widow or disability pension.',
+      kn: 'ಉದಾಹರಣೆಗೆ ವೃದ್ಧಾಪ್ಯ, ವಿಧವಾ ಅಥವಾ ಅಂಗವಿಕಲರ ಪಿಂಚಣಿ.',
+      hi: 'जैसे बुढ़ापा, विधवा या विकलांग पेंशन।',
     },
     options: yesno,
   },
   {
     field: 'is_student',
     type: 'yesno',
+    icon: '🎓',
     q: {
-      en: 'Are you studying in a school or college now?',
-      kn: 'ನೀವು ಈಗ ಶಾಲೆ ಅಥವಾ ಕಾಲೇಜಿನಲ್ಲಿ ಓದುತ್ತಿದ್ದೀರಾ?',
-      hi: 'क्या आप अभी स्कूल या कॉलेज में पढ़ रहे हैं?',
+      en: 'Are you going to school or college now?',
+      kn: 'ನೀವು ಈಗ ಶಾಲೆ ಅಥವಾ ಕಾಲೇಜಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಾ?',
+      hi: 'क्या आप अभी स्कूल या कॉलेज जाते हैं?',
+    },
+    help: {
+      en: 'Students can get scholarships and bus passes.',
+      kn: 'ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಬಸ್ ಪಾಸ್ ಸಿಗಬಹುದು.',
+      hi: 'छात्रों को छात्रवृत्ति और बस पास मिल सकता है।',
     },
     options: yesno,
   },
   {
     field: 'disability',
     type: 'yesno',
+    icon: '♿',
     q: {
-      en: 'Do you have a disability?',
-      kn: 'ನಿಮಗೆ ಯಾವುದಾದರೂ ಅಂಗವೈಕಲ್ಯ ಇದೆಯಾ?',
-      hi: 'क्या आपको कोई विकलांगता है?',
+      en: 'Do you have trouble seeing, hearing, walking, or any other disability?',
+      kn: 'ನಿಮಗೆ ಕಣ್ಣು, ಕಿವಿ, ನಡೆಯುವುದರಲ್ಲಿ ತೊಂದರೆ ಅಥವಾ ಬೇರೆ ಯಾವುದಾದರೂ ಅಂಗವೈಕಲ್ಯ ಇದೆಯಾ?',
+      hi: 'क्या आपको देखने, सुनने, चलने में दिक्कत या कोई और विकलांगता है?',
+    },
+    help: {
+      en: 'With a disability certificate (40% or more) you can get a monthly pension.',
+      kn: 'ಅಂಗವಿಕಲ ಪ್ರಮಾಣಪತ್ರ (40% ಅಥವಾ ಹೆಚ್ಚು) ಇದ್ದರೆ ತಿಂಗಳ ಪಿಂಚಣಿ ಸಿಗಬಹುದು.',
+      hi: 'विकलांगता प्रमाणपत्र (40% या ज़्यादा) हो तो हर महीने पेंशन मिल सकती है।',
     },
     options: yesno,
   },
   {
     field: 'caste_category',
     type: 'choice',
-    q: { en: 'Which category do you belong to?', kn: 'ನೀವು ಯಾವ ವರ್ಗಕ್ಕೆ ಸೇರಿದವರು?', hi: 'आप किस वर्ग से हैं?' },
+    icon: '🏷️',
+    q: {
+      en: 'Which caste group do you belong to?',
+      kn: 'ನೀವು ಯಾವ ಜಾತಿ ವರ್ಗಕ್ಕೆ ಸೇರಿದವರು?',
+      hi: 'आप किस जाति वर्ग से हैं?',
+    },
+    help: {
+      en: 'Some schemes are only for SC, ST or backward classes. It is on your caste certificate.',
+      kn: 'ಕೆಲವು ಯೋಜನೆಗಳು SC, ST, ಹಿಂದುಳಿದ ವರ್ಗದವರಿಗೆ ಮಾತ್ರ. ಇದು ನಿಮ್ಮ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಇರುತ್ತದೆ.',
+      hi: 'कुछ योजनाएँ सिर्फ़ SC, ST या पिछड़े वर्ग के लिए हैं। यह आपके जाति प्रमाणपत्र पर लिखा होता है।',
+    },
     options: [
-      { value: 'SC', label: { en: 'Scheduled Caste (SC)', kn: 'ಪರಿಶಿಷ್ಟ ಜಾತಿ (SC)', hi: 'अनुसूचित जाति (SC)' } },
-      { value: 'ST', label: { en: 'Scheduled Tribe (ST)', kn: 'ಪರಿಶಿಷ್ಟ ಪಂಗಡ (ST)', hi: 'अनुसूचित जनजाति (ST)' } },
-      { value: 'OBC', label: { en: 'Backward Class (OBC)', kn: 'ಹಿಂದುಳಿದ ವರ್ಗ (OBC)', hi: 'पिछड़ा वर्ग (OBC)' } },
-      { value: 'GM', label: { en: 'General (GM)', kn: 'ಸಾಮಾನ್ಯ ವರ್ಗ (GM)', hi: 'सामान्य वर्ग (GM)' } },
+      { value: 'SC', label: { en: 'SC – Scheduled Caste', kn: 'SC – ಪರಿಶಿಷ್ಟ ಜಾತಿ', hi: 'SC – अनुसूचित जाति' } },
+      { value: 'ST', label: { en: 'ST – Scheduled Tribe', kn: 'ST – ಪರಿಶಿಷ್ಟ ಪಂಗಡ', hi: 'ST – अनुसूचित जनजाति' } },
+      { value: 'OBC', label: { en: 'OBC – Backward Class', kn: 'OBC – ಹಿಂದುಳಿದ ವರ್ಗ', hi: 'OBC – पिछड़ा वर्ग' } },
+      { value: 'GM', label: { en: 'General', kn: 'ಸಾಮಾನ್ಯ ವರ್ಗ', hi: 'सामान्य वर्ग' } },
     ],
   },
   {
     field: 'ration_card',
     type: 'choice',
-    q: { en: 'Which ration card does your family have?', kn: 'ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಯಾವ ರೇಷನ್ ಕಾರ್ಡ್ ಇದೆ?', hi: 'आपके घर में कौन सा राशन कार्ड है?' },
+    icon: '🪪',
+    q: {
+      en: 'Which ration card does your family have?',
+      kn: 'ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಯಾವ ರೇಷನ್ ಕಾರ್ಡ್ ಇದೆ?',
+      hi: 'आपके परिवार के पास कौन-सा राशन कार्ड है?',
+    },
+    help: {
+      en: 'It is printed on the card: BPL / Priority, Antyodaya (AAY) or APL.',
+      kn: 'ಕಾರ್ಡ್ ಮೇಲೆ ಬರೆದಿರುತ್ತದೆ: ಬಿಪಿಎಲ್ / ಆದ್ಯತಾ, ಅಂತ್ಯೋದಯ ಅಥವಾ ಎಪಿಎಲ್.',
+      hi: 'कार्ड पर लिखा होता है: BPL / प्राथमिकता, अंत्योदय (AAY) या APL।',
+    },
     options: [
-      { value: 'BPL', label: { en: 'BPL card', kn: 'ಬಿಪಿಎಲ್ (BPL) ಕಾರ್ಡ್', hi: 'बीपीएल (BPL) कार्ड' } },
-      { value: 'AAY', label: { en: 'Antyodaya (AAY) card', kn: 'ಅಂತ್ಯೋದಯ (AAY) ಕಾರ್ಡ್', hi: 'अंत्योदय (AAY) कार्ड' } },
-      { value: 'APL', label: { en: 'APL card', kn: 'ಎಪಿಎಲ್ (APL) ಕಾರ್ಡ್', hi: 'एपीएल (APL) कार्ड' } },
+      { value: 'BPL', label: { en: 'BPL card (Priority)', kn: 'ಬಿಪಿಎಲ್ ಕಾರ್ಡ್ (ಆದ್ಯತಾ)', hi: 'BPL कार्ड (प्राथमिकता)' } },
+      { value: 'AAY', label: { en: 'Antyodaya card (AAY)', kn: 'ಅಂತ್ಯೋದಯ ಕಾರ್ಡ್', hi: 'अंत्योदय कार्ड (AAY)' } },
+      { value: 'APL', label: { en: 'APL card', kn: 'ಎಪಿಎಲ್ ಕಾರ್ಡ್', hi: 'APL कार्ड' } },
+      { value: 'none', label: { en: 'No ration card', kn: 'ರೇಷನ್ ಕಾರ್ಡ್ ಇಲ್ಲ', hi: 'राशन कार्ड नहीं है' } },
     ],
   },
   {
     field: 'age',
     type: 'number',
+    icon: '🎂',
     q: { en: 'How old are you?', kn: 'ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?', hi: 'आपकी उम्र कितनी है?' },
+    help: {
+      en: 'Old-age pension starts at 60. A rough age is fine.',
+      kn: 'ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ 60 ವರ್ಷದಿಂದ ಸಿಗುತ್ತದೆ. ಅಂದಾಜು ವಯಸ್ಸು ಸಾಕು.',
+      hi: 'बुढ़ापा पेंशन 60 साल से मिलती है। अंदाज़न उम्र भी चलेगी।',
+    },
   },
   {
     field: 'gender',
     type: 'choice',
+    icon: '🧍',
     q: { en: 'Are you a woman or a man?', kn: 'ನೀವು ಹೆಂಗಸಾ ಅಥವಾ ಗಂಡಸಾ?', hi: 'आप महिला हैं या पुरुष?' },
+    help: {
+      en: 'Many schemes, like Gruha Lakshmi (₹2,000 a month), are only for women.',
+      kn: 'ಗೃಹಲಕ್ಷ್ಮಿ (ತಿಂಗಳಿಗೆ ₹2,000) ಹಾಗೆ ಅನೇಕ ಯೋಜನೆಗಳು ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ.',
+      hi: 'गृह लक्ष्मी (₹2,000 महीना) जैसी कई योजनाएँ सिर्फ़ महिलाओं के लिए हैं।',
+    },
     options: [
       { value: 'female', label: { en: 'Woman', kn: 'ಹೆಂಗಸು', hi: 'महिला' } },
       { value: 'male', label: { en: 'Man', kn: 'ಗಂಡಸು', hi: 'पुरुष' } },
