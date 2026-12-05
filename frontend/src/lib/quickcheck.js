@@ -118,7 +118,10 @@ export function useQuickCheck() {
 
   const p = profile || { answered: {} }
   const schemesLoaded = !!schemes
-  const matches = useMemo(() => (schemes ? matchSchemes(p, schemes).filter(m => m.status !== 'check') : []), [p, schemes])
+  // Manager: the money-first check shows BENEFITS only – certificates (death/income/caste/residence) are documents you need,
+  // not money you're owed; they still appear on the Results detail page and in the document gap checker.
+  const isBenefit = m => m.scheme?.category !== 'certificate' || m.scheme?.id === 'senior-citizen-card'
+  const matches = useMemo(() => (schemes ? matchSchemes(p, schemes).filter(m => m.status !== 'check' && isBenefit(m)) : []), [p, schemes])
   const likely = useMemo(() => matches.filter(m => m.status === 'likely'), [matches])
   const possible = useMemo(() => matches.filter(m => m.status === 'possible'), [matches])
   const totalLikely = useMemo(() => totalUnclaimed(matches, p), [matches, p])
