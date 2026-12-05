@@ -139,7 +139,7 @@ export function SchemeCard({ match, highlight }) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setVisible(true); io.disconnect() } }, { rootMargin: '100px' })
     io.observe(ref.current); return () => io.disconnect()
   }, [visible])
-  const [why, loading] = useExplain(scheme, met, lang, visible)
+  const [why, loading] = useExplain(scheme, met, lang, visible && (scheme.curated || !scheme.rules_source))
   const amt = scheme.benefit?.amount_per_year
   const metText = (met || []).join(' · ')
   return (
@@ -151,6 +151,7 @@ export function SchemeCard({ match, highlight }) {
             <Chip tone={TONE[status] || 'grey'}>{T('status_' + status)}</Chip>
           </div>
           {highlight ? <div style={{ color: 'var(--success)', fontWeight: 700 }}>✨ {T('new_badge')}</div> : null}
+          {scheme.rules_source === 'ai_inferred' ? <div className="ai-est" lang="en">🤖 Eligibility estimated by AI from the scheme name – confirm at the office</div> : null}
           {status !== 'check' && (why || metText) ? (
             <div className="row" style={{ alignItems: 'flex-start', gap: 8 }}>
               <div style={{ flex: 1 }}>
@@ -177,15 +178,18 @@ export function SchemeCard({ match, highlight }) {
 }
 
 const ORDER = { likely: 0, possible: 1, check: 2 }
-const sortMatches = ms => [...ms].sort((a, b) => (ORDER[a.status] - ORDER[b.status]) || ((b.scheme.benefit?.amount_per_year || 0) - (a.scheme.benefit?.amount_per_year || 0)))
+const isSvc = m => m.scheme.kind === 'service'
+const sortMatches = ms => [...ms].sort((a, b) => (isSvc(a) - isSvc(b)) || (ORDER[a.status] - ORDER[b.status]) || ((b.scheme.benefit?.amount_per_year || 0) - (a.scheme.benefit?.amount_per_year || 0)))
 
 function MatchList({ matches }) {
   const [T] = useT()
   const [showCheck, setShowCheck] = useState(false)
+  const [limit, setLimit] = useState(24)
   const main = matches.filter(m => m.status !== 'check'), check = matches.filter(m => m.status === 'check')
   return (
     <div className="stack">
-      {main.map(m => <SchemeCard key={m.scheme.id} match={m} />)}
+      {main.slice(0, limit).map(m => <SchemeCard key={m.scheme.id} match={m} />)}
+      {main.length > limit ? <Button variant="secondary" onClick={() => setLimit(l => l + 24)}>＋ {main.length - limit} more</Button> : null}
       {check.length ? (showCheck ? check.map(m => <SchemeCard key={m.scheme.id} match={m} />)
         : <Button variant="ghost" onClick={() => setShowCheck(true)}>{T('show_check', { n: check.length })}</Button>) : null}
     </div>

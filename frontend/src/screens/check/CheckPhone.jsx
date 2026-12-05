@@ -28,9 +28,10 @@ const L = {
     qc_top: 'Top schemes for you', qc_likely: 'Likely', qc_possible: 'Possible', qc_amount_check: 'amount: check',
     qc_claim_cta: 'Claim ₹{x} – add your documents', qc_claim_plain: 'Claim it – add your documents',
     qc_see_details: 'See all details', qc_start_again: 'Start again', qc_and_more: '+ {n} more schemes', qc_ph_speak: 'Speak', qc_none: 'No schemes found yet. Try again with more answers.',
-    fn_label: 'Still open to you', fn_of: 'of {x} Seva Sindhu services', fn_start: 'With Aadhaar you can apply to {x} services. Let’s see which are really for you.',
-    fn_cut: 'ruled out', fn_reason: 'That removes {r}.', fn_same: 'No change – your answer keeps these open.', fn_left: '{n} services still open', fn_continue: 'Continue',
-    fn_reality: 'Reality check: {x} → {n} services are really for you',
+    fn_label: 'Still open to you', fn_of: 'of {x} schemes & services', fn_start: '{x} Central and Karnataka schemes and services. Let’s see which are really for you.',
+    fn_cut: 'ruled out', fn_reason: 'That removes {r}.', fn_same: 'No change – your answer keeps these open.', fn_left: '{n} still open to you', fn_continue: 'Continue',
+    fn_reality: 'Reality check: {x} → {n} are really for you',
+    fn_services: '+ {n} services you can use (certificates, cards, records)',
   },
   kn: {
     qc_meter: 'ನಿಮಗೆ ಸಿಗಬಹುದು', qc_per_year: '/ ವರ್ಷ', qc_possible_more: '+₹{x} ಸಾಧ್ಯತೆ',
@@ -47,9 +48,10 @@ const L = {
     qc_top: 'ನಿಮಗಾಗಿ ಮುಖ್ಯ ಯೋಜನೆಗಳು', qc_likely: 'ಸಿಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು', qc_possible: 'ಸಾಧ್ಯತೆ', qc_amount_check: 'ಮೊತ್ತ: ಪರಿಶೀಲಿಸಿ',
     qc_claim_cta: '₹{x} ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ', qc_claim_plain: 'ಪಡೆಯಿರಿ – ದಾಖಲೆ ಸೇರಿಸಿ',
     qc_see_details: 'ಎಲ್ಲಾ ವಿವರ ನೋಡಿ', qc_start_again: 'ಮತ್ತೆ ಶುರು ಮಾಡಿ', qc_and_more: '+ ಇನ್ನೂ {n} ಯೋಜನೆಗಳು', qc_ph_speak: 'ಹೇಳಿ', qc_none: 'ಇನ್ನೂ ಯೋಜನೆಗಳು ಸಿಕ್ಕಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-    fn_label: 'ನಿಮಗೆ ಇನ್ನೂ ತೆರೆದಿರುವ ಸೇವೆಗಳು', fn_of: '{x} ಸೇವಾ ಸಿಂಧು ಸೇವೆಗಳಲ್ಲಿ', fn_start: 'ಆಧಾರ್ ಇದ್ದರೆ {x} ಸೇವೆಗಳಿಗೆ ಅರ್ಜಿ ಹಾಕಬಹುದು. ನಿಜವಾಗಿ ನಿಮಗೆ ಯಾವುವು ಎಂದು ನೋಡೋಣ.',
-    fn_cut: 'ಹೊರಗಿಡಲಾಗಿದೆ', fn_reason: 'ಇದರಿಂದ {r} ಹೊರಗೆ.', fn_same: 'ಬದಲಾವಣೆ ಇಲ್ಲ – ಈ ಸೇವೆಗಳು ಇನ್ನೂ ತೆರೆದಿವೆ.', fn_left: 'ಇನ್ನೂ {n} ಸೇವೆಗಳು ತೆರೆದಿವೆ', fn_continue: 'ಮುಂದೆ',
-    fn_reality: 'ನಿಜಸ್ಥಿತಿ: {x} → ನಿಮಗೆ ನಿಜವಾಗಿ {n} ಸೇವೆಗಳು',
+    fn_label: 'ನಿಮಗೆ ಇನ್ನೂ ತೆರೆದಿರುವ ಸೇವೆಗಳು', fn_of: '{x} ಯೋಜನೆ ಮತ್ತು ಸೇವೆಗಳಲ್ಲಿ', fn_start: 'ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕದ {x} ಯೋಜನೆ ಮತ್ತು ಸೇವೆಗಳು. ನಿಜವಾಗಿ ನಿಮಗೆ ಯಾವುವು ಎಂದು ನೋಡೋಣ.',
+    fn_cut: 'ಹೊರಗಿಡಲಾಗಿದೆ', fn_reason: 'ಇದರಿಂದ {r} ಹೊರಗೆ.', fn_same: 'ಬದಲಾವಣೆ ಇಲ್ಲ – ಈ ಸೇವೆಗಳು ಇನ್ನೂ ತೆರೆದಿವೆ.', fn_left: 'ಇನ್ನೂ {n} ನಿಮಗೆ ತೆರೆದಿವೆ', fn_continue: 'ಮುಂದೆ',
+    fn_reality: 'ನಿಜಸ್ಥಿತಿ: {x} → ನಿಮಗೆ ನಿಜವಾಗಿ {n}',
+    fn_services: '+ ನೀವು ಬಳಸಬಹುದಾದ {n} ಸೇವೆಗಳು (ಪ್ರಮಾಣಪತ್ರ, ಕಾರ್ಡ್, ದಾಖಲೆ)',
   },
   hi: {
     qc_meter: 'आपको मिल सकता है', qc_per_year: '/ साल', qc_possible_more: '+₹{x} संभव',
@@ -66,9 +68,10 @@ const L = {
     qc_top: 'आपके लिए मुख्य योजनाएँ', qc_likely: 'संभावित', qc_possible: 'संभव', qc_amount_check: 'राशि: जाँचें',
     qc_claim_cta: '₹{x} पाएँ – दस्तावेज़ जोड़ें', qc_claim_plain: 'पाएँ – दस्तावेज़ जोड़ें',
     qc_see_details: 'सभी विवरण देखें', qc_start_again: 'फिर से शुरू करें', qc_and_more: '+ {n} और योजनाएँ', qc_ph_speak: 'बोलें', qc_none: 'अभी कोई योजना नहीं मिली।',
-    fn_label: 'आपके लिए अब भी खुली', fn_of: '{x} सेवा सिंधु सेवाओं में से', fn_start: 'आधार से आप {x} सेवाओं में आवेदन कर सकते हैं। देखें कौन-सी सच में आपके लिए हैं।',
-    fn_cut: 'हटाई गईं', fn_reason: 'इससे {r} हट गईं।', fn_same: 'कोई बदलाव नहीं – ये सेवाएँ अब भी खुली हैं।', fn_left: '{n} सेवाएँ अब भी खुली', fn_continue: 'आगे',
-    fn_reality: 'सच्चाई: {x} → {n} सेवाएँ सच में आपके लिए',
+    fn_label: 'आपके लिए अब भी खुली', fn_of: '{x} योजनाओं और सेवाओं में से', fn_start: 'केंद्र और कर्नाटक की {x} योजनाएँ और सेवाएँ। देखें कौन-सी सच में आपके लिए हैं।',
+    fn_cut: 'हटाई गईं', fn_reason: 'इससे {r} हट गईं।', fn_same: 'कोई बदलाव नहीं – ये सेवाएँ अब भी खुली हैं।', fn_left: '{n} अब भी आपके लिए खुली', fn_continue: 'आगे',
+    fn_reality: 'सच्चाई: {x} → {n} सच में आपके लिए',
+    fn_services: '+ {n} सेवाएँ जो आप इस्तेमाल कर सकते हैं (प्रमाणपत्र, कार्ड, रिकॉर्ड)',
   },
 }
 
@@ -431,6 +434,7 @@ function Reveal({ qc, T, lang }) {
         )}
         {qc.totalPossible > 0 ? <p className="ph-reveal-extra">{T('qc_reveal_extra', { x: inr(qc.totalPossible) })}</p> : null}
         {qc.funnel ? <p className="ph-reveal-extra fn-reality">🔎 {T('fn_reality', { x: qc.funnel.total.toLocaleString('en-IN'), n: qc.funnel.open.toLocaleString('en-IN') })}</p> : null}
+        {qc.servicesOpen > 0 ? <p className="ph-reveal-extra fn-reality">📄 {T('fn_services', { n: qc.servicesOpen.toLocaleString('en-IN') })}</p> : null}
       </div>
 
       {top.length ? (

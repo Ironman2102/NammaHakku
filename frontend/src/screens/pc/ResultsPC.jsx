@@ -18,7 +18,7 @@ const X = {
 }
 const TONE = { likely: 'green', possible: 'amber', check: 'grey' }
 const ORDER = { likely: 0, possible: 1, check: 2 }
-const sortMatches = ms => [...ms].sort((a, b) => (ORDER[a.status] - ORDER[b.status]) || ((b.scheme.benefit?.amount_per_year || 0) - (a.scheme.benefit?.amount_per_year || 0)))
+const sortMatches = ms => [...ms].sort((a, b) => ((a.scheme.kind === 'service') - (b.scheme.kind === 'service')) || (ORDER[a.status] - ORDER[b.status]) || ((b.scheme.benefit?.amount_per_year || 0) - (a.scheme.benefit?.amount_per_year || 0)))
 
 // "why you qualify": Kannada / Hindi via api.explain (cached in sessionStorage), English = the met rule labels
 function useWhy(scheme, met, lang, active) {
@@ -51,7 +51,7 @@ function SchemeTile({ match, x }) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setVisible(true); io.disconnect() } }, { rootMargin: '120px' })
     io.observe(ref.current); return () => io.disconnect()
   }, [visible])
-  const [why, loading] = useWhy(scheme, met, lang, visible)
+  const [why, loading] = useWhy(scheme, met, lang, visible && (scheme.curated || !scheme.rules_source))
   const metText = (met || []).join(' · ')
   const whyText = why || metText
   const amt = scheme.benefit?.amount_per_year
@@ -67,6 +67,7 @@ function SchemeTile({ match, x }) {
         {amt ? <><span className="money">{inr(amt)}</span><span className="per">{x.yr}</span></> : <span className="rpc-amt-check">{x.amt_check}</span>}
       </div>
       {scheme.benefit?.text_en ? <p className="rpc-benefit" lang="en">{scheme.benefit.text_en}</p> : null}
+      {scheme.rules_source === 'ai_inferred' ? <div className="ai-est" lang="en">🤖 Eligibility estimated by AI from the scheme name – confirm at the office</div> : null}
       {status !== 'check' && whyText ? (
         <div className="rpc-why">
           <div className="rpc-why-txt">
@@ -92,7 +93,9 @@ function SchemeTile({ match, x }) {
 }
 
 function Section({ title, total, matches, filter, x, T }) {
-  const shown = filter === 'all' ? matches : matches.filter(m => m.status === filter)
+  const [limit, setLimit] = useState(24)
+  const all = filter === 'all' ? matches : matches.filter(m => m.status === filter)
+  const shown = all.slice(0, limit)
   return (
     <section className="pc-section">
       <div className="rpc-sec-head">
@@ -102,6 +105,7 @@ function Section({ title, total, matches, filter, x, T }) {
       {shown.length
         ? <div className="rpc-grid">{shown.map(m => <SchemeTile key={m.scheme.id} match={m} x={x} />)}</div>
         : <div className="pc-card rpc-empty">{matches.length ? x.none : x.empty}</div>}
+      {all.length > limit ? <button type="button" className="btn btn-secondary" style={{ marginTop: 16 }} onClick={() => setLimit(l => l + 24)}>＋ Show {Math.min(24, all.length - limit)} more of {all.length - limit}</button> : null}
     </section>
   )
 }
