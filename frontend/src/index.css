@@ -1,79 +1,80 @@
 /* NammaHakku design system v2 (owner: A-Theme).
-   Palette: Teal #008080 + Dark Orange #FF8C00, extended with deep teal ink, pale aqua, warm cream, gold and coral.
-   Mood: editorial / cinematic on a deep slate-green stage, pomegranate money, green-blue "eligible", cobalt-green light. */
+   Palette inspired by stripe.com: navy #0A2540, blurple #635BFF, cyan #00D4FF, slate #425466, paper #F6F9FC (+ emerald, gold).
+   Mood: calm and trustworthy – navy surfaces, blurple actions, cyan money on dark, emerald "eligible", gold "possible". */
 :root {
-  /* --- palette: Teal #008080 + Dark Orange #FF8C00, with matching extras --- */
-  --c-teal: #008080;          /* primary */
-  --c-teal-dark: #006666;     /* pressed / strong */
-  --c-orange: #FF8C00;        /* accent – dark text on it (6.2:1), never white */
-  --c-orange-deep: #A65100;   /* orange text on light backgrounds (≈5:1) */
-  --c-ink: #0B2E33;           /* deep teal ink */
-  --c-stage: #072226;         /* darkest stage */
-  --c-aqua: #B2DFDB;          /* pale aqua tint */
-  --c-cream: #FFF8EF;         /* warm paper */
-  --c-gold: #FFC145;          /* "possible" / highlight */
-  --c-coral: #D64933;         /* errors only */
-  /* old slot names → new colours, so code that still says --wada-* keeps working */
-  --wada-pomegranate: var(--c-orange);
-  --wada-cobalt: var(--c-aqua);
-  --wada-greenblue: var(--c-teal);
-  --wada-slate: var(--c-ink);
-  --wada-deep: var(--c-stage);
-  --wada-paper: var(--c-cream);
-  --wada-peach: var(--c-orange);
-  --wada-sea: var(--c-teal);
-  --wada-gray: var(--c-aqua);
-  --wada-black: var(--c-ink);
+  /* --- palette: inspired by stripe.com – navy, blurple, cyan, slate, cool paper; + emerald (likely), gold (possible) --- */
+  --c-navy: #0A2540;          /* ink + dark surfaces */
+  --c-deep: #061B31;          /* darkest stage */
+  --c-blurple: #635BFF;       /* brand accent – white text 4.7:1 */
+  --c-blurple-dk: #533AFD;    /* primary buttons – white text 6.2:1 */
+  --c-indigo: #4B3FD8;        /* accent text on light (6.6:1) */
+  --c-lav: #B9B5FF;           /* accent on dark (9:1) */
+  --c-cyan: #00D4FF;          /* highlight on dark (money, glows) */
+  --c-slate: #425466;         /* body muted text (7.4:1) */
+  --c-slate-lt: #ADBDCC;      /* muted text on dark (9:1) */
+  --c-paper: #F6F9FC;         /* page background */
+  --c-line: #E3E8EE;          /* borders */
+  --c-emerald: #047857;       /* likely / success (white text 5.5:1) */
+  --c-mint: #34D399;          /* success on dark */
+  --c-gold: #F5B83D;          /* possible / highlight (navy text 8.7:1) */
+  --c-gold-ink: #8A5A00;
+  --c-red: #DF1B41;           /* errors */
+  /* aliases used by earlier CSS */
+  --c-teal: var(--c-blurple-dk); --c-teal-dark: var(--c-indigo); --c-orange: var(--c-blurple); --c-orange-deep: var(--c-indigo);
+  --c-ink: var(--c-navy); --c-stage: var(--c-deep); --c-aqua: var(--c-slate-lt); --c-cream: var(--c-paper); --c-coral: var(--c-red);
+  --wada-pomegranate: var(--c-blurple); --wada-cobalt: var(--c-slate-lt); --wada-greenblue: var(--c-blurple-dk);
+  --wada-slate: var(--c-navy); --wada-deep: var(--c-deep); --wada-paper: var(--c-paper);
+  --wada-peach: var(--c-blurple); --wada-sea: var(--c-blurple-dk); --wada-gray: var(--c-slate-lt); --wada-black: var(--c-navy);
 
   /* --- semantic tokens --- */
-  --primary: var(--c-teal);                                         /* white text 4.8:1 */
-  --primary-strong: var(--c-teal-dark);
-  --primary-soft: color-mix(in srgb, var(--c-teal) 10%, var(--c-cream));
+  --primary: var(--c-blurple-dk);
+  --primary-strong: var(--c-indigo);
+  --primary-soft: color-mix(in srgb, var(--c-blurple) 9%, #ffffff);
   --on-primary: #ffffff;
-  --accent: var(--c-orange);
-  --accent-strong: var(--c-orange-deep);
-  --accent-soft: color-mix(in srgb, var(--c-orange) 12%, var(--c-cream));
-  --accent-on-dark: var(--c-orange);                                /* 7.1:1 on stage */
-  --on-accent: var(--c-ink);
-  --ink: var(--c-ink);
-  --ink-2: color-mix(in srgb, var(--c-ink) 85%, var(--c-teal));
-  --bg: var(--c-cream);
-  --bg-elev: #fffdf9;
-  --bg-stage: var(--c-stage);
-  --bg-stage-2: var(--c-ink);
+  --accent: var(--c-blurple);
+  --accent-strong: var(--c-indigo);
+  --accent-soft: color-mix(in srgb, var(--c-blurple) 10%, #ffffff);
+  --accent-on-dark: var(--c-cyan);
+  --on-accent: #ffffff;
+  --ink: var(--c-navy);
+  --ink-2: #1A3A5F;
+  --bg: var(--c-paper);
+  --bg-elev: #ffffff;
+  --bg-stage: var(--c-deep);
+  --bg-stage-2: var(--c-navy);
   --card: #ffffff;
-  --text: var(--c-ink);
-  --text-on-dark: #f4fbfa;
-  --muted: color-mix(in srgb, var(--c-ink) 68%, var(--c-aqua));
-  --muted-on-dark: var(--c-aqua);
-  --gray: var(--c-aqua);
-  --border: color-mix(in srgb, var(--c-aqua) 55%, var(--c-cream));
-  --border-strong: color-mix(in srgb, var(--c-teal) 45%, var(--c-aqua));
-  --line-dark: color-mix(in srgb, var(--c-aqua) 16%, var(--c-stage));
-  --success: var(--c-teal);
-  --success-soft: color-mix(in srgb, var(--c-teal) 12%, #ffffff);
-  --success-ink: var(--c-teal-dark);
+  --text: var(--c-navy);
+  --text-on-dark: #FFFFFF;
+  --muted: var(--c-slate);
+  --muted-on-dark: var(--c-slate-lt);
+  --gray: var(--c-slate-lt);
+  --border: var(--c-line);
+  --border-strong: #C1CCD8;
+  --line-dark: color-mix(in srgb, var(--c-slate-lt) 18%, var(--c-deep));
+  --success: var(--c-emerald);
+  --success-soft: color-mix(in srgb, var(--c-emerald) 10%, #ffffff);
+  --success-ink: #065F46;
   --warning: var(--c-gold);
-  --warning-soft: color-mix(in srgb, var(--c-gold) 20%, var(--c-cream));
-  --warning-ink: #7A5200;
-  --danger: var(--c-coral);
-  --danger-soft: color-mix(in srgb, var(--c-coral) 12%, #ffffff);
-  --danger-ink: #A3301D;
-  --info: color-mix(in srgb, var(--c-teal) 60%, var(--c-ink));
-  --info-soft: color-mix(in srgb, var(--c-aqua) 35%, #ffffff);
+  --warning-soft: color-mix(in srgb, var(--c-gold) 16%, #ffffff);
+  --warning-ink: var(--c-gold-ink);
+  --danger: var(--c-red);
+  --danger-soft: color-mix(in srgb, var(--c-red) 9%, #ffffff);
+  --danger-ink: #A3122F;
+  --info: var(--c-slate);
+  --info-soft: color-mix(in srgb, var(--c-blurple) 7%, #ffffff);
   --radius: 18px;
   --radius-lg: 28px;
   --radius-pill: 999px;
   --shadow: 0 1px 2px color-mix(in srgb, var(--c-ink) 6%, transparent), 0 8px 24px color-mix(in srgb, var(--c-ink) 8%, transparent);
   --shadow-lg: 0 6px 14px color-mix(in srgb, var(--c-ink) 10%, transparent), 0 24px 48px color-mix(in srgb, var(--c-ink) 18%, transparent);
-  --glow-accent: 0 6px 16px color-mix(in srgb, var(--c-orange) 32%, transparent);
-  --glow-primary: 0 6px 16px color-mix(in srgb, var(--c-teal) 28%, transparent);
+  --glow-accent: 0 6px 18px color-mix(in srgb, var(--c-blurple) 35%, transparent);
+  --glow-primary: 0 6px 18px color-mix(in srgb, var(--c-blurple-dk) 30%, transparent);
   --grad-hero:
-    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--c-orange) 30%, transparent) 0%, transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--c-teal) 40%, transparent) 0%, transparent 60%),
-    var(--c-stage);
-  --grad-accent: linear-gradient(135deg, var(--c-gold) 0%, var(--c-orange) 100%);
-  --grad-primary: linear-gradient(135deg, var(--c-teal) 0%, var(--c-teal-dark) 100%);
+    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--c-blurple) 45%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--c-cyan) 22%, transparent) 0%, transparent 60%),
+    var(--c-navy);
+  --grad-accent: linear-gradient(135deg, var(--c-blurple) 0%, var(--c-blurple-dk) 100%);
+  --grad-primary: linear-gradient(135deg, var(--c-blurple-dk) 0%, var(--c-indigo) 100%);
 
   /* --- type --- */
   --font: "Inter", "Noto Sans Kannada", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
@@ -321,7 +322,7 @@ button.chip { cursor: pointer; min-height: 40px; white-space: normal; text-align
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .big-number .value {
-  font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent-strong);
+  font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent-on-dark);
   line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums;
 }
 .big-number .label, .big-number small { font-size: .95rem; color: var(--muted-on-dark); }
@@ -489,3 +490,7 @@ button.chip { cursor: pointer; min-height: 40px; white-space: normal; text-align
 
 /* v5 catalogue: AI-estimated eligibility label */
 .ai-est { font-size: 12.5px; line-height: 1.35; color: var(--warning-ink); background: var(--warning-soft); border: 1px solid color-mix(in srgb, var(--c-gold) 45%, transparent); border-radius: 10px; padding: 4px 8px; }
+
+/* accents and muted text on dark surfaces (contrast fixes for the stripe-inspired palette) */
+.is-dark .mono-label.accent, .is-dark .serif-em.accent, .dm-root .dm-hero .serif-em.accent, .big-number .mono-label.accent { color: var(--accent-on-dark); }
+.dm-crumb.cur .dm-crumb-n { color: #ffffff; }

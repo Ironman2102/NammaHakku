@@ -1,4 +1,4 @@
-/* Owner: A-Laptop. Judges' demo screen. Colours: var() tokens only (teal + orange palette). */
+/* Owner: A-Laptop. Judges' demo screen. Colours: var() tokens only (stripe-inspired palette). */
 .lp {
   --lp-red: var(--accent, rgb(197 76 121));
   --lp-green: var(--primary, rgb(11 120 124));
@@ -193,7 +193,7 @@
 .lp-stage {
   /* on the dark stage use the lighter on-dark accent (Pomegranite tint, 5.3:1) and full Green Blue (4.4:1) */
   --lp-red: var(--accent-on-dark, rgb(212 121 154));
-  --lp-green: var(--success, rgb(9 145 151));
+  --lp-green: var(--c-mint, #34D399);
   --on-accent: var(--bg-stage, rgb(12 33 31));
   position: relative; min-width: 0; min-height: 0; overflow: hidden;
   background:

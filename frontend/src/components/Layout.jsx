@@ -37,7 +37,7 @@ export default function Layout({ title, back = true, right, children }) {
         {children}
         <footer className="palette-credit no-print" lang="en">
           <span className="swatches" aria-hidden="true"><i /><i /><i /><i /></span>
-          <span>Colours: Teal <em>#008080</em> + Dark Orange <em>#FF8C00</em></span>
+          <span>Colours inspired by <em>stripe.com</em></span>
         </footer>
       </main>
     </>

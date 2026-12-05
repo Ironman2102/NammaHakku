@@ -1,4 +1,4 @@
-/* Owner: A-PCApply – desktop Apply / LoginGuide / Tracker / Family / LifeEvents. Colours only via teal + orange tokens. */
+/* Owner: A-PCApply – desktop Apply / LoginGuide / Tracker / Family / LifeEvents. Colours only via palette tokens. */
 .pca { display: flex; flex-direction: column; gap: 22px; color: var(--text); }
 .pca :lang(kn), .pca .kn { font-family: var(--font-kn); }
 .pca h2, .pca h3, .pca h4 { font-family: var(--font-display); margin: 0; letter-spacing: -.01em; }

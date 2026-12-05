@@ -1,4 +1,4 @@
-/* Owner: A-MapUI. /map – document flowchart. Colours only via CSS variables (index.css, teal + orange palette). */
+/* Owner: A-MapUI. /map – document flowchart. Colours only via CSS variables (index.css, stripe-inspired palette). */
 .dm-root {
   --dm-node: color-mix(in srgb, var(--wada-slate) 82%, var(--wada-cobalt));
   --dm-node-2: color-mix(in srgb, var(--wada-slate) 92%, var(--wada-cobalt));
@@ -56,7 +56,7 @@
 .dm-crumb { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; border: 1px solid var(--dm-line); background: var(--dm-node-2); color: var(--text-on-dark); padding: 5px 11px; border-radius: var(--radius-pill); font-size: .85rem; font-weight: 600; transition: border-color .2s, background .2s; }
 .dm-crumb b { color: var(--accent-on-dark); }
 .dm-crumb.held { border-color: color-mix(in srgb, var(--wada-greenblue) 70%, transparent); }
-.dm-crumb.cur { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.dm-crumb.cur { background: var(--c-blurple-dk, #533AFD); border-color: var(--c-blurple-dk, #533AFD); color: #ffffff; }
 .dm-crumb.cur b { color: inherit; }
 .dm-crumb-n { font-family: var(--font-mono); font-size: .75rem; opacity: .8; }
 .dm-crumbs .mono-label { margin-right: 4px; }
