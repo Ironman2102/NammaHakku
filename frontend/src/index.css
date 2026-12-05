@@ -1,71 +1,79 @@
 /* NammaHakku design system v2 (owner: A-Theme).
-   Palette: Sanzo Wada, "A Dictionary of Color Combinations" (配色総鑑), Combination No. 271
-   Pomegranite Purple #b71f57 · Cobalt Green #96d1aa · Green Blue #099197 · Deep Slate Green #112f2c
-   Every colour below is one of these four or a tint/shade (color-mix) of them.
+   Palette: Teal #008080 + Dark Orange #FF8C00, extended with deep teal ink, pale aqua, warm cream, gold and coral.
    Mood: editorial / cinematic on a deep slate-green stage, pomegranate money, green-blue "eligible", cobalt-green light. */
 :root {
-  /* --- the four Wada No. 271 colours --- */
-  --wada-pomegranate: #b71f57;
-  --wada-cobalt: #96d1aa;
-  --wada-greenblue: #099197;
-  --wada-slate: #112f2c;
-  --wada-deep: color-mix(in srgb, var(--wada-slate) 70%, #000000);   /* ≈ #0c211f, darkest stage */
-  --wada-paper: #f6f5ef;                                              /* neutral paper the tints sit on */
-  /* legacy names (old No. 340 slots) → new colours, so code that still says --wada-* keeps working */
-  --wada-peach: var(--wada-pomegranate);
-  --wada-sea: var(--wada-greenblue);
-  --wada-gray: var(--wada-cobalt);
-  --wada-black: var(--wada-slate);
+  /* --- palette: Teal #008080 + Dark Orange #FF8C00, with matching extras --- */
+  --c-teal: #008080;          /* primary */
+  --c-teal-dark: #006666;     /* pressed / strong */
+  --c-orange: #FF8C00;        /* accent – dark text on it (6.2:1), never white */
+  --c-orange-deep: #A65100;   /* orange text on light backgrounds (≈5:1) */
+  --c-ink: #0B2E33;           /* deep teal ink */
+  --c-stage: #072226;         /* darkest stage */
+  --c-aqua: #B2DFDB;          /* pale aqua tint */
+  --c-cream: #FFF8EF;         /* warm paper */
+  --c-gold: #FFC145;          /* "possible" / highlight */
+  --c-coral: #D64933;         /* errors only */
+  /* old slot names → new colours, so code that still says --wada-* keeps working */
+  --wada-pomegranate: var(--c-orange);
+  --wada-cobalt: var(--c-aqua);
+  --wada-greenblue: var(--c-teal);
+  --wada-slate: var(--c-ink);
+  --wada-deep: var(--c-stage);
+  --wada-paper: var(--c-cream);
+  --wada-peach: var(--c-orange);
+  --wada-sea: var(--c-teal);
+  --wada-gray: var(--c-aqua);
+  --wada-black: var(--c-ink);
 
-  /* --- semantic tokens (CONTRACT_V2) --- */
-  --primary: color-mix(in srgb, var(--wada-greenblue) 78%, var(--wada-slate));      /* ≈ #0b787c, white text 5.2:1 */
-  --primary-strong: color-mix(in srgb, var(--wada-greenblue) 55%, var(--wada-slate));
-  --primary-soft: color-mix(in srgb, var(--wada-greenblue) 11%, var(--wada-paper));
+  /* --- semantic tokens --- */
+  --primary: var(--c-teal);                                         /* white text 4.8:1 */
+  --primary-strong: var(--c-teal-dark);
+  --primary-soft: color-mix(in srgb, var(--c-teal) 10%, var(--c-cream));
   --on-primary: #ffffff;
-  --accent: color-mix(in srgb, var(--wada-pomegranate) 80%, #ffffff);              /* ≈ #c54c79: white text 4.5, on stage 3.7, on bg 3.9 */
-  --accent-strong: var(--wada-pomegranate);                                          /* #b71f57: 6.3:1 on white */
-  --accent-soft: color-mix(in srgb, var(--wada-pomegranate) 10%, var(--wada-paper));
-  --accent-on-dark: color-mix(in srgb, var(--wada-pomegranate) 60%, #ffffff);       /* ≈ #d4799a: 5.3:1 on stage */
-  --on-accent: #ffffff;
-  --ink: var(--wada-slate);
-  --ink-2: color-mix(in srgb, var(--wada-slate) 86%, var(--wada-cobalt));
-  --bg: color-mix(in srgb, var(--wada-cobalt) 10%, var(--wada-paper));    /* pale mint-paper ≈ #eef3ec */
-  --bg-elev: color-mix(in srgb, var(--wada-cobalt) 5%, #fcfcf9);
-  --bg-stage: var(--wada-deep);                                          /* dark cinematic sections */
-  --bg-stage-2: var(--wada-slate);
+  --accent: var(--c-orange);
+  --accent-strong: var(--c-orange-deep);
+  --accent-soft: color-mix(in srgb, var(--c-orange) 12%, var(--c-cream));
+  --accent-on-dark: var(--c-orange);                                /* 7.1:1 on stage */
+  --on-accent: var(--c-ink);
+  --ink: var(--c-ink);
+  --ink-2: color-mix(in srgb, var(--c-ink) 85%, var(--c-teal));
+  --bg: var(--c-cream);
+  --bg-elev: #fffdf9;
+  --bg-stage: var(--c-stage);
+  --bg-stage-2: var(--c-ink);
   --card: #ffffff;
-  --text: var(--wada-slate);
-  --text-on-dark: color-mix(in srgb, var(--wada-cobalt) 10%, #fbfbf7);
-  --muted: color-mix(in srgb, var(--wada-cobalt) 40%, var(--wada-slate));    /* readable on light ≈ 5:1 */
-  --muted-on-dark: color-mix(in srgb, var(--wada-cobalt) 70%, #ffffff);
-  --gray: var(--wada-cobalt);
-  --border: color-mix(in srgb, var(--wada-cobalt) 42%, var(--wada-paper));
-  --border-strong: color-mix(in srgb, var(--wada-cobalt) 75%, var(--wada-slate));
-  --line-dark: color-mix(in srgb, var(--wada-cobalt) 16%, var(--wada-deep));
-  --success: var(--wada-greenblue);
-  --success-soft: color-mix(in srgb, var(--wada-greenblue) 12%, #ffffff);
-  --success-ink: color-mix(in srgb, var(--wada-greenblue) 60%, var(--wada-slate));
-  --warning: color-mix(in srgb, var(--wada-pomegranate) 55%, var(--wada-cobalt));    /* dusty rose "maybe" */
-  --warning-soft: color-mix(in srgb, var(--wada-pomegranate) 6%, var(--wada-paper));
-  --warning-ink: color-mix(in srgb, var(--wada-pomegranate) 50%, var(--wada-slate));
-  --danger: var(--wada-pomegranate);
-  --danger-soft: color-mix(in srgb, var(--wada-pomegranate) 12%, #ffffff);
-  --danger-ink: color-mix(in srgb, var(--wada-pomegranate) 70%, var(--wada-slate));
-  --info: color-mix(in srgb, var(--wada-cobalt) 35%, var(--wada-slate));
-  --info-soft: color-mix(in srgb, var(--wada-cobalt) 22%, #ffffff);
+  --text: var(--c-ink);
+  --text-on-dark: #f4fbfa;
+  --muted: color-mix(in srgb, var(--c-ink) 68%, var(--c-aqua));
+  --muted-on-dark: var(--c-aqua);
+  --gray: var(--c-aqua);
+  --border: color-mix(in srgb, var(--c-aqua) 55%, var(--c-cream));
+  --border-strong: color-mix(in srgb, var(--c-teal) 45%, var(--c-aqua));
+  --line-dark: color-mix(in srgb, var(--c-aqua) 16%, var(--c-stage));
+  --success: var(--c-teal);
+  --success-soft: color-mix(in srgb, var(--c-teal) 12%, #ffffff);
+  --success-ink: var(--c-teal-dark);
+  --warning: var(--c-gold);
+  --warning-soft: color-mix(in srgb, var(--c-gold) 20%, var(--c-cream));
+  --warning-ink: #7A5200;
+  --danger: var(--c-coral);
+  --danger-soft: color-mix(in srgb, var(--c-coral) 12%, #ffffff);
+  --danger-ink: #A3301D;
+  --info: color-mix(in srgb, var(--c-teal) 60%, var(--c-ink));
+  --info-soft: color-mix(in srgb, var(--c-aqua) 35%, #ffffff);
   --radius: 18px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --shadow: 0 1px 2px color-mix(in srgb, var(--wada-slate) 6%, transparent), 0 8px 24px color-mix(in srgb, var(--wada-slate) 8%, transparent);
-  --shadow-lg: 0 6px 14px color-mix(in srgb, var(--wada-slate) 10%, transparent), 0 24px 48px color-mix(in srgb, var(--wada-slate) 18%, transparent);
-  --glow-accent: 0 6px 16px color-mix(in srgb, var(--wada-pomegranate) 26%, transparent);
-  --glow-primary: 0 6px 16px color-mix(in srgb, var(--wada-greenblue) 26%, transparent);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--c-ink) 6%, transparent), 0 8px 24px color-mix(in srgb, var(--c-ink) 8%, transparent);
+  --shadow-lg: 0 6px 14px color-mix(in srgb, var(--c-ink) 10%, transparent), 0 24px 48px color-mix(in srgb, var(--c-ink) 18%, transparent);
+  --glow-accent: 0 6px 16px color-mix(in srgb, var(--c-orange) 32%, transparent);
+  --glow-primary: 0 6px 16px color-mix(in srgb, var(--c-teal) 28%, transparent);
   --grad-hero:
-    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--wada-pomegranate) 34%, transparent) 0%, transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--wada-greenblue) 34%, transparent) 0%, transparent 60%),
-    var(--wada-deep);
-  --grad-accent: linear-gradient(135deg, var(--accent) 0%, var(--wada-pomegranate) 100%);
-  --grad-primary: linear-gradient(135deg, var(--wada-greenblue) 0%, color-mix(in srgb, var(--wada-greenblue) 60%, var(--wada-slate)) 100%);
+    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--c-orange) 30%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--c-teal) 40%, transparent) 0%, transparent 60%),
+    var(--c-stage);
+  --grad-accent: linear-gradient(135deg, var(--c-gold) 0%, var(--c-orange) 100%);
+  --grad-primary: linear-gradient(135deg, var(--c-teal) 0%, var(--c-teal-dark) 100%);
 
   /* --- type --- */
   --font: "Inter", "Noto Sans Kannada", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
@@ -104,7 +112,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { min-height: 100dvh; background: color-mix(in srgb, var(--wada-cobalt) 30%, #e7ece5); }
+body { min-height: 100dvh; background: color-mix(in srgb, var(--c-aqua) 25%, var(--c-cream)); }
 ::selection { background: color-mix(in srgb, var(--wada-pomegranate) 35%, transparent); color: var(--ink); }
 #root {
   max-width: 480px; min-height: 100dvh; margin: 0 auto;
@@ -129,13 +137,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--font-mono); font-size: .68rem; font-weight: 600; letter-spacing: .2em;
   text-transform: uppercase; color: var(--muted);
 }
-.mono-label.accent { color: var(--accent); }
+.mono-label.accent { color: var(--accent-strong); }
 .mono-label.primary { color: var(--primary-strong); }
 .serif-em, em.serif-em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-.serif-em.accent { color: var(--accent); }
+.serif-em.accent { color: var(--accent-strong); }
 .serif-em.primary { color: var(--primary); }
 .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -.045em; line-height: .92; }
-.money { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.money { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
 .grain { position: relative; isolation: isolate; }
 .grain::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: .09; mix-blend-mode: overlay; border-radius: inherit;
@@ -224,7 +232,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 56px; height: 56px; }
 .brand-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -.035em; color: var(--ink); line-height: 1.05; }
-.brand-kn { font-family: var(--font-kn); color: var(--accent); font-weight: 700; font-size: 1.05rem; }
+.brand-kn { font-family: var(--font-kn); color: var(--accent-strong); font-weight: 700; font-size: 1.05rem; }
 
 /* ---------- cards ---------- */
 .card {
@@ -313,7 +321,7 @@ button.chip { cursor: pointer; min-height: 40px; white-space: normal; text-align
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .big-number .value {
-  font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent);
+  font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent-strong);
   line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums;
 }
 .big-number .label, .big-number small { font-size: .95rem; color: var(--muted-on-dark); }
