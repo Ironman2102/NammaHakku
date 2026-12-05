@@ -10,11 +10,27 @@ Live hackathon, time-critical (~45–60 min per agent). Manager = main session (
 3. **New theme – no RVU gold/navy.** Any modern theme; user will send reference designs later, so ALL colours must come from CSS
    variables (no hard-coded hex in components) so the theme can be swapped in one file.
 
+## NEW (user, latest): MRE-style scroll landing + Sanzo Wada palette
+- **Palette: Sanzo Wada, "A Dictionary of Color Combinations" (配色総鑑), Combination No. 340:**
+  Peach Red `#f15a30` · Sea Green `#00b49b` · Neutral Gray `#b6bfc1` · Black `#111314`.
+  Mapping: `--ink` / `--bg-stage` = Black (dark cinematic sections, like MRE); `--accent` = Peach Red (money, CTAs, ₹ numbers);
+  `--primary` / `--success` = Sea Green (eligible, progress, "Likely"); `--muted` / borders = Neutral Gray. Light content screens use a warm
+  off-white derived from these (e.g. #f4f2ee) with Black text. Only tints/shades of these four (color-mix allowed). Credit in a footer:
+  "Colours: Sanzo Wada, A Dictionary of Color Combinations, No. 340".
+- **Scroll reference:** the user's Merchant Reality Engine landing. Read these before building:
+  `C:/Users/sriya/Documents/MRE/Merchant-RealityEngine/frontend/src/components/home/Landing.tsx` (`SceneHero`),
+  `.../frontend/src/hooks/useHomeMotion.ts`, and CSS `.mre-scene-*`, `.mre-chapter`, `.mre-progress`, `.mre-hero-title` in `.../frontend/src/styles/index.css`.
+  Pattern: a tall track (~500vh) + a sticky 100svh stage. Scroll progress p∈[0,1] drives numbered chapters ("01 / 04") that fade and rise in bands,
+  side progress ticks, an animated visual on the stage, and at the end a giant hero title (bold display + *serif italic* emphasis word) with CTAs.
+  Below it, sections reveal on scroll via GSAP (`gsap` + ScrollTrigger installed) using `data-reveal` / `data-stagger`. `prefers-reduced-motion` = no animation.
+- **New agent A-Story** owns the landing page `/` (Home.jsx). A-Flow no longer owns Home.jsx.
+
 ## Ownership (edit ONLY your files)
 | Agent | Owns |
 |---|---|
+| A-Story | `frontend/src/screens/Home.jsx`, `frontend/src/screens/home/*` (scroll scene components + `home.css`), `frontend/src/i18n/home.js` |
 | A-Theme | `frontend/src/index.css`, `frontend/src/components/{ui,Layout}.jsx`, `frontend/index.html`, `frontend/public/{logo.svg,favicon.svg,icon-maskable.svg,manifest.webmanifest,icon-192.png,icon-512.png}`, and ONLY colour literals inside: `screens/{Privacy,Who,Settings,Wallet,Confirm,Letter,Family,LifeEvents,Apply,LoginGuide,Tracker,Rti,RtiResult,RtiSend,RtiPrint}.jsx` |
-| A-Flow | `frontend/src/lib/quickcheck.js` (the engine), `frontend/src/screens/check/Check.jsx` (route wrapper choosing Phone/Laptop), `frontend/src/screens/{Home,Questions,Results}.jsx`, `frontend/src/lib/{matching,questions}.js` (+ `matching.test.mjs`), `frontend/src/i18n/{results,check}.js` |
+| A-Flow | `frontend/src/lib/quickcheck.js` (the engine), `frontend/src/screens/check/Check.jsx` (route wrapper choosing Phone/Laptop), `frontend/src/screens/{Questions,Results}.jsx`, `frontend/src/lib/{matching,questions}.js` (+ `matching.test.mjs`), `frontend/src/i18n/{results,check}.js` |
 | A-Phone | `frontend/src/screens/check/CheckPhone.jsx`, `frontend/src/screens/check/phone.css` |
 | A-Laptop | `frontend/src/screens/check/CheckLaptop.jsx`, `frontend/src/screens/check/laptop.css` |
 | Manager | `CONTRACT*.md`, `frontend/src/routes.js`, `frontend/vite.config.js`, `frontend/src/lib/{store,api,privacy}.js` |
@@ -26,7 +42,7 @@ Phone/Laptop CSS must use `var(--…)` only. Kannada text must stay very legible
 
 ## Routes (manager adds to routes.js)
 - `/check` → `screens/check/Check.jsx` (A-Flow): renders `<CheckLaptop/>` when viewport ≥ 960px wide, else `<CheckPhone/>`; `?view=phone|laptop` forces one (handy for demo). Both receive no props – they call the hook.
-- Home "Start" → `/check` directly (no privacy gate; show a one-line privacy note on the check screen instead). `/questions` redirects to `/check`.
+- Home (`/`, A-Story) = scroll story landing; its CTAs go to `/check` directly (no privacy gate; one-line privacy note on the check screen instead). `/questions` redirects to `/check`.
 - After the reveal: CTA "Claim ₹X – add your documents" → `/wallet` → `/confirm` → `/results`. Results keeps the "Apply" buttons → `/apply/:id`.
 
 ## The engine – `useQuickCheck()` from `src/lib/quickcheck.js` (A-Flow implements; UIs consume EXACTLY this)
