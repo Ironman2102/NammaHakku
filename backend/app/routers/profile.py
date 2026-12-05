@@ -14,11 +14,13 @@ router = APIRouter()
 ENUMS = {
     "gender": ["female", "male", "other"],
     "marital_status": ["married", "widow", "single", "divorced", "separated"],
-    "ration_card": ["BPL", "APL", "AAY"],
+    "ration_card": ["BPL", "APL", "AAY", "none"],
     "caste_category": ["SC", "ST", "OBC", "GM"],
+    "family_pension_type": ["ordinary", "special"],
     "relation": ["self", "spouse", "son", "daughter", "father", "mother", "other"],
 }
-BOOLS = {"ex_serviceman_family", "is_student", "disability", "receiving_pension"}
+BOOLS = {"ex_serviceman_family", "is_student", "disability", "receiving_pension",
+         "owns_business", "is_farmer", "spouse_died_in_service", "death_due_to_service"}
 INTS = {"age", "family_members", "monthly_income", "annual_income"}
 STRINGS = {"name", "district", "address", "occupation", "education_level",
            "father_or_husband_name", "dob"}
@@ -49,8 +51,8 @@ SYSTEM = ("You extract structured facts for an Indian welfare-scheme eligibility
           "Numbers must be plain numbers (\"about eight thousand\" -> 8000, \"1.2 lakh\" -> 120000).")
 
 YES = {"yes", "y", "yeah", "yep", "haan", "han", "ha", "haa", "ji", "sure", "correct", "true",
-       "ಹೌದು", "ಹೌದ", "ಹೂಂ", "ಹೂ", "ಇದೆ", "ಇದ್ದಾರೆ", "ಹೌದು.", "हाँ", "हां", "हा", "जी", "जी हाँ", "है"}
-NO = {"no", "n", "nope", "nahi", "nahin", "na", "false", "illa", "ಇಲ್ಲ", "ಇಲ್ಲಾ", "ಬೇಡ",
+       "ಹೌದು", "ಹೌದ", "ಹೂಂ", "ಹೂ", "houdu", "haudu", "howdu", "how do", "hoon", "hu", "ಇದೆ", "ಇದ್ದಾರೆ", "ಹೌದು.", "हाँ", "हां", "हा", "जी", "जी हाँ", "है"}
+NO = {"no", "n", "nope", "nahi", "nahin", "na", "false", "illa", "illaa", "ella", "ಇಲ್ಲ", "ಇಲ್ಲಾ", "ಇಲ್ಲಿ", "not", "no no", "ಬೇಡ",
       "नहीं", "नही", "ना", "नहीं है"}
 
 
